@@ -24,7 +24,7 @@ async function openModule(page: Page, nav: string, name: string) {
   await login.open();
   await login.login(environment.userEmail, environment.userPassword);
   await new SidebarComponent(page).open(nav);
-  await expect(page.locator('header strong')).toHaveText(name);
+  await expect(page.locator('header strong').first()).toHaveText(name);
 }
 
 // 45 smoke checks: every primary delivery module is reachable across five entry paths.
@@ -63,8 +63,11 @@ for (let index = 0; index < 62; index++) {
       await expect(locators.title).toBeVisible();
       await expect(locators.owner).toBeVisible();
       if (operation === 1) {
-        await expect(locators.recordType).toBeVisible();
-        await expect(locators.priority.locator('option')).toHaveText(['Critical', 'High', 'Medium', 'Low']);
+        await locators.recordType.click();
+        expect(await page.getByRole('listbox', { name: 'Record type' }).getByRole('option').count()).toBeGreaterThan(0);
+        await page.keyboard.press('Escape');
+        await locators.priority.click();
+        await expect(page.getByRole('listbox', { name: 'Priority' }).getByRole('option')).toContainText(['Critical', 'High', 'Medium', 'Low']);
       }
       if (operation === 2) {
         await locators.cancel.click();
@@ -87,7 +90,10 @@ for (let index = 0; index < 62; index++) {
       if (operation === 3) { await expect(l.board).toBeVisible(); await expect(l.create).toBeVisible(); return; }
       await l.create.click();
       await expect(l.title).toBeVisible(); await expect(l.module).toBeVisible(); await expect(l.steps).toBeVisible(); await expect(l.expected).toBeVisible();
-      if (operation === 1) await expect(l.stageOptions).toContainText(['Smoke', 'Regression', 'SIT', 'QA', 'UAT']);
+      if (operation === 1) {
+        await l.stage.click();
+        await expect(page.getByRole('listbox', { name: 'Test stage' }).getByRole('option')).toContainText(['Smoke', 'Regression', 'SIT', 'QA', 'UAT']);
+      }
       if (operation === 2) { await l.cancel.click(); await expect(l.editorHeading).toHaveCount(0); }
       return;
     }

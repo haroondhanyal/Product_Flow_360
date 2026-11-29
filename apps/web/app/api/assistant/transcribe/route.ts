@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   if (typeof body.audio !== 'string' || body.audio.length > 2_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.audio)) {
     return NextResponse.json({ error: 'Voice note is invalid or longer than the 15-second limit.' }, { status: 413 });
   }
-  const language = typeof body.language === 'string' && /^[a-z-]{2,12}$/i.test(body.language) ? body.language : 'ur-PK';
+  const language = typeof body.language === 'string' && /^[a-z-]{2,12}$/i.test(body.language) ? body.language : 'en-PK';
   try {
     const response = await fetch(`${ollama}/api/chat`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(170000),

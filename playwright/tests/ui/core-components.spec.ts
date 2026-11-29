@@ -9,10 +9,10 @@ import { RtmPage } from '../../src/ui/pages/rtm.page';
 
 test.describe('@ui @component Settings', () => {
   test.beforeEach(async ({ page }) => { await new SettingsPage(page).open(); await brandAllure('Settings'); });
-  test('theme choices are visible', async ({ page }) => { const l = new SettingsPage(page).locators; await expect(l.themes).toBeVisible(); await expect(l.themes.getByRole('button')).toHaveCount(8); });
+  test('theme choices are visible', async ({ page }) => { const l = new SettingsPage(page).locators; await expect(l.themes).toBeVisible(); await expect(l.themes.getByRole('button')).toHaveCount(20); });
   test('Ocean Blue selection is saved', async ({ page }) => { const l = new SettingsPage(page).locators; await l.theme('Ocean Blue').click(); await expect(l.theme('Ocean Blue')).toHaveAttribute('aria-pressed', 'true'); await expect(l.note).toContainText('Ocean Blue selected'); });
   test('Midnight selection is saved', async ({ page }) => { const l = new SettingsPage(page).locators; await l.theme('Midnight').click(); await expect(l.theme('Midnight')).toHaveAttribute('aria-pressed', 'true'); await expect(l.note).toContainText('Midnight selected'); });
-  test('primary button colour can change', async ({ page }) => { const l = new SettingsPage(page).locators; await expect(l.colours).toBeVisible(); await l.colour('Blue').click(); await expect(l.colour('Blue')).toHaveAttribute('aria-pressed', 'true'); });
+  test('primary button colour can change', async ({ page }) => { const l = new SettingsPage(page).locators; await expect(l.colours).toBeVisible(); await l.colour('Ocean').click(); await expect(l.colour('Ocean')).toHaveAttribute('aria-pressed', 'true'); });
   test('profile action is available', async ({ page }) => { await expect(new SettingsPage(page).locators.profile).toBeVisible(); });
 });
 

@@ -1,0 +1,2 @@
+.workforce-mywork-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.workforce-mywork-actions .text-button{display:inline-flex;align-items:center;gap:5px}.my-work .workforce-mywork-actions button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:32px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);text-align:center}
+@media(max-width:760px){.workforce-mywork-actions{width:100%;justify-content:flex-start}}

@@ -40,7 +40,7 @@ export function LifecycleBoard({kind, requests, onOpenRequest, workspaceId}: {ki
     } catch (error) { setError((error as Error).message); setBlocked(true); }
     setReady(true);
   }, []);
-  useEffect(() => { if (!editing && !selected) return; const close = (event: KeyboardEvent) => { if (event.key === 'Escape') { setEditing(null); setSelectedId(''); } }; window.addEventListener('keydown', close); return () => window.removeEventListener('keydown', close); }, [Boolean(editing), Boolean(selectedId)]);
+  useEffect(() => { if (!editing && !selected) return; const close = (event: KeyboardEvent) => { if (event.key !== 'Escape' || editing) return; setEditing(null); setSelectedId(''); }; window.addEventListener('keydown', close); return () => window.removeEventListener('keydown', close); }, [Boolean(editing), Boolean(selectedId)]);
   useEffect(() => {
     if (!dialogOpen) return;
     const body = document.body, root = document.documentElement, scrollY = window.scrollY;

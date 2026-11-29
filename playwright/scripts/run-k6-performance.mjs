@@ -28,6 +28,13 @@ const profiles = [
   { name: 'English locale header', headers: { 'Accept-Language': 'en-US,en;q=0.8' }, query: '' },
   { name: 'cache-bypass query', headers: { Accept: '*/*' }, query: i => `?pf360_case=${i + 1}` },
 ];
+const expandedFocuses = [
+  'Workspace shell cold start', 'Workspace shell warm navigation', 'Workspace shell content integrity', 'Workspace shell no-cache delivery',
+  'Workspace shell locale negotiation', 'Workspace shell cache-bypass delivery', 'Application bundle cold delivery', 'Application bundle warm delivery',
+  'Application bundle content integrity', 'Application bundle no-cache delivery', 'Application bundle locale negotiation', 'Application bundle cache-bypass delivery',
+  'Brand asset cold delivery', 'Brand asset warm delivery', 'Brand asset content integrity', 'Brand asset no-cache delivery',
+  'Brand asset locale negotiation', 'Brand asset cache-bypass delivery', 'Workspace HTML response stability', 'Static asset response stability',
+];
 mkdirSync(runDir, { recursive: true });
 
 const toolCheck = spawnSync(k6, ['version'], { encoding: 'utf8' });
@@ -44,10 +51,16 @@ const routes = [
   { path: appBundle, label: 'Workspace JavaScript bundle', suite: 'UI assets', expectedContentType: 'javascript', budget: 1500 },
   { path: '/logo.svg', label: 'ProductFlow brand asset', suite: 'Static assets', expectedContentType: 'image/svg+xml', budget: 750 },
 ];
-const cases = Array.from({ length: 150 }, (_, i) => {
-  const route = routes[i % routes.length];
-  const [suite, focus] = patterns[Math.floor(i / routes.length) % patterns.length];
-  const profile = profiles[Math.floor(i / (routes.length * patterns.length)) % profiles.length];
+const cases = Array.from({ length: 170 }, (_, i) => {
+  const expanded = i >= 150 ? i - 150 : null;
+  const routeIndex = expanded === null ? i % routes.length : Math.floor(expanded / 6) % routes.length;
+  const route = routes[routeIndex];
+  const [suite, focus] = expanded === null
+    ? patterns[Math.floor(i / routes.length) % patterns.length]
+    : [route.suite, expandedFocuses[expanded]];
+  const profile = expanded === null
+    ? profiles[Math.floor(i / (routes.length * patterns.length)) % profiles.length]
+    : profiles[expanded % profiles.length];
   const ordinal = String(i + 1).padStart(3, '0');
   return {
     id: `K6-${ordinal}`,

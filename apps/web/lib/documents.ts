@@ -9,16 +9,16 @@ export type DocumentInfo = {
   size: number;
   uploadedAt: string;
 };
-type StoredDocument = DocumentInfo & { blob: Blob };
+type StoredDocument = DocumentInfo & { bytes?: ArrayBuffer; blob?: Blob; mimeType?: string };
 
-export async function validateDocument(file: File): Promise<void> {
+export async function validateDocument(file: File, maxBytes = MAX_DOCUMENT_BYTES): Promise<void> {
   const extension = file.name.split('.').pop()?.toLowerCase();
   if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'mp4', 'webm', 'mov', 'xlsx', 'xls', 'csv', 'json', 'txt', 'log'].includes(extension ?? '')) return validateEvidence(file);
   if (!['pdf', 'doc', 'docx', 'ppt', 'pptx'].includes(extension ?? '')) {
     throw new Error('Choose a supported project document: PDF, Word, PowerPoint, Excel, CSV, image, video, JSON, TXT or LOG.');
   }
   if (file.size === 0) throw new Error('Empty documents cannot be attached.');
-  if (file.size > MAX_DOCUMENT_BYTES) throw new Error('Each document must be 25 MB or smaller (26,214,400 bytes).');
+  if (file.size > maxBytes) throw new Error(`Each document must be ${(maxBytes / (1024 * 1024)).toLocaleString()} MB or smaller.`);
   const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
   const startsWith = (signature: number[]) => signature.every((byte, index) => bytes[index] === byte);
   const valid = extension === 'pdf'
@@ -29,12 +29,12 @@ export async function validateDocument(file: File): Promise<void> {
   if (!valid) throw new Error('The document format does not match its file extension. Choose the original PDF or Word file.');
 }
 
-export async function validateEvidence(file: File): Promise<void> {
+export async function validateEvidence(file: File, maxBytes = MAX_DOCUMENT_BYTES): Promise<void> {
   const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
-  if (['pdf', 'doc', 'docx', 'ppt', 'pptx'].includes(extension)) return validateDocument(file);
+  if (['pdf', 'doc', 'docx', 'ppt', 'pptx'].includes(extension)) return validateDocument(file, maxBytes);
   if (!EVIDENCE_ACCEPT.split(',').includes('.' + extension)) throw new Error('Choose a supported screenshot, video, PDF, Word, PowerPoint or Excel document.');
   if (!file.size) throw new Error('Empty evidence cannot be attached.');
-  if (file.size > MAX_DOCUMENT_BYTES) throw new Error('Each evidence file must be 25 MB or smaller.');
+  if (file.size > maxBytes) throw new Error(`Each evidence file must be ${(maxBytes / (1024 * 1024)).toLocaleString()} MB or smaller.`);
   const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer());
   const matches = (signature: number[], offset = 0) => signature.every((byte, i) => bytes[i + offset] === byte);
   const text = new TextDecoder().decode(bytes);
@@ -58,8 +58,10 @@ export function evidenceMime(name: string): string | undefined {
 export async function previewDocument(id: string): Promise<Blob> {
   const document = await transaction<StoredDocument | undefined>('readonly', store => store.get(id));
   if (!document) throw new Error('Evidence is no longer available.');
-  const type = evidenceMime(document.name) ?? document.blob.type ?? 'application/octet-stream';
-  return document.blob.slice(0, document.blob.size, type);
+  const type = evidenceMime(document.name) ?? document.mimeType ?? 'application/octet-stream';
+  if (document.bytes) return new Blob([document.bytes], { type });
+  if (document.blob) return document.blob.slice(0, document.blob.size, type);
+  throw new Error('Evidence data is unavailable.');
 }
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -97,7 +99,7 @@ export async function listDocuments(requestId: string): Promise<DocumentInfo[]> 
     const documents: DocumentInfo[] = [];
     cursor.onsuccess = () => {
       if (!cursor.result) return;
-      const { blob: _blob, ...info } = cursor.result.value as StoredDocument;
+      const { bytes: _bytes, blob: _blob, mimeType: _mimeType, ...info } = cursor.result.value as StoredDocument;
       documents.push(info);
       cursor.result.continue();
     };
@@ -106,17 +108,22 @@ export async function listDocuments(requestId: string): Promise<DocumentInfo[]> 
   });
 }
 
-export async function attachDocument(requestId: string, file: File, evidence = false): Promise<DocumentInfo> {
-  await (evidence ? validateEvidence(file) : validateDocument(file));
+export async function attachDocument(requestId: string, file: File, evidence = false, maxBytes = MAX_DOCUMENT_BYTES): Promise<DocumentInfo> {
+  if (evidence) await validateEvidence(file, maxBytes);
+  else await validateDocument(file, maxBytes);
   const info: DocumentInfo = { id: crypto.randomUUID(), requestId, name: file.name, size: file.size, uploadedAt: new Date().toISOString() };
-  await transaction('readwrite', store => store.add({ ...info, blob: file } satisfies StoredDocument));
+  // Store bytes rather than File/Blob objects; Safari can reject their IndexedDB structured clone.
+  const bytes = await file.arrayBuffer();
+  await transaction('readwrite', store => store.add({ ...info, bytes, mimeType: file.type } satisfies StoredDocument));
   return info;
 }
 
 export async function downloadDocument(id: string): Promise<void> {
   const document = await transaction<StoredDocument | undefined>('readonly', store => store.get(id));
   if (!document) throw new Error('This document is no longer available. Reopen the request to refresh the list.');
-  const url = URL.createObjectURL(document.blob);
+  const blob = document.bytes ? new Blob([document.bytes], { type: evidenceMime(document.name) ?? document.mimeType ?? 'application/octet-stream' }) : document.blob;
+  if (!blob) throw new Error('This document is no longer available. Reopen the request to refresh the list.');
+  const url = URL.createObjectURL(blob);
   const anchor = window.document.createElement('a');
   anchor.href = url;
   anchor.download = document.name;

@@ -13,7 +13,7 @@ Feature: RTM delivery matrix
     Given an authenticated BDD user opens the "RTM" screen
     When the user starts a new record on "RTM"
     Then the common creation fields are visible for "RTM"
-    And the supported options include "100 test cases,200 test cases,300 test cases,500 test cases"
+    And the supported options include "100 test cases|200 test cases|300 test cases|500 test cases|750 test cases|1,000 test cases|1,500 test cases"
 
   Scenario: Select a larger initial RTM volume
     Given an authenticated BDD user opens the "RTM" screen

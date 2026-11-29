@@ -1,5 +1,3 @@
-import { readFileSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { allure } from 'allure-playwright';
 import { environment } from '../../config/environment';
@@ -7,11 +5,8 @@ import { environment } from '../../config/environment';
 type Evidence = { page: Page; show: (title: string, method: string, endpoint: string, status: number, body: string) => Promise<void> };
 export const apiTest = base.extend<{ apiEvidence: Evidence }>({
   apiEvidence: async ({ browser }, use, testInfo) => {
-    const dir = resolve(process.cwd(), 'playwright/artifacts/api-videos');
-    mkdirSync(dir, { recursive: true });
-    const context = await browser.newContext({ recordVideo: { dir }, viewport: { width: 1440, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
-    await page.goto(environment.baseUrl);
     const evidence: Evidence = {
       page,
       show: async (title, method, endpoint, status, body) => {
@@ -22,9 +17,7 @@ export const apiTest = base.extend<{ apiEvidence: Evidence }>({
       await use(evidence);
       await allure.attachment('API response screenshot', await page.screenshot({ fullPage: true }), 'image/png');
     } finally {
-      const video = page.video();
       await context.close();
-      if (video) await allure.attachment('API execution video', readFileSync(await video.path()), 'video/webm');
     }
   },
 });

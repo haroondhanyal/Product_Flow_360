@@ -19,7 +19,7 @@ function readStore() {
     workspaces: Array<Record<string, unknown>>;
     memberships: Array<Record<string, unknown>>;
     records: Array<{ id: string; workspaceId: string; projectId: string | null; entityType: string; title: string; status: string; payload: Record<string, unknown>; createdBy: string; updatedBy: string }>;
-    audits: Array<{ entityId: string; action: string; workspaceId: string; after: unknown }>;
+    audits: Array<{ entityId: string; action: string; workspaceId: string; before: unknown; after: unknown }>;
   };
 }
 
@@ -137,3 +137,38 @@ test('@database PF360-DB-080 read query confirms seeded user workspace and membe
   expect(workspace).toBeTruthy();
   expect(membership).toMatchObject({ userId: user?.id, workspaceId, role: 'Super Admin' });
 });
+
+// 20 additional cases verify each entity's update audit keeps both snapshots.
+for (let index = 0; index < 20; index++) {
+  const entity = entities[index % entities.length];
+  const caseId = String(index + 81).padStart(3, '0');
+  test(`@database PF360-DB-${caseId} UPDATE audit preserves before and after snapshots for ${entity}`, async ({ request, apiEvidence }: ApiHarness) => {
+    const record = await createRecord(request, entity, `DB-audit-${caseId}-${randomUUID()}`);
+    const update = {
+      workspaceId,
+      projectId: null,
+      title: `${record.title}-revised`,
+      status: index % 2 === 0 ? 'In Progress' : 'Ready',
+      payload: { priority: index % 2 === 0 ? 'Critical' : 'High', source: 'database-automation', revision: caseId },
+    };
+    const response = await request.post(`${root}/api/${entity}/${record.id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      data: update,
+    });
+    const result = await response.json();
+    const store = readStore();
+    const stored = store.records.find(row => row.id === record.id);
+    const audit = store.audits.find(row => row.entityId === record.id && row.action === 'updated');
+    await showResult({ request, apiEvidence }, `Database UPDATE audit · ${entity} · ${caseId}`, 'POST', `/api/${entity}/${record.id}`, response.status(), {
+      response: result,
+      persistedRow: stored,
+      auditBefore: audit?.before,
+      auditAfter: audit?.after,
+    });
+    expect(response.status()).toBe(201);
+    expect(stored).toMatchObject({ id: record.id, title: update.title, status: update.status, payload: update.payload });
+    expect(audit).toMatchObject({ entityId: record.id, action: 'updated', workspaceId });
+    expect(audit?.before).toMatchObject({ priority: 'High', source: 'database-automation' });
+    expect(audit?.after).toMatchObject({ title: update.title, status: update.status, payload: update.payload });
+  });
+}

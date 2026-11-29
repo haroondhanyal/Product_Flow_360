@@ -15,13 +15,13 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Delivery | Workspace-scoped projects, RFCs, requirements, RTMs, tests, defects, approvals, billing, revenue assurance, releases, reports, and evidence. |
 | Collaboration | Invite a PTCL colleague or any email address to a delivery project with a unique, seven-day acceptance link and invitation status. My Work includes role-aware review actions, a local approval audit, traceability gaps, saved RFC views, and notifications. |
 | RFC intake | Import an `.eml` file into a prefilled RFC draft; review its extracted subject/body and preserved source attachment before creating the RFC. |
-| AI assistant | Product and customer-support modes, local Ollama status, workspace-aware prompts, document/image context, and voice notes. |
+| AI assistant | Product and customer-support modes, local Ollama status, workspace-aware prompts, document/image context, and voice notes. Voice input defaults to English (Pakistan), with English (US) and Hindi choices; Urdu is not offered in the language dropdown. |
 | Uploads | RFC and evidence files up to 25 MB each; profile and workspace photos accept images up to 10 MB and are optimized in the browser. |
 | Appearance | 20 workspace themes and 30 named primary-action color palettes, saved per browser. |
 | Versioning | Manually set major or major.minor record versions (for example `v2` or `v1.2`), with previous and saved snapshots in the record audit history. |
 | Access | Employee signup, administrator approval, login, profile, and administrator-reviewed employee password recovery in the browser prototype. Fresh demo browsers generate local-only credentials. |
-| Automation | **580 functional cases** in the branded Allure report: 260 UI, 120 API, 80 database persistence, and 120 BDD. |
-| Performance | **150 k6 workloads**, with a combined ProductFlow dashboard and native Grafana k6 HTML report. Latest saved run: 150/150 workloads passed and 1,500 requests recorded. |
+| Automation | **687 functional cases** in the current suite: 314 UI, 120 API, 100 database persistence, and 153 BDD. |
+| Performance | **170 k6 workloads**, with a combined ProductFlow dashboard and native Grafana k6 HTML report. Pass totals depend on the latest local run. |
 | Stack | Next.js 16 and React 19 web app; NestJS 12 API with a local JSON development store; TypeScript automation. |
 
 ## Product journey
@@ -53,17 +53,26 @@ Lifecycle records can be assigned a manual version using a whole number or major
 | Command Center | Portfolio overview, request pipeline, metrics, alerts, and saved project RTMs with a direct open action. |
 | Workspaces and products | Select a workspace, register projects, and browse a workspace-scoped product portfolio. |
 | Change requests | Create and manage RFCs with product, department, segment, delivery project, status, owner, priority, due date, documents, and linked delivery work. Import `.eml` files into drafts, save named filters, and open an RFC to review or download its attached files. |
-| My Work | Workspace-scoped assigned items, employee review inbox, manager/admin review queue, decisions, local audit trail, and RFC requirement/test coverage gaps. |
+| My Work | Assigned and created WorkForce tasks, private to-dos and rich notes, review inbox, local approval audit, and RFC requirement/test coverage gaps. |
+| WorkForce 360 | Team delivery hub with clickable workspace metrics, workload by team, upcoming deadlines, delivery progress, a seven-status task board, calendar, daily planner, standups, team management, workload reports, notifications, and task settings. Tasks support multiple assignees, icon-based team/type/priority/status indicators, evidence, threaded discussion, comment edit/delete, independent comment/activity visibility, deletion history, restore, and export. |
 | Project teams | Invite a directory colleague or email address, copy a unique URL or review/send the email draft, then accept or decline from the invited account. |
 | Requirements and RTM | Capture requirements, create or import matrices, and connect requirements to test coverage. |
 | Test Management and Defects | Define cases, execute or retest, record outcomes, view or download evidence, and triage issues. |
 | UAT, billing, revenue, and releases | Review approval and validation records, then check release readiness. |
-| AI Assistant | Ask the local Product Copilot about delivery work, attach supported files, or switch to customer-support mode. |
+| AI Assistant | Ask the local Product Copilot about delivery work, attach supported files, record voice notes, or switch to customer-support mode. Voice input defaults to English (Pakistan), with English (US) and Hindi choices. |
 | Admin Board | Review employee signups, roles, departments, and employee password reset requests. |
+
+### WorkForce 360 and My Work details
+
+**WorkForce 360** connects team assignments to a shared delivery flow. The Overview shows workspace totals, team workload bars, upcoming deadlines and completion progress; selecting a metric or team opens matching work. The Task Board has lanes for Assigned, Accepted, In Progress, On Hold, Pending Review, Changes Requested and Completed. Task cards and details show status, type, priority, due date, team and assignees with consistent Lucide icons. A task can be assigned to multiple active employees. Evidence supports up to seven files at 50 MB each, including common image, PDF, Office and text formats; browser/device storage limits still apply.
+
+Task details include discussion with commenter identity and timestamps, attachments, and separate **View/Hide comments** and **Show/Hide activity** controls. Deleting a comment leaves an actor/timestamp entry in task activity. Daily Planner, calendar, team standups (yesterday/today/blockers and linked tasks), team management, workload views, performance reports, notification controls and default-priority settings are available from the same module.
+
+**My Work** combines assigned WorkForce tasks with private personal to-dos and private notes. To-dos support status, priority, due date, details, progress notes, comments and file/image attachments; a personal to-do can be sent as a WorkForce task with its context and updates. History and Trash views support recovery, and personal history can be filtered across a two- or three-year window. Rich notes support text styles, fonts, font sizes, colors, alignment, headings, lists, tables, links, images and file attachments. Notes and personal items are saved in this browser; clearing browser storage can remove local data.
 
 ### Screen-by-screen screenshots
 
-The screenshots below were recaptured from the current production build in a clean Chromium browser on 24 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password.
+The screenshots below were recaptured from the current workspace build in a clean Chromium browser on 29 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password.
 
 | Login | Sign up | Password recovery | Command Center |
 | --- | --- | --- | --- |
@@ -95,7 +104,15 @@ The screenshots below were recaptured from the current production build in a cle
 
 | My Work |
 | --- |
-| <img src="docs/images/screens/29-my-work.png" alt="My Work page with assigned delivery records and review actions" width="640"> |
+| <img src="docs/images/screens/29-my-work.png" alt="My Work overview with a saved personal to-do, progress updates, notes, and assigned delivery records" width="640"> |
+
+| WorkForce 360 overview | WorkForce task board | WorkForce task detail |
+| --- | --- | --- |
+| <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 overview with delivery metrics, team workload, deadlines, and progress" width="320"> | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce task board with status lanes, priorities, assignees, due dates, and task types" width="320"> | <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task detail with assignees, icon-based priority and status, evidence, comments, and activity" width="320"> |
+
+| My Work to-dos | My Work rich note editor | My Work overview |
+| --- | --- | --- |
+| <img src="docs/images/screens/36-my-work-todos.png" alt="Private My Work to-do with priority, due date, progress note and image evidence" width="320"> | <img src="docs/images/screens/37-my-work-note-editor.png" alt="My Work rich note editor with formatting, lists, tables, links, image, and file controls" width="320"> | <img src="docs/images/screens/35-my-work-overview.png" alt="My Work overview with retained personal tasks, notes, and team delivery work" width="320"> |
 
 | Tablet header |
 | --- |
@@ -164,9 +181,9 @@ The API provides JWT login, workspace-scoped entities, dashboard endpoints, and 
 | `playwright/tests/ui` | Playwright browser tests. |
 | `playwright/features`, `playwright/step-definitions` | Executable Cucumber BDD scenarios and steps. |
 | `playwright/src/ui/locators`, `playwright/src/ui/pages` | Screen selectors and page objects. |
-| `playwright/performance` | 150 workload definitions, k6 runner script, and combined report dashboard template. |
+| `playwright/performance` | 170 workload definitions, k6 runner script, and combined report dashboard template. |
 | `playwright/scripts` | Allure, API, BDD, and k6 runners/report generation. |
-| `docs/images/automation-report-snapshots` | Latest captured Allure, combined k6, and native k6 report screenshots. |
+| `docs/images/automation-report-snapshots` | Saved visual snapshots from prior Allure and k6 runs. Regenerate reports for current suite results. |
 | `docs` | Product notes, implementation status, and documentation images. |
 
 ## Run locally
@@ -199,58 +216,46 @@ npm run api:dev
 
 ```mermaid
 flowchart LR
-  UI[260 UI cases] --> Allure[Branded 580-case Allure report]
+  UI[314 UI cases] --> Allure[Branded 687-case Allure report]
   API[120 API cases] --> Allure
-  DB[80 database cases] --> Allure
-  BDD[120 BDD cases] --> Allure
-  Allure --> K6[150 k6 workloads]
-  K6 --> Combined[Combined 730-case performance dashboard]
+  DB[100 database cases] --> Allure
+  BDD[153 BDD cases] --> Allure
+  Allure --> K6[170 k6 workloads]
+  K6 --> Combined[Combined 857-case performance dashboard]
   K6 --> Native[Native Grafana k6 HTML report]
 ```
 
-### Latest report screenshots
+### Current report results
 
-The screenshots below show the generated reports. The functional Allure run has four top-level sections. The k6 dashboard joins those 580 functional results with 150 performance workloads; the native k6 export shows the time-series view from the same run.
+Generate Allure and k6 reports from the current suite using the commands below. Saved screenshots under `docs/images/automation-report-snapshots` represent prior runs and are not used as current pass/fail evidence.
 
-#### Allure: 580 functional cases
-
-![ProductFlow 360 branded Allure report showing 580 test cases across UI, BDD, API, and database suites](docs/images/automation-report-snapshots/allure-latest.png)
-
-#### Combined performance: 730 functional and k6 cases
-
-![ProductFlow 360 combined performance dashboard showing 650 cases, latest pass totals, and workload latency](docs/images/automation-report-snapshots/k6-performance-latest.png)
-
-#### Native Grafana k6 report
-
-![Native Grafana k6 web dashboard export showing request rate, request duration, virtual users, and transfer rate](docs/images/automation-report-snapshots/native-k6-latest.png)
-
-### What the 580 functional cases cover
+### What the 687 functional cases cover
 
 | Allure section | Count | Coverage |
 | --- | ---: | --- |
-| **UI Automation** | **260** | Chromium UI navigation, module availability, record forms, field and selector contracts, cancel/draft recovery, search and empty states, and workflow interactions. Includes smoke, regression, and negative search coverage across the workspace, RTM, test management, defects, requirements, billing validation, revenue assurance, releases, settings, and related screens. |
+| **UI Automation** | **314** | Chromium UI navigation and interaction coverage, including 40 new cases across lifecycle boards, test management, RTM, Workspace tools, and settings. Existing form, status, search, responsive layout, and workflow checks remain included. |
 | **APIs Automation** | **120** | API health/readiness; login input validation and credential cases; success/token contracts; missing, malformed, or invalid authorization; protected resource checks; entity create/read workflows; and dashboard endpoint access. The runner creates an isolated temporary API store and test account for the API suite. |
-| **Database Validation** | **80** | Persisted writes, workspace-scoped reads, updates, audit rows, rejected invalid writes, workspace isolation, store integrity, and user/workspace membership checks. These exercise the API's isolated local JSON store; they are not live PostgreSQL tests. Every case includes screenshot and video evidence in Allure. |
-| **BDD Cases** | **120** | Gherkin-driven delivery board visibility, creation form fields, draft cancellation, unmatched searches, and supported workflow options across Defects, Requirements, Revenue Assurance, Test Management, and RTM. This includes the original component feature scenarios and the expanded BDD case catalogue. |
-| **Total** | **580** | One branded Allure report with UI Automation, APIs Automation, Database Validation, and BDD Cases suites. |
+| **Database Validation** | **100** | Persisted writes, workspace-scoped reads, updates, audit rows, rejected invalid writes, workspace isolation, store integrity, and user/workspace membership checks. Includes 20 added UPDATE audit cases that verify before/after snapshots for each entity. These exercise the API's isolated local JSON store; they are not live PostgreSQL tests. Every case includes screenshot and video evidence in Allure. |
+| **BDD Cases** | **153** | Gherkin workflows cover delivery board navigation, form acceptance, priorities, search/filter controls, negative searches, and draft cancellation across ProductFlow modules. Thirty-three new tagged scenarios extend acceptance coverage. |
+| **Total** | **687** | One branded Allure report with UI Automation, APIs Automation, Database Validation, and BDD Cases suites. |
 
-The 260 UI cases include the original UI coverage plus 45 navigation smoke checks, 62 regression checks for forms and board controls, and 70 negative unmatched-search checks. Allure groups tests by suite/component and includes the evidence produced by each layer: browser screenshots/videos for UI, BDD, API, and database flows, plus request/response and persisted-row evidence for API and database checks.
+The UI automation includes 40 added cases covering five delivery modules, test management, RTM, Workspace tools, and settings, alongside navigation smoke, form regression, and negative unmatched-search coverage. UI tests use `@smoke`, `@regression`, `@uat`, `@e2e`, and `@negative` tags. Allure records readable test steps and screenshot evidence for UI and BDD runs, plus request/response and persisted-row evidence for API and database checks.
 
-### What the 150 k6 workloads cover
+### What the 170 k6 workloads cover
 
-The k6 suite targets the local ProductFlow 360 workspace page, the JavaScript bundle discovered from that page, and the ProductFlow logo asset. Its 150 uniquely named cases cross three target resources with 10 workload focuses and five request profiles:
+The k6 suite targets the local ProductFlow 360 workspace page, the JavaScript bundle discovered from that page, and the ProductFlow logo asset. It contains 150 baseline workloads plus 20 added response-stability and delivery-resource checks, for 170 uniquely named workloads total:
 
 | Dimension | Breakdown |
 | --- | --- |
 | Workload focuses | Smoke: cold and warm response, content type; Regression: repeated navigation, body integrity, latency budget; Capacity baseline: one-VU baseline, steady request handling, availability; Resilience: short-interval availability. |
 | Request profiles | Standard request, browser Accept headers, no-cache headers, English locale header, and cache-bypass query. |
 | Targets | Workspace HTML (`/`), its discovered JavaScript bundle, and `/logo.svg`. |
-| Default execution | 10 requests per case, one virtual user: 1,500 total HTTP requests in the latest saved run. |
+| Default execution | 10 requests per case, one virtual user by default; total requests vary with configured workload repeats. |
 | Checks | HTTP 200, expected response content type, non-empty response body, and per-route latency budget. k6 thresholds also check failed-request rate, overall p95 latency, and check pass rate. |
 
 The default profile is a low-load local baseline, not a production capacity claim. Configure it with `PF360_K6_REPEATS`, `PF360_K6_VUS`, `PF360_K6_MAX_DURATION`, `PF360_PERF_BASE_URL`, and `K6_BIN` as needed. The combined dashboard provides latency comparisons, workload search and details, six visual modes, and CSV/JSON/raw-metric downloads. The native export is generated by k6's [web dashboard output](https://grafana.com/docs/k6/latest/results-output/web-dashboard/).
 
-Latest functional run (6 October 2026): Allure **580/580 passed** (260 UI, 120 API, 80 database, 120 BDD). Latest k6 run (6 October 2026): **150/150 passed**, **1,500 requests**, overall request p95 **4.07 ms**. These timing values describe that local run and depend on the host and app build.
+The latest functional and k6 pass totals are recorded from the current generated reports below. Performance timing is a local baseline and varies with the host and app build.
 
 ### Generate the reports
 
@@ -268,7 +273,7 @@ npm run test:allure
 npm run test:k6
 ```
 
-The Allure runner generates the 580 functional results. The k6 runner consumes that Allure data and creates its 150 workload results and native HTML export. **Run k6 after Allure:** Allure report generation cleans the output folder and can remove existing performance files. To refresh only the report from current Allure results, use `npm run report:allure`, then run `npm run test:k6` again to restore the combined performance files.
+The Allure runner generates 687 functional results. The k6 runner consumes that Allure data and creates its 170 workload results and native HTML export. **Run k6 after Allure:** Allure report generation cleans the output folder and can remove existing performance files. To refresh only the report from current Allure results, use `npm run report:allure`, then run `npm run test:k6` again to restore the combined performance files.
 
 Open the reports in Chrome:
 

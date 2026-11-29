@@ -41,7 +41,8 @@ test.describe('@ui @matrix Module form coverage', () => {
     for (const label of ['Module', 'Test case title', 'Objective', 'Preconditions', 'Steps', 'Expected result']) {
       await expect(page.getByRole('textbox', { name: label, exact: true })).toBeVisible();
     }
-    await expect(page.getByRole('combobox', { name: 'Stage' }).locator('option')).toContainText(['Smoke', 'Regression']);
+    await page.getByRole('combobox', { name: 'Test stage' }).click();
+    await expect(page.getByRole('listbox', { name: 'Test stage' }).getByRole('option')).toContainText(['Smoke', 'Regression']);
   });
 
   test('defect form exposes triage and observed result fields', async ({ page }) => {

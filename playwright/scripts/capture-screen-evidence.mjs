@@ -77,6 +77,42 @@ for (const [file, name] of screens) {
   }
   console.log(`Captured ${name}`);
 }
+await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'WorkForce 360' }).click();
+await page.getByRole('heading', { name: 'WorkForce 360', exact: true }).waitFor();
+await captureScreenshot({ path: resolve(output, '32-workforce-overview.png'), fullPage: true, animations: 'disabled' });
+await page.getByRole('tablist').getByRole('button', { name: 'Task Board', exact: true }).click();
+await captureScreenshot({ path: resolve(output, '33-workforce-task-board.png'), fullPage: true, animations: 'disabled' });
+await page.locator('.wf-board-task').first().click();
+await page.locator('.wf-detail').waitFor();
+await captureScreenshot({ path: resolve(output, '34-workforce-task-detail.png'), fullPage: true, animations: 'disabled' });
+await page.locator('.wf-detail .wf-close').click();
+
+await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'My work' }).click();
+await page.getByLabel('To-do').fill('Prepare weekly delivery review');
+await page.getByLabel('Due date').last().fill('2026-12-18');
+await page.getByLabel('Priority').last().selectOption('High');
+await page.getByLabel('Details / notes').fill('Review milestones, open risks, owner updates and evidence before the weekly team sync.');
+await page.getByRole('button', { name: 'Add task' }).click();
+const sampleTodo = page.locator('.personal-todo').filter({ hasText: 'Prepare weekly delivery review' });
+const todoMessages = sampleTodo.locator('.todo-message-form');
+await todoMessages.getByLabel('Note text').fill('Collect status updates and confirm the next release checkpoint.');
+await todoMessages.locator('.todo-attach input').setInputFiles({ name: 'review-checklist.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/SscAAAAAScSgAAABl0RVh0Q29tbWVudABDcmVhdGVkIHdpdGggR0lNUFeBDhcAAAAASUVORK5CYII=', 'base64') });
+await todoMessages.getByRole('button', { name: 'Post note' }).click();
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(150);
+await captureScreenshot({ path: resolve(output, '36-my-work-todos.png'), fullPage: true, animations: 'disabled' });
+await page.getByRole('button', { name: 'New note' }).click();
+await page.getByLabel('Note title').fill('Weekly delivery review');
+await page.getByRole('textbox', { name: 'Note content' }).fill('Milestones, decisions and follow-ups for the delivery team.');
+await page.getByRole('button', { name: 'Insert table' }).click();
+await page.locator('.note-toolbar-upload[title="Attach files"] input').setInputFiles({ name: 'delivery-review.txt', mimeType: 'text/plain', buffer: Buffer.from('Weekly delivery review notes.') });
+await captureScreenshot({ path: resolve(output, '37-my-work-note-editor.png'), fullPage: true, animations: 'disabled' });
+await page.getByRole('button', { name: 'Save note' }).click();
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(150);
+await captureScreenshot({ path: resolve(output, '29-my-work.png'), fullPage: true, animations: 'disabled' });
+await captureScreenshot({ path: resolve(output, '35-my-work-overview.png'), fullPage: true, animations: 'disabled' });
+
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Overview' }).click();
 await page.setViewportSize({ width: 390, height: 844 });
 await captureScreenshot({ path: resolve(output, '18-mobile-overview.png'), fullPage: true, animations: 'disabled' });
@@ -130,6 +166,16 @@ await page.goto(`${baseURL}/reports/allure/index.html`);
 await page.locator('.pf360-report-brand').waitFor();
 await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/allure-latest.png'), fullPage: false, animations: 'disabled' });
 console.log('Captured current Allure report overview');
+await page.goto(`${baseURL}/reports/allure/performance/index.html`);
+if (await page.locator('.brand-center').isVisible().catch(() => false)) {
+  await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/k6-performance-latest.png'), fullPage: false, animations: 'disabled' });
+  console.log('Captured current combined performance report');
+} else console.log('Skipped combined performance report: no generated k6 report is available');
+await page.goto(`${baseURL}/reports/allure/performance/native-k6-report.html`);
+if (await page.locator('h1').first().isVisible().catch(() => false)) {
+  await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/native-k6-latest.png'), fullPage: false, animations: 'disabled' });
+  console.log('Captured current native k6 report');
+} else console.log('Skipped native k6 report: no generated k6 report is available');
 await copyFile(resolve(output, '01-command-center.png'), resolve('docs/images/command-center.png'));
 await copyFile(resolve(output, '00-login.png'), resolve('docs/images/login.png'));
 await browser.close();
