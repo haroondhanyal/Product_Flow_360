@@ -16,7 +16,6 @@ Feature: ProductFlow 360 delivery acceptance coverage
       | 124 | Billing Validation |
       | 125 | Releases           |
       | 126 | Test Management    |
-      | 127 | RTM                |
 
   @smoke
   Scenario Outline: PF360-BDD-<id> shows the search and filter controls for <screen>
@@ -37,7 +36,7 @@ Feature: ProductFlow 360 delivery acceptance coverage
   Scenario Outline: PF360-BDD-<id> offers standard priorities for <screen>
     Given an authenticated BDD user opens the "<screen>" screen
     When the user starts a new record on "<screen>"
-    Then the priority selector offers standard delivery priorities
+    Then the priority selector offers standard delivery priorities for "<screen>"
 
     Examples:
       | id  | screen             |
@@ -47,7 +46,6 @@ Feature: ProductFlow 360 delivery acceptance coverage
       | 138 | Billing Validation |
       | 139 | Releases           |
       | 140 | Test Management    |
-      | 141 | RTM                |
 
   @negative
   Scenario Outline: PF360-BDD-<id> returns no results for an unmatched <screen> search

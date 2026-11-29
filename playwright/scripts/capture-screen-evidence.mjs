@@ -190,6 +190,10 @@ await page.goto(`${baseURL}/reports/allure/index.html`);
 await page.locator('.pf360-report-brand').waitFor();
 await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/allure-latest.png'), fullPage: false, animations: 'disabled' });
 console.log('Captured current Allure report overview');
+await page.goto(`${baseURL}/reports/allure/failure-triage.html`);
+await page.getByRole('heading', { name: 'Categories', exact: true }).waitFor();
+await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/categories-latest.png'), fullPage: false, animations: 'disabled' });
+console.log('Captured current category failure-triage dashboard');
 await page.goto(`${baseURL}/reports/allure/performance/index.html`);
 if (await page.locator('.brand-center').isVisible().catch(() => false)) {
   await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/k6-performance-latest.png'), fullPage: false, animations: 'disabled' });

@@ -32,7 +32,9 @@ Before(async function (this: BddWorld, scenario) {
 
 After(async function (this: BddWorld) {
   if (!this.page) return;
-  await this.attach(await this.page.screenshot({ fullPage: true }), 'image/png');
+  if (this.result?.status === 'FAILED') {
+    await this.attach(await this.page.screenshot(), 'image/png');
+  }
   await this.context.close();
 });
 

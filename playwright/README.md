@@ -1,6 +1,6 @@
 # ProductFlow 360 Automation and Reports
 
-This guide covers the functional automation suite, the branded Allure report, and the k6 performance reports. The suite contains **314 UI, 120 API, 100 database, and 153 BDD cases** (687 functional cases total), plus **170 k6 workloads**. UI coverage is tagged as smoke, regression, UAT, end-to-end, and negative. Run functional automation first and k6 second so both report sets are available together.
+This guide covers the functional automation suite, the branded Allure report, and the k6 performance reports. The suite contains **314 UI, 120 API, 100 database, and 151 BDD cases** (685 functional cases total), plus **170 k6 workloads**. UI coverage is tagged as smoke, regression, UAT, end-to-end, and negative. Run functional automation first and k6 second so both report sets are available together.
 
 ## Report overview
 
@@ -9,37 +9,38 @@ This guide covers the functional automation suite, the branded Allure report, an
 | UI Automation | 314 | Chromium UI smoke, regression, UAT, end-to-end, and negative flows across ProductFlow modules. |
 | APIs Automation | 120 | API checks grouped in Allure under the API automation section. |
 | Database Validation | 100 | API-backed persistence, read, update, audit, validation, workspace-boundary, and store-integrity checks with before/after evidence. |
-| BDD Cases | 153 | Cucumber scenarios with readable Gherkin workflows, test-type tags, and screenshot evidence. |
-| **Functional Allure total** | **687** | The four functional sections above. |
+| BDD Cases | 151 | Cucumber scenarios with readable Gherkin workflows, test-type tags, and screenshot evidence. |
+| **Functional Allure total** | **685** | The four functional sections above. |
 | k6 Performance | 170 | Local HTTP workloads with repeatable request profiles and per-workload latency details. |
-| **Combined dashboard total** | **857** | The 687 Allure cases plus 170 k6 workloads. |
+| **Combined dashboard total** | **855** | The 685 Allure cases plus 170 k6 workloads. |
 
 After both runs, open these pages from the ProductFlow web app:
 
 | Page | Local URL |
 | --- | --- |
 | Branded Allure report | <http://127.0.0.1:3100/reports/allure/index.html> |
+| Failure triage categories | <http://127.0.0.1:3100/reports/allure/failure-triage.html> |
 | Combined performance dashboard | <http://127.0.0.1:3100/reports/allure/performance/index.html> |
 | Native Grafana k6 web dashboard export | <http://127.0.0.1:3100/reports/allure/performance/native-k6-report.html> |
 
-The Allure header links to the performance dashboard. The performance dashboard links back to Allure and the native k6 export. The dashboard includes combined totals, latency charts, workload search and details, theme choices, and CSV/JSON downloads.
+The Allure header links to the performance dashboard. The Categories view groups failures by root cause and opens each case's error, steps, and attachments. The performance dashboard links back to Allure and the native k6 export; it includes combined totals, latency charts, workload search and details, theme choices, and CSV/JSON downloads.
 
 ## Full report flow
 
 ```mermaid
 flowchart TD
   A[Start ProductFlow web app on port 3100] --> B[npm run test:allure]
-  B --> C[Run 153 BDD scenarios]
+  B --> C[Run 151 BDD scenarios]
   C --> D[Run 314 Chromium UI tests]
   D --> E[Run 120 API cases and 100 DB cases]
-  E --> F[Generate branded 687-case Allure report]
+  E --> F[Generate branded 685-case Allure report]
   F --> G[npm run test:k6]
   G --> H[Run 170 k6 workloads, 10 requests per case by default]
   H --> I[Write raw metrics, summary, combined dashboard, native k6 HTML]
   I --> J[Open Allure or performance URL in Chrome]
 ```
 
-**Order matters:** `test:allure` and `report:allure` clean and regenerate the Allure output directory. Run k6 after Allure; otherwise a later Allure generation can remove the performance files. `test:k6` reads the generated Allure case data to produce the combined 857-case view.
+**Order matters:** `test:allure` and `report:allure` clean and regenerate the Allure output directory. Run k6 after Allure; otherwise a later Allure generation can remove the performance files. `test:k6` reads the generated Allure case data to produce the combined 855-case view.
 
 ## Setup
 
@@ -172,7 +173,7 @@ npm run test:webkit
 npm run report
 ```
 
-Use focused test commands while developing. The combined `npm run test:allure` command is the full 687-case functional report run. A standalone BDD run produces a BDD report in the same Allure directory, so run the combined command again before generating the complete report set.
+Use focused test commands while developing. The combined `npm run test:allure` command is the full 685-case functional report run. A standalone BDD run produces a BDD report in the same Allure directory, so run the combined command again before generating the complete report set.
 
 ## Troubleshooting
 

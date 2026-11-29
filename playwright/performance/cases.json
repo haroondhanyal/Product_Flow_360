@@ -2428,5 +2428,329 @@
     "repetitions": 10,
     "method": "GET",
     "description": "Short interval availability for ProductFlow brand asset using the cache-bypass query profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-151",
+    "name": "ProductFlow workspace · Workspace shell cold start · standard request",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace shell cold start for ProductFlow workspace using the standard request profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-152",
+    "name": "ProductFlow workspace · Workspace shell warm navigation · browser accept headers",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "",
+    "headers": {
+      "Accept": "text/html,application/xhtml+xml"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace shell warm navigation for ProductFlow workspace using the browser accept headers profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-153",
+    "name": "ProductFlow workspace · Workspace shell content integrity · no-cache request",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "",
+    "headers": {
+      "Cache-Control": "no-cache",
+      "Pragma": "no-cache"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace shell content integrity for ProductFlow workspace using the no-cache request profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-154",
+    "name": "ProductFlow workspace · Workspace shell no-cache delivery · English locale header",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "",
+    "headers": {
+      "Accept-Language": "en-US,en;q=0.8"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace shell no-cache delivery for ProductFlow workspace using the English locale header profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-155",
+    "name": "ProductFlow workspace · Workspace shell locale negotiation · cache-bypass query",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "?pf360_case=155",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace shell locale negotiation for ProductFlow workspace using the cache-bypass query profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-156",
+    "name": "ProductFlow workspace · Workspace shell cache-bypass delivery · standard request",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace shell cache-bypass delivery for ProductFlow workspace using the standard request profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-157",
+    "name": "Workspace JavaScript bundle · Application bundle cold delivery · browser accept headers",
+    "suite": "UI assets",
+    "routeSuite": "UI assets",
+    "path": "/_next/static/chunks/3c_bae98q44oq.js",
+    "query": "",
+    "headers": {
+      "Accept": "text/html,application/xhtml+xml"
+    },
+    "expectedContentType": "javascript",
+    "latencyBudgetMs": 1500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Application bundle cold delivery for Workspace JavaScript bundle using the browser accept headers profile. k6 checks HTTP 200, the response content type, a 1500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-158",
+    "name": "Workspace JavaScript bundle · Application bundle warm delivery · no-cache request",
+    "suite": "UI assets",
+    "routeSuite": "UI assets",
+    "path": "/_next/static/chunks/3c_bae98q44oq.js",
+    "query": "",
+    "headers": {
+      "Cache-Control": "no-cache",
+      "Pragma": "no-cache"
+    },
+    "expectedContentType": "javascript",
+    "latencyBudgetMs": 1500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Application bundle warm delivery for Workspace JavaScript bundle using the no-cache request profile. k6 checks HTTP 200, the response content type, a 1500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-159",
+    "name": "Workspace JavaScript bundle · Application bundle content integrity · English locale header",
+    "suite": "UI assets",
+    "routeSuite": "UI assets",
+    "path": "/_next/static/chunks/3c_bae98q44oq.js",
+    "query": "",
+    "headers": {
+      "Accept-Language": "en-US,en;q=0.8"
+    },
+    "expectedContentType": "javascript",
+    "latencyBudgetMs": 1500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Application bundle content integrity for Workspace JavaScript bundle using the English locale header profile. k6 checks HTTP 200, the response content type, a 1500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-160",
+    "name": "Workspace JavaScript bundle · Application bundle no-cache delivery · cache-bypass query",
+    "suite": "UI assets",
+    "routeSuite": "UI assets",
+    "path": "/_next/static/chunks/3c_bae98q44oq.js",
+    "query": "?pf360_case=160",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "javascript",
+    "latencyBudgetMs": 1500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Application bundle no-cache delivery for Workspace JavaScript bundle using the cache-bypass query profile. k6 checks HTTP 200, the response content type, a 1500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-161",
+    "name": "Workspace JavaScript bundle · Application bundle locale negotiation · standard request",
+    "suite": "UI assets",
+    "routeSuite": "UI assets",
+    "path": "/_next/static/chunks/3c_bae98q44oq.js",
+    "query": "",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "javascript",
+    "latencyBudgetMs": 1500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Application bundle locale negotiation for Workspace JavaScript bundle using the standard request profile. k6 checks HTTP 200, the response content type, a 1500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-162",
+    "name": "Workspace JavaScript bundle · Application bundle cache-bypass delivery · browser accept headers",
+    "suite": "UI assets",
+    "routeSuite": "UI assets",
+    "path": "/_next/static/chunks/3c_bae98q44oq.js",
+    "query": "",
+    "headers": {
+      "Accept": "text/html,application/xhtml+xml"
+    },
+    "expectedContentType": "javascript",
+    "latencyBudgetMs": 1500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Application bundle cache-bypass delivery for Workspace JavaScript bundle using the browser accept headers profile. k6 checks HTTP 200, the response content type, a 1500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-163",
+    "name": "ProductFlow brand asset · Brand asset cold delivery · no-cache request",
+    "suite": "Static assets",
+    "routeSuite": "Static assets",
+    "path": "/logo.svg",
+    "query": "",
+    "headers": {
+      "Cache-Control": "no-cache",
+      "Pragma": "no-cache"
+    },
+    "expectedContentType": "image/svg+xml",
+    "latencyBudgetMs": 750,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Brand asset cold delivery for ProductFlow brand asset using the no-cache request profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-164",
+    "name": "ProductFlow brand asset · Brand asset warm delivery · English locale header",
+    "suite": "Static assets",
+    "routeSuite": "Static assets",
+    "path": "/logo.svg",
+    "query": "",
+    "headers": {
+      "Accept-Language": "en-US,en;q=0.8"
+    },
+    "expectedContentType": "image/svg+xml",
+    "latencyBudgetMs": 750,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Brand asset warm delivery for ProductFlow brand asset using the English locale header profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-165",
+    "name": "ProductFlow brand asset · Brand asset content integrity · cache-bypass query",
+    "suite": "Static assets",
+    "routeSuite": "Static assets",
+    "path": "/logo.svg",
+    "query": "?pf360_case=165",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "image/svg+xml",
+    "latencyBudgetMs": 750,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Brand asset content integrity for ProductFlow brand asset using the cache-bypass query profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-166",
+    "name": "ProductFlow brand asset · Brand asset no-cache delivery · standard request",
+    "suite": "Static assets",
+    "routeSuite": "Static assets",
+    "path": "/logo.svg",
+    "query": "",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "image/svg+xml",
+    "latencyBudgetMs": 750,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Brand asset no-cache delivery for ProductFlow brand asset using the standard request profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-167",
+    "name": "ProductFlow brand asset · Brand asset locale negotiation · browser accept headers",
+    "suite": "Static assets",
+    "routeSuite": "Static assets",
+    "path": "/logo.svg",
+    "query": "",
+    "headers": {
+      "Accept": "text/html,application/xhtml+xml"
+    },
+    "expectedContentType": "image/svg+xml",
+    "latencyBudgetMs": 750,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Brand asset locale negotiation for ProductFlow brand asset using the browser accept headers profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-168",
+    "name": "ProductFlow brand asset · Brand asset cache-bypass delivery · no-cache request",
+    "suite": "Static assets",
+    "routeSuite": "Static assets",
+    "path": "/logo.svg",
+    "query": "",
+    "headers": {
+      "Cache-Control": "no-cache",
+      "Pragma": "no-cache"
+    },
+    "expectedContentType": "image/svg+xml",
+    "latencyBudgetMs": 750,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Brand asset cache-bypass delivery for ProductFlow brand asset using the no-cache request profile. k6 checks HTTP 200, the response content type, a 750 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-169",
+    "name": "ProductFlow workspace · Workspace HTML response stability · English locale header",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "",
+    "headers": {
+      "Accept-Language": "en-US,en;q=0.8"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Workspace HTML response stability for ProductFlow workspace using the English locale header profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
+  },
+  {
+    "id": "K6-170",
+    "name": "ProductFlow workspace · Static asset response stability · cache-bypass query",
+    "suite": "UI delivery",
+    "routeSuite": "UI delivery",
+    "path": "/",
+    "query": "?pf360_case=170",
+    "headers": {
+      "Accept": "*/*"
+    },
+    "expectedContentType": "text/html",
+    "latencyBudgetMs": 2500,
+    "repetitions": 10,
+    "method": "GET",
+    "description": "Static asset response stability for ProductFlow workspace using the cache-bypass query profile. k6 checks HTTP 200, the response content type, a 2500 ms latency budget, and a non-empty response body. Executed 10 times against the local ProductFlow 360 instance."
   }
 ]
