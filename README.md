@@ -72,7 +72,7 @@ Task details include discussion with commenter identity and timestamps, attachme
 
 ### Screen-by-screen screenshots
 
-The screenshots below were recaptured from the current workspace build in a clean Chromium browser on 29 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password.
+The screenshots below were recaptured from the current workspace build in a clean Chromium browser on 29 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password. The additional Midnight-theme WorkForce captures show the contrast pass for the overview, task detail, create-task form, and daily standup; the form is scrollable without a sticky footer covering fields, and feedback layers render above dialogs.
 
 | Login | Sign up | Password recovery | Command Center |
 | --- | --- | --- | --- |
@@ -111,6 +111,14 @@ The screenshots below were recaptured from the current workspace build in a clea
 | WorkForce 360 overview | WorkForce task board | WorkForce task detail |
 | --- | --- | --- |
 | <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 overview with delivery metrics, team workload, deadlines, and progress" width="320"> | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce task board with status lanes, priorities, assignees, due dates, and task types" width="320"> | <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task detail with assignees, icon-based priority and status, evidence, comments, and activity" width="320"> |
+
+| WorkForce overview · Midnight | Task detail · Midnight | Create task · Midnight | Task form footer · Midnight | Daily standup · Midnight |
+| --- | --- | --- | --- | --- |
+| <img src="docs/images/screens/40-workforce-dark-overview.png" alt="WorkForce overview with readable metric cards in Midnight theme" width="200"> | <img src="docs/images/screens/41-workforce-dark-task-detail.png" alt="Task details with readable metadata and comment controls in Midnight theme" width="200"> | <img src="docs/images/screens/42-workforce-dark-create-task.png" alt="Scrollable create-task form with readable fields in Midnight theme" width="200"> | <img src="docs/images/screens/44-workforce-dark-create-task-footer.png" alt="Create-task evidence and submit controls after scrolling in Midnight theme" width="200"> | <img src="docs/images/screens/43-workforce-dark-daily-standup.png" alt="Daily standup fields and team updates in Midnight theme" width="200"> |
+
+| Dialog feedback above modal | Mobile task form actions |
+| --- | --- |
+| <img src="docs/images/screens/45-workforce-dark-dialog-feedback.png" alt="High contrast success toast displayed above the task dialog in Midnight theme" width="320"> | <img src="docs/images/screens/46-workforce-mobile-create-task-footer.png" alt="Create-task actions visible on a mobile viewport after scrolling the form" width="320"> |
 
 | My Work to-dos | My Work rich note editor | My Work overview |
 | --- | --- | --- |

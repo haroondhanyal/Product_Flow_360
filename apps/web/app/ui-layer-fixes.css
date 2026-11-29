@@ -1,0 +1,32 @@
+/* Feedback stays visible over module panels and modal backdrops. */
+.toast,
+[role="alert"].toast,
+[role="status"].toast {
+  z-index: 20000;
+  color: #fff;
+  background: var(--toast-bg, #173e2d);
+}
+
+.inline-error,
+.success-message,
+.copilot-notice {
+  position: relative;
+  z-index: 10001;
+}
+
+.wf-overlay ~ .toast,
+body > .toast {
+  z-index: 20000;
+}
+
+@media (max-width: 700px) {
+  .toast {
+    top: max(14px, env(safe-area-inset-top));
+    right: 12px;
+    bottom: auto;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+}
