@@ -6,3 +6,53 @@
 .command-assistant-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0 2px;padding:16px 18px;border:1px solid #cfe4d4;border-radius:12px;background:linear-gradient(110deg,#eef9f0,#fff);box-shadow:0 8px 24px #1c5a3908}
 .command-assistant-card>div{display:flex;align-items:center;gap:12px;min-width:0}.command-assistant-card svg{flex:0 0 auto;color:var(--green)}.command-assistant-card strong,.command-assistant-card small{display:block}.command-assistant-card strong{font-size:13px;color:#163d2f}.command-assistant-card small{margin-top:4px;color:var(--muted);font-size:10px}.command-assistant-card button{flex:0 0 auto}
 @media(max-width:650px){.enterprise-command{max-height:94dvh;padding:16px}.command-assistant-card{align-items:stretch;flex-direction:column}.command-assistant-card button{width:100%}}
+
+/* Theme tokens keep every Command Center surface readable in all palettes. */
+.enterprise-command{color:var(--ink);background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--accent-soft) 78%,transparent),transparent 32%),linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--accent-soft)))}
+.enterprise-command .command-center-head{border-color:var(--line);background:color-mix(in srgb,var(--surface) 95%,transparent)}
+.enterprise-command .command-center-head h1,.enterprise-command .command-metric strong,.enterprise-command .command-assistant-card strong{color:var(--ink)}
+.enterprise-command .command-head-actions .text-button:first-child{background:var(--accent-soft);color:var(--green)}
+.enterprise-command .command-filters label,.enterprise-command .command-filters select,.enterprise-command .command-metric,.enterprise-command .enterprise-card,.enterprise-command .enterprise-actions,.enterprise-command .enterprise-actions button,.enterprise-command .command-assistant-card{color:var(--ink);border-color:var(--line);background:var(--surface)}
+.enterprise-command .command-filters input,.enterprise-command .command-filters select{color:var(--ink)}
+.enterprise-command .command-filters input::placeholder,.enterprise-command .palette-overlay input::placeholder{color:var(--muted);opacity:.82}
+.enterprise-command .command-metric{display:flex;min-width:0;align-items:flex-start;text-align:left;gap:9px;padding:12px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--accent-soft)));box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 8%,transparent);transition:transform .16s,border-color .16s,box-shadow .16s}
+.enterprise-command .command-metric:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--green) 55%,var(--line));box-shadow:0 9px 22px color-mix(in srgb,var(--ink) 12%,transparent)}
+.enterprise-command .command-metric:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 55%,transparent);outline-offset:2px}
+.enterprise-command .command-metric>svg{flex:0 0 auto;color:var(--green)}
+.enterprise-command .command-metric-copy{min-width:0}.enterprise-command .command-metric-copy>span{color:var(--muted)}
+.enterprise-command .command-metric strong{color:var(--ink)}
+.enterprise-command .enterprise-actions button{background:var(--surface);color:var(--ink)}
+.enterprise-command .enterprise-actions button:hover,.enterprise-command .approval-inbox button:hover{background:var(--accent-soft);border-color:var(--green)}
+.enterprise-command .command-assistant-card{background:linear-gradient(110deg,color-mix(in srgb,var(--accent-soft) 58%,var(--surface)),var(--surface))}
+.enterprise-command .command-assistant-card small{color:var(--muted)}
+.enterprise-command .command-refresh{min-width:90px}.enterprise-command .command-refresh:disabled{opacity:.8;cursor:wait}
+.brand-loading-logo{width:20px;height:20px;object-fit:contain;animation:brand-loading-pulse 1s ease-in-out infinite}
+.brand-loader{display:inline-grid;place-items:center;width:24px;height:24px;flex:0 0 auto}
+.brand-loader .brand-loading-logo{width:22px;height:22px}
+@keyframes brand-loading-pulse{0%,100%{transform:rotate(0) scale(.9);opacity:.72}50%{transform:rotate(180deg) scale(1.08);opacity:1}}
+.splash.loaded .brand-loading-logo{animation:none}
+.copilot-chat{color:var(--ink);background:var(--surface)}
+.copilot-chat .copilot-kicker,.copilot-chat .copilot-message-body>small,.copilot-chat .copilot-footnote{color:var(--muted)}
+.copilot-chat .copilot-mark,.copilot-chat .welcome-sparkle,.copilot-chat .assistant-prompt-grid button,.copilot-chat .copilot-thread{background:var(--surface-soft);border-color:var(--line)}
+.copilot-chat .assistant-prompt-grid button>span,.copilot-chat .copilot-message p{color:var(--ink)}
+.copilot-chat .copilot-message p,.copilot-chat .copilot-files>span{background:var(--surface-soft);border-color:var(--line)}
+.copilot-chat .copilot-message.user p{background:var(--accent-soft);border-color:color-mix(in srgb,var(--green) 28%,var(--line))}
+.copilot-chat .copilot-message-images{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.copilot-chat .copilot-message-images img{width:min(220px,100%);max-height:190px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.copilot-chat .copilot-compose,.copilot-chat .copilot-compose textarea,.copilot-chat .copilot-controls .icon-button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.copilot-chat .copilot-compose textarea::placeholder{color:var(--muted)}
+.copilot-chat .copilot-compose-actions .icon-only-control{display:inline-flex;width:38px;height:38px;min-width:38px;min-height:38px;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--green);transition:background .15s,border-color .15s,transform .15s}
+.copilot-chat .copilot-compose-actions .icon-only-control:hover:not(:disabled){transform:translateY(-1px);background:var(--accent-soft);border-color:color-mix(in srgb,var(--green) 48%,var(--line))}
+.copilot-chat .copilot-compose-actions .icon-only-control:disabled{opacity:.48;cursor:not-allowed}
+.copilot-chat .copilot-compose-actions .copilot-file-picker{position:relative;overflow:hidden;cursor:pointer}
+.copilot-chat .copilot-compose-actions .copilot-file-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.copilot-chat .copilot-compose-actions .copilot-send{margin-left:auto;background:var(--green);color:var(--on-accent,#fff);border-color:var(--green)}
+.copilot-chat .copilot-compose-actions .voice-note-button.recording{background:var(--danger-bg);color:var(--danger-ink);border-color:var(--danger-ink)}
+.copilot-chat .copilot-thinking{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.copilot-chat .copilot-controls .ollama-status{color:var(--muted);background:var(--surface-soft);border-color:var(--line)}
+.copilot-chat .copilot-controls .ollama-status.online{color:var(--green);background:var(--accent-soft)}
+.command-center-overlay,.assistant-chat-overlay{padding:14px;background:color-mix(in srgb,#07150f 58%,transparent)}
+@media(max-width:850px){.enterprise-command .command-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.enterprise-command .enterprise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.enterprise-command{width:100%;max-height:96dvh;padding:16px;border-radius:16px}.enterprise-command .command-center-head{position:sticky;top:-16px;margin:-16px -16px 0;padding:16px;background:color-mix(in srgb,var(--surface) 96%,transparent)}.enterprise-command .command-center-head h1{font-size:20px}.enterprise-command .command-center-head p{max-width:30ch;font-size:12px}.enterprise-command .command-head-actions{justify-content:flex-start}.enterprise-command .command-head-actions .text-button{min-height:38px}.enterprise-command .command-filters{display:grid;grid-template-columns:1fr 1fr}.enterprise-command .command-filters label{grid-column:1/-1;min-width:0}.enterprise-command .command-filters>span{grid-column:1/-1;white-space:normal}.enterprise-command .command-metrics,.enterprise-command .enterprise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.enterprise-command .command-metric{min-height:72px;padding:10px}.enterprise-command .command-assistant-card button{width:100%}.assistant-chat-modal{width:100%;height:96dvh;max-height:96dvh;border-radius:16px}.assistant-chat-modal .copilot-head{padding:14px 14px 11px}.assistant-chat-modal .copilot-controls{gap:5px}.assistant-chat-modal .copilot-controls .ollama-status{max-width:38px;overflow:hidden;color:transparent;font-size:0}.assistant-chat-modal .copilot-controls .ollama-status i{flex:none}.assistant-chat-modal .copilot-modes{max-width:calc(100% - 20px);margin:0 10px}.assistant-chat-modal .assistant-user-chip{display:none}.assistant-chat-modal .copilot-thread{margin-inline:8px;padding:12px 10px}.assistant-chat-modal .assistant-prompt-grid{grid-template-columns:1fr}.assistant-chat-modal .assistant-prompt-grid button{min-height:unset}.assistant-chat-modal .copilot-compose{margin-inline:8px;padding:9px}.assistant-chat-modal .copilot-compose-actions{gap:6px}.assistant-chat-modal .copilot-compose-actions .icon-only-control{width:36px;height:36px;min-width:36px;min-height:36px}}
+@media(max-width:380px){.enterprise-command .command-metrics,.enterprise-command .enterprise-grid{grid-template-columns:1fr}.assistant-chat-modal .copilot-title h2{font-size:15px}.assistant-chat-modal .copilot-mark{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.brand-loading-logo{animation:none}.enterprise-command .command-metric,.copilot-chat .copilot-compose-actions .icon-only-control{transition:none}}

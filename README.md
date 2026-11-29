@@ -15,7 +15,7 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Delivery | Workspace-scoped projects, RFCs, requirements, RTMs, tests, defects, approvals, billing, revenue assurance, releases, reports, and evidence. |
 | Collaboration | Invite a PTCL colleague or any email address to a delivery project with a unique, seven-day acceptance link and invitation status. My Work includes role-aware review actions, a local approval audit, traceability gaps, saved RFC views, and notifications. |
 | RFC intake | Import an `.eml` file into a prefilled RFC draft; review its extracted subject/body and preserved source attachment before creating the RFC. |
-| AI assistant | Product and customer-support modes, local Ollama status, workspace-aware prompts, document/image context, and voice notes. Voice input defaults to English (Pakistan), with English (US) and Hindi choices; Urdu is not offered in the language dropdown. |
+| AI assistant | Product and customer-support modes, local Ollama status, workspace-aware prompts, document/image context, icon-only attachment, project search, send and voice-note controls, and automatic spoken-language transcription. |
 | Uploads | RFC and evidence files up to 25 MB each; profile and workspace photos accept images up to 10 MB and are optimized in the browser. |
 | Appearance | 20 workspace themes and 30 named primary-action color palettes, saved per browser. |
 | Versioning | Manually set major or major.minor record versions (for example `v2` or `v1.2`), with previous and saved snapshots in the record audit history. |
@@ -97,6 +97,8 @@ The screenshots below were recaptured from the current workspace build in a clea
 | Mobile overview | Mobile navigation | Project invitation | AI Assistant |
 | --- | --- | --- | --- |
 | <img src="docs/images/screens/18-mobile-overview.png" alt="Responsive ProductFlow overview on a mobile screen" width="240"> | <img src="docs/images/screens/19-mobile-navigation.png" alt="Responsive mobile workspace navigation drawer" width="240"> | <img src="docs/images/screens/20-project-invitation.png" alt="Project team invitation with selected colleague email" width="240"> | <img src="docs/images/screens/21-ai-assistant.png" alt="ProductFlow local AI Assistant dialog" width="240"> |
+
+| <img src="docs/images/screens/38-command-center-dark.png" alt="Theme-aware Command Center with clickable workspace metrics in Midnight theme" width="240"> | <img src="docs/images/screens/39-command-center-refresh.png" alt="Command Center refresh using the ProductFlow logo loader" width="240"> | <img src="docs/images/screens/40-mobile-ai-assistant.png" alt="Responsive AI Assistant with icon-only message controls on mobile" width="240"> |
 
 | Mobile change requests |
 | --- |

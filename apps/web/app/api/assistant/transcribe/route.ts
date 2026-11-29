@@ -7,16 +7,15 @@ const ollama = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace
 const model = process.env.OLLAMA_MODEL || 'lfm3-omni:latest';
 
 export async function POST(request: Request) {
-  let body: { audio?: string; language?: string };
+  let body: { audio?: string };
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'Could not read the voice note.' }, { status: 400 }); }
   if (typeof body.audio !== 'string' || body.audio.length > 2_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.audio)) {
     return NextResponse.json({ error: 'Voice note is invalid or longer than the 15-second limit.' }, { status: 413 });
   }
-  const language = typeof body.language === 'string' && /^[a-z-]{2,12}$/i.test(body.language) ? body.language : 'en-PK';
   try {
     const response = await fetch(`${ollama}/api/chat`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(170000),
-      body: JSON.stringify({ model, stream: false, keep_alive: '10m', options: { temperature: 0.1, num_predict: 256 }, messages: [{ role: 'user', content: `Transcribe this short voice note exactly in its original language and script. Language hint: ${language}. Do not translate, summarize, or add commentary. Return only the transcription.`, images: [body.audio] }] }),
+      body: JSON.stringify({ model, stream: false, keep_alive: '10m', options: { temperature: 0.1, num_predict: 256 }, messages: [{ role: 'user', content: 'Transcribe this short voice note exactly in its original language and script. Identify the spoken language automatically. Do not translate, summarize, or add commentary. Return only the transcription.', images: [body.audio] }] }),
     });
     if (!response.ok) return NextResponse.json({ error: `Local voice transcription failed (${response.status}).` }, { status: 502 });
     const data = await response.json() as { message?: { content?: string } };

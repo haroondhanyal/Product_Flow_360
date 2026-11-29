@@ -33,6 +33,20 @@ await page.locator('input[name="password"]').fill(demoPassword);
 await page.getByRole('button', { name: 'Login to ProductFlow 360' }).click();
 await page.getByRole('heading', { name: /A clear view/ }).waitFor();
 
+// Capture the actual operational Command Center in its dark theme and verify
+// that refreshing uses the ProductFlow brand mark as its loading indicator.
+await page.getByRole('button', { name: /Command Center/ }).click();
+await page.getByRole('dialog', { name: /Enterprise Delivery Command Center/ }).waitFor();
+await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; localStorage.setItem('pf360-theme', 'dark'); });
+await captureScreenshot({ path: resolve(output, '38-command-center-dark.png'), animations: 'disabled' });
+await page.getByRole('button', { name: 'Refresh workspace' }).click();
+await page.getByRole('button', { name: 'Refreshing workspace' }).waitFor();
+await captureScreenshot({ path: resolve(output, '39-command-center-refresh.png'), animations: 'allow' });
+await page.getByRole('button', { name: /Open Active Projects/ }).click();
+await page.locator('.sidebar nav button.nav-item.selected').filter({ hasText: 'Products' }).waitFor();
+await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Overview' }).click();
+await page.evaluate(() => { document.documentElement.dataset.theme = 'emerald'; localStorage.setItem('pf360-theme', 'emerald'); });
+
 const screens = [
   ['01-command-center', 'Overview'], ['02-products', 'Products'], ['03-change-requests', 'Change requests'],
   ['04-requirements', 'Requirements'], ['05-test-management', 'Test management'], ['06-defects', 'Defects'],
@@ -150,8 +164,18 @@ if (await colleague.locator('option').count() > 1) {
 await page.getByRole('button', { name: 'Close project team' }).click();
 await page.getByRole('button', { name: 'Open PTCL AI Assistant' }).click();
 await page.getByRole('dialog').waitFor();
+if (await page.getByLabel('Voice input language').count()) throw new Error('The removed voice language picker is still visible.');
+for (const label of ['Attach files', 'Record voice note', 'Search project files', 'Send message']) await page.locator(`.copilot-compose-actions .icon-only-control[aria-label="${label}"]`).waitFor();
 await captureScreenshot({ path: resolve(output, '21-ai-assistant.png'), animations: 'disabled' });
 await page.getByRole('button', { name: 'Close assistant' }).click();
+await page.setViewportSize({ width: 390, height: 844 });
+await page.getByRole('button', { name: 'Open PTCL AI Assistant' }).click();
+await page.getByRole('dialog').waitFor();
+const assistantOverflow = await page.locator('.assistant-chat-modal').evaluate(element => element.scrollWidth > element.clientWidth);
+if (assistantOverflow) throw new Error('The mobile AI Assistant has horizontal overflow.');
+await captureScreenshot({ path: resolve(output, '40-mobile-ai-assistant.png'), animations: 'disabled' });
+await page.getByRole('button', { name: 'Close assistant' }).click();
+await page.setViewportSize({ width: 1600, height: 1100 });
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Overview' }).click();
 await page.getByRole('button', { name: 'Edit overview board' }).first().click();
 await captureScreenshot({ path: resolve(output, '22-overview-editor.png'), animations: 'disabled' });
