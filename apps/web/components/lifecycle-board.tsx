@@ -40,6 +40,7 @@ export function LifecycleBoard({kind, requests, onOpenRequest, workspaceId}: {ki
     } catch (error) { setError((error as Error).message); setBlocked(true); }
     setReady(true);
   }, []);
+  useEffect(()=>{const open=(event:Event)=>{const detail=(event as CustomEvent<{module:string;id:string}>).detail;if(detail?.module===module.name&&detail.id){setEditing(null);setSelectedId(detail.id);setMessage('')}};window.addEventListener('pf360-open-search-result',open);return()=>window.removeEventListener('pf360-open-search-result',open)},[module.name]);
   useEffect(() => { if (!editing && !selected) return; const close = (event: KeyboardEvent) => { if (event.key !== 'Escape' || editing) return; setEditing(null); setSelectedId(''); }; window.addEventListener('keydown', close); return () => window.removeEventListener('keydown', close); }, [Boolean(editing), Boolean(selectedId)]);
   useEffect(() => {
     if (!dialogOpen) return;

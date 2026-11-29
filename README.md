@@ -19,6 +19,8 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Uploads | RFC and evidence files up to 25 MB each; profile and workspace photos accept images up to 10 MB and are optimized in the browser. |
 | Appearance | 20 workspace themes and 30 named primary-action color palettes, saved per browser. |
 | Versioning | Manually set major or major.minor record versions (for example `v2` or `v1.2`), with previous and saved snapshots in the record audit history. |
+| Phase 1 platform upgrade | Unified search across accessible projects, RFCs, requirements, test cases and WorkForce tasks; filter by module, status, owner and date. Project plans include baselines, milestones and cycle-checked dependencies. RFCs include impact/risk estimates and staged owner/workspace approvals. |
+| Workspace audit | Command Center activity combines local lifecycle, RFC approval, test execution and project-plan events. These browser-local events are useful for demo continuity, not tamper-proof enterprise audit. |
 | Access | Employee signup, administrator approval, login, profile, and administrator-reviewed employee password recovery in the browser prototype. Fresh demo browsers generate local-only credentials. |
 | Automation | **685 functional cases** in the current suite: 314 UI, 120 API, 100 database persistence, and 151 BDD. |
 | Performance | **170 k6 workloads**, with a combined ProductFlow dashboard and native Grafana k6 HTML report. Pass totals depend on the latest local run. |
@@ -50,14 +52,14 @@ Lifecycle records can be assigned a manual version using a whole number or major
 
 | Screen | Main work |
 | --- | --- |
-| Command Center | Portfolio overview, request pipeline, metrics, alerts, and saved project RTMs with a direct open action. |
-| Workspaces and products | Select a workspace, register projects, and browse a workspace-scoped product portfolio. |
-| Change requests | Create and manage RFCs with product, department, segment, delivery project, status, owner, priority, due date, documents, and linked delivery work. Import `.eml` files into drafts, save named filters, and open an RFC to review or download its attached files. |
+| Command Center | Portfolio overview, request pipeline, metrics, alerts, saved project RTMs, and combined workspace activity for RFC decisions, test executions, project planning and lifecycle records. |
+| Workspaces and products | Select a workspace, register projects, and browse a workspace-scoped product portfolio. Project detail includes date baselines, milestones, and dependencies with cycle prevention. |
+| Change requests | Create and manage RFCs with product, department, segment, delivery project, status, owner, priority, due date, impact/risk/cost/effort assessment, documents, and linked delivery work. Import `.eml` files into drafts, save named filters, and open an RFC to review or download its attached files. New RFCs use owner review followed by workspace approval in My Work. |
 | My Work | Assigned and created WorkForce tasks, private to-dos and rich notes, review inbox, local approval audit, and RFC requirement/test coverage gaps. |
 | WorkForce 360 | Team delivery hub with clickable workspace metrics, workload by team, upcoming deadlines, delivery progress, a seven-status task board, calendar, daily planner, standups, team management, workload reports, notifications, and task settings. Tasks support multiple assignees, icon-based team/type/priority/status indicators, evidence, threaded discussion, comment edit/delete, independent comment/activity visibility, deletion history, restore, and export. |
 | Project teams | Invite a directory colleague or email address, copy a unique URL or review/send the email draft, then accept or decline from the invited account. |
-| Requirements and RTM | Capture requirements, create or import matrices, and connect requirements to test coverage. |
-| Test Management and Defects | Define cases, execute or retest, record outcomes, view or download evidence, and triage issues. |
+| Requirements and RTM | Capture requirements, create or import matrices, and connect requirements to test coverage. Test cases can link to an individual requirement. |
+| Test Management and Defects | Define cases, execute or retest, record outcomes, view or download evidence, and triage issues. Global search can open a matching case or lifecycle record in its existing module. |
 | UAT, billing, revenue, and releases | Review approval and validation records, then check release readiness. |
 | AI Assistant | Ask the local Product Copilot about delivery work, attach supported files, record voice notes, or switch to customer-support mode. Voice input defaults to English (Pakistan), with English (US) and Hindi choices. |
 | Admin Board | Review employee signups, roles, departments, and employee password reset requests. |

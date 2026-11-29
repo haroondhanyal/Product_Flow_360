@@ -8,6 +8,16 @@ Repository audit: empty workspace, no application or existing conventions. Runti
 ## Phase 1: implemented foundation
 Next.js App Router, React, strict TypeScript, npm workspace in apps/web. Locally packaged Inter variable font, emerald/neutral visual system, responsive navigation, loading logo, reduced-motion support, dashboard, sample lifecycle overview and product list. Local change requests support creation, search, status filtering, detail/status updates and CSV export. Browser storage preserves records; these records are demo data, not enterprise data. Counters derive from requests; lifecycle initiative counts are explicitly sample values.
 
+### Phase 1: existing-module platform upgrade
+- Command Center activity now merges workspace-scoped RFC approval decisions, test executions and shared project/record audit events with lifecycle activity. Project plan updates and RFC create/update/approval actions write to the same browser-local audit feed.
+- Global search now indexes accessible RFCs, projects, requirements and other lifecycle records, test cases and WorkForce tasks. Module, status, owner and date filters refine results, and results open the matching existing record/screen.
+- Project details now include baseline dates, milestone planning and dependency links. Dependency selection prevents self-links and cycles, and milestone/dependency edits are recorded in the workspace audit feed.
+- RFC intake/detail now capture technical and business impact, risk/mitigation, cost and effort. New RFCs use staged owner review followed by workspace approval; My Work routes each pending step to the relevant reviewer and records decisions. The detail status control does not allow an RFC to bypass outstanding approval steps.
+- Test cases can optionally link to an individual requirement within their RFC, strengthening the existing requirement-to-test traceability instead of introducing another RTM.
+- Search, project-plan and impact-assessment layouts respond to narrow screens and use existing theme variables.
+
+**Persistence/security boundary:** these Phase 1 additions continue the web app's existing browser-local storage model. The separate NestJS API is not the web UI's source of truth, and browser-side roles/visibility are not server-enforced authorization. Do not treat local audit records or approval steps as tamper-proof enterprise controls; API migration, managed persistence and server-side RBAC remain prerequisites for production.
+
 Typography uses a 14px base, 24–33px primary headings, 15–24px section/dialog headings and compact table metadata. Future production accessibility review should validate dense metadata sizing with real users.
 
 ## Requested additions: implemented locally

@@ -8,6 +8,7 @@ export type TestCase = {
   id: string; requestId: string; title: string; stage: TestStage;
   priority: string; owner: string; preconditions: string; steps: string;
   expected: string; status: TestStatus; runs: TestRun[]; workspaceId?: string; workspaceName?: string;
+  requirementId?: string;
   objective?: string; module?: string; testData?: string; remarks?: string;
 };
 export const TEST_STORAGE_KEY = 'pf360-test-cases';
@@ -17,7 +18,7 @@ export function parseTestCases(raw: string): TestCase[] {
   if (!Array.isArray(data) || !data.every(item => item &&
     ['id', 'requestId', 'title', 'priority', 'owner', 'preconditions', 'steps', 'expected'].every(key => typeof item[key] === 'string') &&
     TEST_STAGES.includes(item.stage) && TEST_STATUSES.includes(item.status) && Array.isArray(item.runs) &&
-    item.runs.every((run: TestRun) => run && ['Passed', 'Failed', 'Blocked'].includes(run.result) &&
+    (item.requirementId === undefined || typeof item.requirementId === 'string') && item.runs.every((run: TestRun) => run && ['Passed', 'Failed', 'Blocked'].includes(run.result) &&
       ['id', 'actual', 'tester', 'at'].every(key => typeof run[key as keyof TestRun] === 'string')))) {
     throw new Error('Saved test cases could not be read. Existing data has been left untouched.');
   }

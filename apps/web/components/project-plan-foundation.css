@@ -1,0 +1,29 @@
+.project-plan-panel{display:grid;gap:14px;margin:17px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);color:var(--ink)}
+.project-plan-panel>.section-title{margin:0;align-items:center}
+.project-plan-panel>.section-title h3{margin:0;font-size:15px;color:var(--ink)}
+.project-plan-panel>.section-title p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.project-plan-panel>.section-title>svg{color:var(--green)}
+.project-plan-dates,.project-milestone-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.project-plan-panel label{display:grid;gap:6px;min-width:0;color:var(--muted);font-size:11px;font-weight:650}
+.project-plan-panel input:not([type=checkbox]),.project-plan-panel select{width:100%;min-width:0;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px}
+.project-plan-panel input[type=checkbox]{accent-color:var(--green)}
+.project-dependencies{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.project-dependencies legend{padding:0 5px;color:var(--ink);font-size:11px;font-weight:700}
+.project-dependencies label{display:flex;grid-template-columns:none;align-items:center;gap:7px;width:max-content;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:11px}
+.project-dependencies label span{overflow-wrap:anywhere}
+.project-dependencies small{color:var(--muted);font-size:11px}
+.project-milestone-list{display:grid;gap:7px;min-width:0}
+.project-milestone-list .project-overview-heading{margin:0}
+.project-milestone-list h4{margin:0;color:var(--ink);font-size:12px}
+.project-milestone-list h4 span{margin-left:5px;color:var(--muted)}
+.project-milestone-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto minmax(118px,auto) 32px;align-items:center;gap:9px;min-width:0;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.project-milestone-row strong{min-width:0;color:var(--ink);font-size:11px;overflow-wrap:anywhere}
+.project-milestone-row time{color:var(--muted);font-size:10px}
+.milestone-state{width:8px;height:8px;border-radius:50%;background:#d69a31}.milestone-state.in-progress{background:#3579cc}.milestone-state.done{background:#16885f}
+.project-milestone-add{grid-template-columns:minmax(160px,2fr) minmax(135px,1fr) minmax(118px,1fr) auto;align-items:end}
+.project-milestone-add>.text-button{min-height:38px;white-space:nowrap}
+.project-plan-actions{display:flex;justify-content:flex-end}
+.project-plan-actions .primary{display:inline-flex;align-items:center;gap:7px}
+.project-plan-panel .inline-error{margin:0}
+@media(max-width:720px){.project-milestone-add{grid-template-columns:repeat(2,minmax(0,1fr))}.project-milestone-add>.text-button{grid-column:1/-1}.project-milestone-row{grid-template-columns:9px minmax(0,1fr) 32px}.project-milestone-row time{grid-column:2;grid-row:2}.project-milestone-row select{grid-column:2;grid-row:3}.project-milestone-row button{grid-column:3;grid-row:1}}
+@media(max-width:420px){.project-plan-dates,.project-milestone-add{grid-template-columns:1fr}.project-milestone-add>.text-button{grid-column:auto}.project-plan-panel{padding:12px}}
