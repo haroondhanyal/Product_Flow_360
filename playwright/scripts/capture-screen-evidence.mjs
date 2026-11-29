@@ -98,8 +98,13 @@ await page.getByRole('tablist').getByRole('button', { name: 'Task Board', exact:
 await captureScreenshot({ path: resolve(output, '33-workforce-task-board.png'), fullPage: true, animations: 'disabled' });
 await page.locator('.wf-board-task').first().click();
 await page.locator('.wf-detail').waitFor();
+await page.getByLabel('Hours worked').fill('1.5');
+await page.getByLabel('Work note').fill('Review acceptance criteria and confirm the delivery checklist.');
+await page.getByRole('button', { name: 'Add entry' }).click();
 await captureScreenshot({ path: resolve(output, '34-workforce-task-detail.png'), fullPage: true, animations: 'disabled' });
 await page.locator('.wf-detail .wf-close').click();
+await page.getByRole('tablist').getByRole('button', { name: 'Timesheets', exact: true }).click();
+await captureScreenshot({ path: resolve(output, '45-workforce-timesheets.png'), fullPage: true, animations: 'disabled' });
 
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'My work' }).click();
 await page.getByLabel('To-do').fill('Prepare weekly delivery review');

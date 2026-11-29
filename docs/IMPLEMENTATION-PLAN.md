@@ -28,18 +28,21 @@ Typography uses a 14px base, 24–33px primary headings, 15–24px section/dialo
 - QA enhancements: persistent project register, direct failed-test-to-bug creation, and RFC → requirement/user story → test → bug links recorded in the local prototype audit trail.
 - Playwright coverage of uploads, persistence, local test flow and themes. This is initial regression coverage, not completion of enterprise hardening.
 
-## Phase 2: server foundation implemented
-- NestJS API with a local JSON development store, JWT authentication and workspace-scoped endpoints. Prisma/PostgreSQL dependencies are present as target infrastructure, but the running API does not yet use them.
-- Scrypt-hashed user provisioning, 15-minute JWT bearer sessions, workspace membership roles and Viewer read-only enforcement.
-- Workspace-bound generic persistence for projects, RFCs, stories, requirements, tests, executions, bugs, documents, comments and links, with append-only audit events.
-- The existing frontend remains browser-local until its module-by-module API migration is complete. PTCL SSO, production secrets, HTTPS ingress, object storage and organization-specific role policy need deployment-owner inputs.
+## Phase 2: Advanced Operations, QA & Analytics
+- Project tracking now combines baseline dates, milestone and RFC timeline rows, delivery counters, linked test pass rate, open defect count, overdue risk signals and clickable cross-module impact links.
+- Testing, defects, UAT and release workflows build on existing lifecycle rules: stage-level test execution and retest history, defect assignment/retest/closure, UAT approval gated by passing UAT tests, and release readiness gates across requirements, tests, defects, UAT, billing, revenue and configuration.
+- Billing validation supports per-check variance tolerance and CSV batch preview, row validation, a 500-row cap, batch references, row-level errors and one local save after valid rows are reviewed. Revenue assurance records account references, suspected cause, recovery status and recovered amounts alongside exact-cent reconciliation.
+- WorkForce workload/report filters and CSV exports are complemented by weekly/monthly recurring task series (up to 24 occurrences), per-task work logs, period/person-filtered timesheets and CSV export. In-app reminders cover due-soon, overdue, review and comment events; overdue items at three days receive an escalation label.
+- Cross-module search/impact links, lifecycle filters, exports, project risk indicators and delivery reports give teams a connected view of outstanding work.
 
-## Proposed remaining enterprise phases
-The PDF names Phase 0 through Phase 16 but does not specify the precise per-phase mapping. The following sequence is our proposed breakdown.
+**Phase 2 persistence boundary:** Phase 2 operations remain browser-local, with no background job runner, email/push delivery, real payment/billing connector or server-enforced payroll/work-hour controls. The separate NestJS API is not the web UI's source of truth. API migration, managed persistence and server-side RBAC remain production readiness work and are not silently treated as part of these local prototype operations.
+
+## Remaining enterprise readiness work
+The master prompt's Phase 2 scope is Advanced Operations, QA & Analytics, documented above. API migration and the other listed work remain follow-on production readiness tasks; the older mapping below is retained as a roadmap reference and is not a claim that the UI has migrated to the API.
 
 | Phase | Scope | Exit criteria |
 |---|---|---|
-| 2 | Connect the web UI to the NestJS API; migrate local JSON to managed PostgreSQL; add refresh tokens and full RBAC | Server enforces tenant and permission boundaries; session/revocation tests pass |
+| Follow-on | Connect the web UI to the NestJS API; migrate local JSON to managed PostgreSQL; add refresh tokens and full RBAC | Server enforces tenant and permission boundaries; session/revocation tests pass |
 | 3 | Products and RFC core | Persistent audited records, ownership, lifecycle transition rules and approvals |
 | 4 | Import/export | Validated templates, dry runs, row errors, authorized exports |
 | 5 | BRD, FRD, stories, acceptance criteria, Zero Hour | Versioned traceability and sign-off before development |
@@ -58,7 +61,7 @@ The PDF names Phase 0 through Phase 16 but does not specify the precise per-phas
 ## Architecture decisions
 Target: Next.js → NestJS REST API → Prisma → PostgreSQL. Add shared contract packages when the API is introduced. Add Tailwind/shadcn, TanStack Query, React Hook Form/Zod, Recharts and Zustand only as corresponding needs arise; they are not installed or claimed as implemented in this foundation. Never use the local-storage prototype as authentication or secure business persistence.
 
-Before Phase 2 define identity provider, roles/permission matrix, tenant boundaries, approval authority, retention and deployment target. Before production define actual telecom billing integrations and lifecycle gate rules with product owners. These missing business requirements should not be invented as production policy.
+Before production define the identity provider, role/permission matrix, tenant boundaries, approval authority, retention and deployment target. Confirm actual telecom billing integrations, business-approved variance rules and lifecycle gate rules with product owners. These missing business requirements should not be invented as production policy.
 
 ## Framework references
 - Next.js release information: https://nextjs.org/blog/next-16-2

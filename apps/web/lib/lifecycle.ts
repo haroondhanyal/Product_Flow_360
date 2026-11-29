@@ -8,6 +8,7 @@ export type WorkRecord = {
   id: string; kind: WorkKind; requestId: string; title: string; owner: string; status: string;
   type: string; description: string; notes: string; linkedId: string; priority: string;
   expected: string; actual: string; date: string; version: string; updatedAt: string; workspaceId?: string; workspaceName?: string;
+  tolerance?: string; batchId?: string; accountReference?: string; rootCause?: string; recoveryStatus?: string; recoveryAmount?: string;
 };
 export type AuditEntry = {id: string; recordId: string; action: string; at: string; owner: string; before: WorkRecord | null; after: WorkRecord};
 export type LifecycleState = {version: 1; records: WorkRecord[]; audit: AuditEntry[]};
@@ -52,9 +53,10 @@ export function moneyCents(value: string): number {
   if (!Number.isSafeInteger(result) || result > 1_000_000_000_000) throw new Error('Amount is too large.');
   return result;
 }
-export function reconciliation(record: Pick<WorkRecord, 'expected' | 'actual'>) {
+export function reconciliation(record: Pick<WorkRecord, 'expected' | 'actual'> & Partial<Pick<WorkRecord, 'tolerance'>>) {
   const expected = moneyCents(record.expected), actual = moneyCents(record.actual);
-  return {expected, actual, difference: actual - expected, status: expected === actual ? 'Passed' : 'Failed'};
+  const tolerance = moneyCents(record.tolerance?.trim() || '0');
+  return {expected, actual, tolerance, difference: actual - expected, status: Math.abs(actual - expected) <= tolerance ? 'Passed' : 'Failed'};
 }
 export function releaseGates(requestId: string, records: WorkRecord[], tests: TestCase[]) {
   const linked = records.filter(record => record.requestId === requestId), cases = tests.filter(test => test.requestId === requestId);

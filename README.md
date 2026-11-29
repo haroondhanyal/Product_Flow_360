@@ -20,6 +20,7 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Appearance | 20 workspace themes and 30 named primary-action color palettes, saved per browser. |
 | Versioning | Manually set major or major.minor record versions (for example `v2` or `v1.2`), with previous and saved snapshots in the record audit history. |
 | Phase 1 platform upgrade | Unified search across accessible projects, RFCs, requirements, test cases and WorkForce tasks; filter by module, status, owner and date. Project plans include baselines, milestones and cycle-checked dependencies. RFCs include impact/risk estimates and staged owner/workspace approvals. |
+| Phase 2 operations and QA | Project Gantt and risk signals, linked impact review, billing tolerance and CSV batches, revenue leakage recovery tracking, recurring WorkForce tasks, delivery time logs, filtered timesheets, escalation labels, and connected lifecycle reporting. |
 | Workspace audit | Command Center activity combines local lifecycle, RFC approval, test execution and project-plan events. These browser-local events are useful for demo continuity, not tamper-proof enterprise audit. |
 | Access | Employee signup, administrator approval, login, profile, and administrator-reviewed employee password recovery in the browser prototype. Fresh demo browsers generate local-only credentials. |
 | Automation | **685 functional cases** in the current suite: 314 UI, 120 API, 100 database persistence, and 151 BDD. |
@@ -72,6 +73,14 @@ Task details include discussion with commenter identity and timestamps, attachme
 
 **My Work** combines assigned WorkForce tasks with private personal to-dos and private notes. To-dos support status, priority, due date, details, progress notes, comments and file/image attachments; a personal to-do can be sent as a WorkForce task with its context and updates. History and Trash views support recovery, and personal history can be filtered across a two- or three-year window. Rich notes support text styles, fonts, font sizes, colors, alignment, headings, lists, tables, links, images and file attachments. Notes and personal items are saved in this browser; clearing browser storage can remove local data.
 
+### Phase 2: Advanced Operations, QA & Analytics
+
+Project overviews combine baseline and milestone planning with a timeline of linked RFCs, delivery health indicators, test pass rate, overdue work, open defects and clickable links to related requirements, tests and defects. Existing test, defect, UAT and release workflows now feed those project-level signals and release readiness gates.
+
+Billing validation supports a variance tolerance per check and CSV batch imports with preview, row-level validation and a 500-row limit. Revenue assurance records account references, suspected leakage causes, recovery states and amounts. WorkForce supports weekly/monthly recurring task series (up to 24 occurrences), task-level delivery time logs, filtered timesheets and CSV export. In-app reminders surface due dates, overdue work, reviews and comments; tasks overdue by at least three days are marked as escalations.
+
+These Phase 2 operations use browser-local storage, so the reminders run when the app is open and data stays in the current browser. The separate NestJS API is not connected as the web app's source of truth; server-side permissions, background notifications, production billing integrations and managed persistence remain follow-on deployment work.
+
 ### Screen-by-screen screenshots
 
 The screenshots below were recaptured from the current workspace build in a clean Chromium browser on 29 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password. The additional Midnight-theme WorkForce captures show the contrast pass for the overview, task detail, create-task form, and daily standup; the form is scrollable without a sticky footer covering fields, and feedback layers render above dialogs.
@@ -110,9 +119,9 @@ The screenshots below were recaptured from the current workspace build in a clea
 | --- |
 | <img src="docs/images/screens/29-my-work.png" alt="My Work overview with a saved personal to-do, progress updates, notes, and assigned delivery records" width="640"> |
 
-| WorkForce 360 overview | WorkForce task board | WorkForce task detail |
-| --- | --- | --- |
-| <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 overview with delivery metrics, team workload, deadlines, and progress" width="320"> | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce task board with status lanes, priorities, assignees, due dates, and task types" width="320"> | <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task detail with assignees, icon-based priority and status, evidence, comments, and activity" width="320"> |
+| WorkForce 360 overview | WorkForce task board | WorkForce task detail | Delivery timesheets |
+| --- | --- | --- | --- |
+| <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 overview with delivery metrics, team workload, deadlines, and progress" width="240"> | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce task board with status lanes, priorities, assignees, due dates, and task types" width="240"> | <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task detail with a logged work entry, evidence, comments, and activity" width="240"> | <img src="docs/images/screens/45-workforce-timesheets.png" alt="Delivery timesheets with period and employee filters and export" width="240"> |
 
 | WorkForce overview · Midnight | Task detail · Midnight | Create task · Midnight | Task form footer · Midnight | Daily standup · Midnight |
 | --- | --- | --- | --- | --- |
