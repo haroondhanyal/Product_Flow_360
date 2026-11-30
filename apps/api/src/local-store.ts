@@ -1,5 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 
 export type Role = 'Super Admin' | 'Admin' | 'Project Manager' | 'Product Manager' | 'QA Lead' | 'QA Engineer' | 'Developer' | 'Viewer';
 export type StoredUser = { id: string; email: string; displayName: string; passwordHash: string; active: boolean; createdAt: string };
@@ -25,7 +26,7 @@ export async function readLocalData(): Promise<LocalData> {
 export async function writeLocalData(data: LocalData) {
   const file = localDataPath();
   await mkdir(dirname(file), { recursive: true });
-  const temporary = `${file}.tmp`;
+  const temporary = `${file}.${randomUUID()}.tmp`;
   await writeFile(temporary, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
   await rename(temporary, file);
 }

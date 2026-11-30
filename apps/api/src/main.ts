@@ -28,8 +28,16 @@ function verifyPassword(password: string, stored: string) {
 
 @Injectable()
 class DatabaseService {
+  private writeQueue: Promise<void> = Promise.resolve();
   async read() { return readLocalData(); }
-  async write(mutator: (data: LocalData) => void) { const data = await this.read(); mutator(data); await writeLocalData(data); return data; }
+  async write(mutator: (data: LocalData) => void) {
+    let release!: () => void;
+    const previous = this.writeQueue;
+    this.writeQueue = new Promise<void>(resolve => { release = resolve; });
+    await previous;
+    try { const data = await this.read(); mutator(data); await writeLocalData(data); return data; }
+    finally { release(); }
+  }
 }
 
 @Injectable()
@@ -86,6 +94,17 @@ function groupBy<T>(items: T[], key: (item: T) => string) {
   return items.reduce<Record<string, T[]>>((groups, item) => { const name = key(item); (groups[name] ??= []).push(item); return groups; }, {});
 }
 
+const WRITE_PERMISSIONS: Record<Role, readonly EntityType[]> = {
+  'Super Admin': ENTITY_VALUES,
+  Admin: ENTITY_VALUES,
+  'Project Manager': ['project', 'rfc', 'user-story', 'requirement', 'document', 'link', 'release', 'approval', 'risk', 'comment'],
+  'Product Manager': ['project', 'rfc', 'user-story', 'requirement', 'document', 'link', 'release', 'approval', 'risk', 'comment'],
+  'QA Lead': ['test-case', 'test-run', 'bug', 'document', 'link', 'approval', 'comment'],
+  'QA Engineer': ['test-case', 'test-run', 'bug', 'document', 'link', 'comment'],
+  Developer: ['test-run', 'bug', 'document', 'link', 'comment'],
+  Viewer: [],
+};
+
 @Controller('dashboard')
 @UseGuards(JwtGuard)
 class DashboardController {
@@ -126,7 +145,7 @@ class EntityController {
   @Post(':type') async create(@Param('type') type: string, @Body() body: unknown, @Req() request: { user: Session }) { return this.write(assertEntity(type), null, body, request.user); }
   @Post(':type/:id') async update(@Param('type') type: string, @Param('id') id: string, @Body() body: unknown, @Req() request: { user: Session }) { return this.write(assertEntity(type), id, body, request.user); }
   private async write(type: EntityType, id: string | null, body: unknown, user: Session) {
-    if (user.role === 'Viewer') throw new HttpException('Viewer role is read-only.', HttpStatus.FORBIDDEN);
+    if (!WRITE_PERMISSIONS[user.role]?.includes(type)) throw new HttpException(`${user.role} cannot create or update ${type} records.`, HttpStatus.FORBIDDEN);
     const parsed = entitySchema.safeParse(body);
     if (!parsed.success) throw new HttpException(parsed.error.issues.map(issue => issue.message).join(' '), HttpStatus.BAD_REQUEST);
     if (parsed.data.workspaceId !== user.workspaceId) throw new HttpException('Workspace boundary violation.', HttpStatus.FORBIDDEN);

@@ -5,7 +5,7 @@ import { Bot, FileText, FolderSearch, Mic, MicOff, Paperclip, Plus, Send, Sparkl
 import type { AuthUser } from '../lib/auth';
 import type { WorkRecord } from '../lib/lifecycle';
 import type { TestCase } from '../lib/test-cases';
-import { answerProductQuestion } from '../lib/product-assistant';
+import { answerProductQuestion, type AssistantProject, type AssistantTask } from '../lib/product-assistant';
 import { BrandLoader } from './brand-loader';
 
 type Message = { role: 'user' | 'assistant'; content: string; images?: string[] };
@@ -78,7 +78,7 @@ async function videoFrames(file: File): Promise<string[]> {
   } finally { URL.revokeObjectURL(url); }
 }
 
-export function ProductCopilot({ user, requests, tests, work, onClose }: { user: AuthUser; requests: Request[]; tests: TestCase[]; work: WorkRecord[]; onClose?: () => void }) {
+export function ProductCopilot({ user, requests, tests, work, projects = [], tasks = [], onClose }: { user: AuthUser; requests: Request[]; tests: TestCase[]; work: WorkRecord[]; projects?: AssistantProject[]; tasks?: AssistantTask[]; onClose?: () => void }) {
   const [mode, setMode] = useState<'copilot' | 'support'>('copilot'); const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState(''); const [files, setFiles] = useState<File[]>([]); const [busy, setBusy] = useState(false); const [recording, setRecording] = useState(false); const [transcribing, setTranscribing] = useState(false);
   const [status, setStatus] = useState<{ available: boolean; installed: boolean; model: string } | null>(null); const [notice, setNotice] = useState('');
@@ -111,12 +111,12 @@ export function ProductCopilot({ user, requests, tests, work, onClose }: { user:
       }
       const images = attachments.flatMap(file => file.images ?? []);
       const withImages = [...nextMessages]; withImages[withImages.length - 1] = { ...withImages.at(-1)!, images };
-      const workspace = mode === 'copilot' ? `Signed-in user: ${user.fullName}, ${user.designation}, ${user.department}.\nRFCs: ${JSON.stringify(requests)}\nTests: ${JSON.stringify(tests)}\nDelivery records: ${JSON.stringify(work)}` : '';
+      const workspace = mode === 'copilot' ? `Signed-in user: ${user.fullName}, ${user.designation}, ${user.department}.\nRFCs: ${JSON.stringify(requests)}\nTests: ${JSON.stringify(tests)}\nProjects and milestones: ${JSON.stringify(projects)}\nWorkForce tasks: ${JSON.stringify(tasks)}\nDelivery, billing and revenue records: ${JSON.stringify(work)}` : '';
       if (wantsProjectSearch) setNotice('');
       const response = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: mode === 'support' ? 'support' : 'copilot', messages: withImages.slice(-8), context: [workspace, fileContext, projectContext].filter(Boolean).join('\n\n') }) });
       const data = await response.json();
       if (!response.ok) {
-        const fallback = mode === 'copilot' && !attachments.length ? answerProductQuestion({ question, user, requests, tests, work }) : '';
+        const fallback = mode === 'copilot' && !attachments.length ? answerProductQuestion({ question, user, requests, tests, work, projects, tasks }) : '';
         const localFiles = projectContext ? `\n\nProject file matches:\n${projectContext.replace('LOCAL PROJECT FILE SEARCH (paths are relative to the ProductFlow repository root):\n','')}` : '';
         setMessages(current => [...current, { role: 'assistant', content: `${data.error || 'The local assistant could not reply.'}${fallback ? `\n\nOffline workspace insight:\n${fallback}` : ''}${localFiles}` }]);
       } else setMessages(current => [...current, { role: 'assistant', content: data.answer }]);

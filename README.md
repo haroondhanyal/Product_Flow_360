@@ -21,6 +21,7 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Versioning | Manually set major or major.minor record versions (for example `v2` or `v1.2`), with previous and saved snapshots in the record audit history. |
 | Phase 1 platform upgrade | Unified search across accessible projects, RFCs, requirements, test cases and WorkForce tasks; filter by module, status, owner and date. Project plans include baselines, milestones and cycle-checked dependencies. RFCs include impact/risk estimates and staged owner/workspace approvals. |
 | Phase 2 operations and QA | Project Gantt and risk signals, linked impact review, billing tolerance and CSV batches, revenue leakage recovery tracking, recurring WorkForce tasks, delivery time logs, filtered timesheets, escalation labels, and connected lifecycle reporting. |
+| Phase 3 readiness | Context-aware assistant snapshots across projects, WorkForce, QA and finance; API role/entity write checks; serialized local API writes; validated manual backup/restore; explicit deployment limits. |
 | Workspace audit | Command Center activity combines local lifecycle, RFC approval, test execution and project-plan events. These browser-local events are useful for demo continuity, not tamper-proof enterprise audit. |
 | Access | Employee signup, administrator approval, login, profile, and administrator-reviewed employee password recovery in the browser prototype. Fresh demo browsers generate local-only credentials. |
 | Automation | **685 functional cases** in the current suite: 314 UI, 120 API, 100 database persistence, and 151 BDD. |
@@ -81,6 +82,10 @@ Billing validation supports a variance tolerance per check and CSV batch imports
 
 These Phase 2 operations use browser-local storage, so the reminders run when the app is open and data stays in the current browser. The separate NestJS API is not connected as the web app's source of truth; server-side permissions, background notifications, production billing integrations and managed persistence remain follow-on deployment work.
 
+### Phase 3: AI, security and operational readiness
+
+The copilot can summarize loaded project plans and milestones, WorkForce assignments, billing/revenue exceptions, test coverage, defects and release gates. Its fallback uses saved workspace data and labels results as snapshots; it does not invent historic trends. The assistant can draft analysis but does not execute approvals, releases, defect closures or financial changes. The separate NestJS API serializes local JSON writes and enforces a role/entity write matrix plus workspace checks. Manual backup and explicit-confirmation restore commands are documented in [operations](docs/OPERATIONS.md). These improvements do not connect browser storage to the API or provide SSO, managed database/object storage, off-host scheduled backups, centralized monitoring or production authorization; see the [implementation plan](docs/IMPLEMENTATION-PLAN.md).
+
 ### Screen-by-screen screenshots
 
 The screenshots below were recaptured from the current workspace build in a clean Chromium browser on 29 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password. The additional Midnight-theme WorkForce captures show the contrast pass for the overview, task detail, create-task form, and daily standup; the form is scrollable without a sticky footer covering fields, and feedback layers render above dialogs.
@@ -122,6 +127,10 @@ The screenshots below were recaptured from the current workspace build in a clea
 | WorkForce 360 overview | WorkForce task board | WorkForce task detail | Delivery timesheets |
 | --- | --- | --- | --- |
 | <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 overview with delivery metrics, team workload, deadlines, and progress" width="240"> | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce task board with status lanes, priorities, assignees, due dates, and task types" width="240"> | <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task detail with a logged work entry, evidence, comments, and activity" width="240"> | <img src="docs/images/screens/45-workforce-timesheets.png" alt="Delivery timesheets with period and employee filters and export" width="240"> |
+
+| Project milestone planner | Command Center, Midnight theme | ProductFlow logo loading state |
+| --- | --- | --- |
+| <img src="docs/images/screens/46-project-plan-milestones.png" alt="Responsive project plan with aligned milestone dates, status controls, icons and project metrics" width="320"> | <img src="docs/images/screens/38-command-center-dark.png" alt="Command Center cards and labels in the Midnight theme" width="320"> | <img src="docs/images/screens/39-command-center-refresh.png" alt="ProductFlow logo loader during workspace refresh" width="320"> |
 
 | WorkForce overview · Midnight | Task detail · Midnight | Create task · Midnight | Task form footer · Midnight | Daily standup · Midnight |
 | --- | --- | --- | --- | --- |

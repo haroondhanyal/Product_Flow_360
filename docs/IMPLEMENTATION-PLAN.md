@@ -37,26 +37,27 @@ Typography uses a 14px base, 24–33px primary headings, 15–24px section/dialo
 
 **Phase 2 persistence boundary:** Phase 2 operations remain browser-local, with no background job runner, email/push delivery, real payment/billing connector or server-enforced payroll/work-hour controls. The separate NestJS API is not the web UI's source of truth. API migration, managed persistence and server-side RBAC remain production readiness work and are not silently treated as part of these local prototype operations.
 
-## Remaining enterprise readiness work
-The master prompt's Phase 2 scope is Advanced Operations, QA & Analytics, documented above. API migration and the other listed work remain follow-on production readiness tasks; the older mapping below is retained as a roadmap reference and is not a claim that the UI has migrated to the API.
+## Phase 3: AI, performance, security and operational readiness
+- Contextual AI copilot now receives active workspace RFCs, tests, delivery/billing/revenue records, project plans/milestones and visible WorkForce tasks. Its local fallback answers portfolio and milestone risk, personal/team task, billing/revenue exception and release/QA questions from saved records. Answers explicitly describe a point-in-time snapshot; the assistant does not claim trend data without historical snapshots.
+- The local Ollama assistant remains a draft-and-analysis tool. It cannot execute approvals, publish releases, close defects or post financial changes; a person must perform and approve sensitive work in the relevant module. Search and context are scoped to the active workspace; employee task context is limited to created/assigned items in the current browser model.
+- The separate NestJS API now serializes concurrent in-process data mutations and writes unique temporary files before atomic rename, reducing lost updates and temp-file collisions. Server write permissions are explicitly mapped by role/entity, with Viewer read-only and workspace ownership checked on writes.
+- Added validated local JSON backup and explicit-confirmation restore commands. Restore preserves the current store as a pre-restore copy before replacing it. These are single-host operational tools, not managed backup scheduling, encryption or point-in-time recovery.
+- Existing API tests cover authentication, workspace separation, dashboard contracts and entity CRUD. The production web app still uses browser storage and demo identity for its modules; the API is not yet its source of truth. Therefore server-side role checks protect API routes only, not browser-local records.
 
-| Phase | Scope | Exit criteria |
+### Phase 3 deployment boundary and remaining integrations
+This phase improves readiness but does not claim production deployment. Managed PostgreSQL/Prisma is not connected to the API's local JSON repository; SSO/IdP and refresh-token revocation are not integrated; project/task uploads remain in-browser or local filesystem stores; monitoring/alerting and scheduled backup orchestration need deployment infrastructure. The app has no configured external billing connector. Before production, connect the UI to the API, select managed database/object storage and identity provider, define approved role policy with stakeholders, configure encrypted off-host backups and monitoring, and run deployment-specific recovery and security reviews.
+
+| Area | Current Phase 3 state | Production exit criteria |
 |---|---|---|
-| Follow-on | Connect the web UI to the NestJS API; migrate local JSON to managed PostgreSQL; add refresh tokens and full RBAC | Server enforces tenant and permission boundaries; session/revocation tests pass |
-| 3 | Products and RFC core | Persistent audited records, ownership, lifecycle transition rules and approvals |
-| 4 | Import/export | Validated templates, dry runs, row errors, authorized exports |
-| 5 | BRD, FRD, stories, acceptance criteria, Zero Hour | Versioned traceability and sign-off before development |
-| 6 | SIT and QA | Test suites, execution evidence and requirement coverage |
-| 7 | Defects | Severity, assignment, retesting and closure workflow |
-| 8 | UAT | Business approvals, evidence and acceptance gates |
-| 9 | Telecom configuration | Versioned commercial and technical product configuration |
-| 10 | Billing and pre-bill validation | Reconciliation rules, discrepancies and evidence |
-| 11 | Revenue assurance | Leakage checks, exceptions and ownership |
-| 12 | Release and production validation | Release approvals, rollback plans, post-production verification and closure |
-| 13 | AI assistance | Human-reviewed drafts, permission-aware retrieval, evaluations and data controls |
-| 14 | Search and reports | Permission-filtered search, reporting, saved filters and exports |
-| 15 | Automation integrations | Redis/BullMQ where needed, idempotent jobs, retries and webhooks |
-| 16 | Enterprise hardening | Playwright workflows, API/security tests, accessibility, monitoring, backup/restore drills and deployment documentation |
+| AI assistance | Workspace-context answers and local deterministic fallback; human action required | Permission-filtered retrieval, data retention policy and evaluation against approved cases |
+| API authorization | Role/entity write matrix and workspace validation | Stakeholder-approved RBAC matrix, SSO, token revocation and independent security review |
+| Persistence | Serialized local JSON API writes; web UI remains browser-local | Shared managed PostgreSQL, migrations, tenant isolation and durable audit |
+| Files | Existing local/browser attachments | Managed object storage, malware scanning and retention policy |
+| Backup/recovery | Validated manual local JSON backup/restore, preserving pre-restore copy | Encrypted off-host schedule, retention, alerting and tested recovery objectives |
+| Monitoring | Health endpoint and framework logs | Centralized structured logs, metrics, alerts and incident runbooks |
+| Verification | Typecheck/build, browser UI/regression and API suites | CI enforcement, accessibility/security/performance gates and production smoke runs |
+
+See [operations and recovery](OPERATIONS.md) for the supported local API backup and restore workflow.
 
 ## Architecture decisions
 Target: Next.js → NestJS REST API → Prisma → PostgreSQL. Add shared contract packages when the API is introduced. Add Tailwind/shadcn, TanStack Query, React Hook Form/Zod, Recharts and Zustand only as corresponding needs arise; they are not installed or claimed as implemented in this foundation. Never use the local-storage prototype as authentication or secure business persistence.

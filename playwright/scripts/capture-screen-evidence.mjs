@@ -159,6 +159,26 @@ await page.getByRole('button', { name: /New billing check/i }).click();
 await page.locator('.test-editor.feature-form').screenshot({ path: resolve(output, '27-billing-form.png'), animations: 'disabled' });
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Workspace tools' }).click();
 await page.getByText('Project members & requests').waitFor();
+const projectOverview = page.locator('.project-directory-card').first();
+if (!(await projectOverview.count())) {
+  await page.getByRole('button', { name: 'New project', exact: true }).click();
+  await page.getByLabel('Project name').fill('Project plan screenshot');
+  await page.getByLabel('Project key').fill('SCREEN46');
+  await page.getByRole('button', { name: 'Create project', exact: true }).click();
+}
+if (await projectOverview.count()) {
+  await projectOverview.getByRole('button', { name: /Open .* overview/ }).click();
+  await page.getByRole('heading', { name: 'Baseline & delivery plan' }).waitFor();
+  await page.getByLabel('Milestone').fill('Requirements approved');
+  await page.getByLabel('Due date').last().fill('2026-12-12');
+  await page.getByRole('button', { name: 'Add milestone' }).click();
+  await page.mouse.move(1570, 1060);
+  await captureScreenshot({ path: resolve(output, '46-project-plan-milestones.png'), animations: 'disabled' });
+  const projectDialog = page.getByRole('dialog', { name: /project overview/ });
+  const dialogBounds = await projectDialog.evaluate(element => ({ client: element.clientWidth, scroll: element.scrollWidth }));
+  if (dialogBounds.scroll > dialogBounds.client + 1) throw new Error(`Project plan dialog overflows horizontally: ${JSON.stringify(dialogBounds)}`);
+  await page.getByRole('button', { name: 'Close project overview' }).click();
+}
 const firstProject = page.locator('.project-collab-grid > article').first();
 await firstProject.getByRole('button', { name: /View project team|Manage team/ }).click();
 const colleague = page.locator('.project-invite-form select');

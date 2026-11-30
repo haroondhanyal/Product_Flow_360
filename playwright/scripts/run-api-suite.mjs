@@ -14,17 +14,22 @@ const temp = mkdtempSync(join(tmpdir(), 'pf360-api-automation-'));
 const port = String(process.env.PF360_API_TEST_PORT ?? 4100);
 const email = 'api-cases@ptcl.test';
 const password = 'ApiCases!Password2026';
+const viewerEmail = 'api-viewer@ptcl.test';
+const viewerPassword = 'ApiViewer!Password2026';
 const userId = randomUUID();
+const viewerId = randomUUID();
 const workspaceId = randomUUID();
 const salt = randomBytes(16);
 const passwordHash = `scrypt$${salt.toString('base64')}$${scryptSync(password, salt, 64).toString('base64')}`;
+const viewerSalt = randomBytes(16);
+const viewerPasswordHash = `scrypt$${viewerSalt.toString('base64')}$${scryptSync(viewerPassword, viewerSalt, 64).toString('base64')}`;
 const now = new Date().toISOString();
 const storePath = join(temp, 'store.json');
 writeFileSync(storePath, JSON.stringify({
   version: 1,
-  users: [{ id: userId, email, displayName: 'API Automation', passwordHash, active: true, createdAt: now }],
+  users: [{ id: userId, email, displayName: 'API Automation', passwordHash, active: true, createdAt: now }, { id: viewerId, email: viewerEmail, displayName: 'API Viewer', passwordHash: viewerPasswordHash, active: true, createdAt: now }],
   workspaces: [{ id: workspaceId, name: 'API Automation Workspace', createdAt: now }],
-  memberships: [{ workspaceId, userId, role: 'Super Admin' }],
+  memberships: [{ workspaceId, userId, role: 'Super Admin' }, { workspaceId, userId: viewerId, role: 'Viewer' }],
   records: [],
   audits: [],
 }, null, 2));
@@ -37,6 +42,8 @@ const env = {
   API_TEST_EMAIL: email,
   API_TEST_PASSWORD: password,
   API_TEST_WORKSPACE_ID: workspaceId,
+  API_VIEWER_EMAIL: viewerEmail,
+  API_VIEWER_PASSWORD: viewerPassword,
   PF360_RUN_API_TESTS: '1',
 };
 let server;

@@ -12,19 +12,31 @@ export type AssistantRequest = {
   date: string;
 };
 
+export type AssistantProject = {
+  id: string; name: string; code: string; description?: string; baselineStart?: string; baselineEnd?: string;
+  milestones?: { id: string; title: string; due: string; status: string }[]; budget?: number; actualSpend?: number;
+};
+
+export type AssistantTask = {
+  id: string; title: string; assignee: string; assignees?: string[]; team: string; status: string;
+  due: string; priority: string; createdBy: string; deletedAt?: string;
+};
+
 type AssistantInput = {
   question: string;
   user: AuthUser;
   requests: AssistantRequest[];
   tests: TestCase[];
   work: WorkRecord[];
+  projects?: AssistantProject[];
+  tasks?: AssistantTask[];
   now?: Date;
 };
 
 const closedStatuses = new Set(['approved', 'closed', 'verified', 'deployed', 'passed', 'retired', 'rolled back']);
 const isOpen = (status: string) => !closedStatuses.has(status.toLowerCase());
 
-export function answerProductQuestion({ question, user, requests, tests, work, now = new Date() }: AssistantInput): string {
+export function answerProductQuestion({ question, user, requests, tests, work, projects = [], tasks = [], now = new Date() }: AssistantInput): string {
   const query = question.trim().toLowerCase();
   if (!query) return 'Ask about an RFC, overdue work, test coverage, open defects, release readiness, or your next action.';
 
@@ -34,6 +46,37 @@ export function answerProductQuestion({ question, user, requests, tests, work, n
   const blocked = tests.filter(item => item.status === 'Blocked');
   const openBugs = work.filter(item => item.kind === 'defects' && isOpen(item.status));
   const highBugs = openBugs.filter(item => ['High', 'Critical'].includes(item.priority));
+  const visibleTasks = tasks.filter(task => !task.deletedAt);
+  const openTasks = visibleTasks.filter(task => isOpen(task.status));
+  const overdueTasks = openTasks.filter(task => task.due && task.due < today);
+  const pendingMilestones = projects.flatMap(project => (project.milestones ?? []).filter(milestone => milestone.status.toLowerCase() !== 'done').map(milestone => ({ ...milestone, project: project.name })));
+
+  if (query.includes('billing') || query.includes('revenue') || query.includes('reconciliation') || query.includes('leakage')) {
+    const billing = work.filter(item => /billing|revenue|reconciliation|leakage/i.test(`${item.kind} ${item.title} ${item.status} ${item.description ?? ''}`));
+    const exceptions = billing.filter(item => isOpen(item.status));
+    const amounts = billing.flatMap(item => [item.expected, item.actual, item.recoveryAmount].map(value => Number(value))).filter(value => Number.isFinite(value));
+    return billing.length ? `Billing/revenue workspace records: ${billing.length} total, ${exceptions.length} still open${amounts.length ? `, ${amounts.length} recorded amount values totaling ${amounts.reduce((sum, value) => sum + value, 0).toLocaleString()}` : ''}. Open exceptions: ${exceptions.slice(0, 6).map(item => `${item.id} ${item.title} (${item.status}, ${item.owner || 'unassigned'})`).join('; ') || 'none'}. Validate the source batch and approval evidence before closing or posting a financial change.` : 'No billing or revenue records were found in the loaded workspace data. Open the Billing or Revenue Assurance module and refresh the Command Center to load its current records.';
+  }
+
+  if (query.includes('project') || query.includes('milestone') || query.includes('portfolio') || query.includes('schedule') || query.includes('risk')) {
+    if (!projects.length) return `No project plans are loaded. Workspace snapshot: ${requests.filter(item => item.status !== 'Approved').length} active RFCs, ${overdue.length} overdue RFCs, ${openTasks.length} open WorkForce tasks.`;
+    const projectRows = projects.map(project => {
+      const milestones = project.milestones ?? [];
+      const late = milestones.filter(milestone => milestone.status.toLowerCase() !== 'done' && milestone.due < today);
+      const related = requests.filter(request => request.product.toLowerCase().includes(project.name.toLowerCase()) || request.product.toLowerCase().includes(project.code.toLowerCase()));
+      const risks = related.filter(request => ['high', 'critical'].includes(request.priority.toLowerCase()) && request.status !== 'Approved');
+      return `${project.name} (${project.code}): ${milestones.filter(item => item.status.toLowerCase() === 'done').length}/${milestones.length} milestones done, ${late.length} overdue milestones, ${risks.length} high/critical active RFC risks${project.baselineEnd ? `, baseline ends ${project.baselineEnd}` : ''}${typeof project.budget === 'number' ? `, budget ${project.budget.toLocaleString()}${typeof project.actualSpend === 'number' ? ` / spend ${project.actualSpend.toLocaleString()}` : ''}` : ''}`;
+    });
+    const lateNames = pendingMilestones.filter(item => item.due < today).slice(0, 4).map(item => `${item.project}: ${item.title} (due ${item.due})`);
+    return `${projects.length} project plans loaded. ${projectRows.slice(0, 6).join('; ')}.${lateNames.length ? ` Overdue milestones: ${lateNames.join('; ')}.` : ' No overdue milestones are recorded.'} Treat this as a snapshot of saved workspace fields; it does not infer historical trend without dated project snapshots.`;
+  }
+
+  if (query.includes('workforce') || query.includes('task') || query.includes('deadline') || query.includes('assigned')) {
+    const mine = openTasks.filter(task => task.createdBy.toLowerCase() === user.fullName.toLowerCase() || task.assignee.toLowerCase() === user.fullName.toLowerCase() || (task.assignees ?? []).some(name => name.toLowerCase() === user.fullName.toLowerCase()));
+    const selected = query.includes('my') || query.includes('assigned to me') ? mine : openTasks;
+    const ordered = [...selected].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+    return `${selected.length} open ${selected === mine ? 'personal' : 'WorkForce'} tasks; ${selected.filter(task => task.due && task.due < today).length} overdue. ${ordered.slice(0, 8).map(task => `${task.id} ${task.title} (${task.status}, ${task.priority}, ${task.assignee || task.assignees?.join(', ') || 'unassigned'}${task.due ? `, due ${task.due}` : ''})`).join('; ') || 'No matching open tasks are recorded.'}`;
+  }
 
   const rfcId = query.match(/\brfc[-\s#]*([a-f0-9]{8}|\d{3,})\b/i)?.[1];
   if (rfcId) {
@@ -58,7 +101,7 @@ export function answerProductQuestion({ question, user, requests, tests, work, n
   }
 
   if (query.includes('my work') || query.includes('assigned to me') || query.includes('my next') || query.includes('my task') || query.includes('my assigned')) {
-    const mine = [...requests.filter(item => item.owner.toLowerCase() === user.fullName.toLowerCase() && isOpen(item.status)).map(item => `${item.id}: ${item.title} (${item.status})`), ...work.filter(item => item.owner.toLowerCase() === user.fullName.toLowerCase() && isOpen(item.status)).map(item => `${item.id}: ${item.title} (${item.status})`)];
+    const mine = [...requests.filter(item => item.owner.toLowerCase() === user.fullName.toLowerCase() && isOpen(item.status)).map(item => `${item.id}: ${item.title} (${item.status})`), ...work.filter(item => item.owner.toLowerCase() === user.fullName.toLowerCase() && isOpen(item.status)).map(item => `${item.id}: ${item.title} (${item.status})`), ...openTasks.filter(task => task.createdBy.toLowerCase() === user.fullName.toLowerCase() || task.assignee.toLowerCase() === user.fullName.toLowerCase() || (task.assignees ?? []).some(name => name.toLowerCase() === user.fullName.toLowerCase())).map(task => `${task.id}: ${task.title} (${task.status}, ${task.priority})`)];
     return mine.length ? `${mine.length} open item${mine.length === 1 ? '' : 's'} assigned to ${user.fullName}: ${mine.slice(0, 8).join('; ')}.` : `No open items are assigned to ${user.fullName} in the saved workspace.`;
   }
 
@@ -87,5 +130,6 @@ export function answerProductQuestion({ question, user, requests, tests, work, n
     return `Recommended next action: ${signal}. Workspace signals: ${overdue.length} overdue RFCs, ${failed.length} failed tests, ${blocked.length} blocked tests, ${highBugs.length} high/critical open defects.`;
   }
 
-  return `Workspace snapshot: ${requests.filter(item => item.status !== 'Approved').length} active RFCs, ${overdue.length} overdue, ${tests.length} test cases, ${failed.length} failed, ${blocked.length} blocked, and ${openBugs.length} open defects. Try “What is overdue?”, “Show UAT coverage”, “Is release ready?”, “My work”, or an RFC ID.`;
+    const billingCount = work.filter(item => /billing|revenue|reconciliation|leakage/i.test(`${item.kind} ${item.title}`)).length;
+    return `Workspace snapshot: ${projects.length} project plans, ${requests.filter(item => item.status !== 'Approved').length} active RFCs, ${overdue.length} overdue RFCs, ${tests.length} test cases (${failed.length} failed, ${blocked.length} blocked), ${openBugs.length} open defects, ${openTasks.length} open WorkForce tasks (${overdueTasks.length} overdue), and ${billingCount} billing/revenue records. Try “Project risks”, “My tasks”, “Billing exceptions”, “What is overdue?”, “Show UAT coverage”, or an RFC ID.`;
 }

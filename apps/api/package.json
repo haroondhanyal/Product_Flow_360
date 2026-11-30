@@ -7,7 +7,9 @@
     "start": "node --env-file=../../.env dist/main.js",
     "dev": "npm run build && npm run start",
     "migrate": "node --env-file=../../.env scripts/migrate.mjs",
-    "provision:user": "node --env-file=../../.env scripts/provision-user.mjs"
+    "provision:user": "node --env-file=../../.env scripts/provision-user.mjs",
+    "backup": "node --env-file-if-exists=../../.env scripts/backup.mjs",
+    "restore": "node --env-file-if-exists=../../.env scripts/restore.mjs"
   },
   "dependencies": {
     "@nestjs/common": "12.0.1",
