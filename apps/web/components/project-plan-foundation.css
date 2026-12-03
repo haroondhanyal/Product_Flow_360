@@ -37,3 +37,8 @@
 /* Keep the milestone content aligned after removing the oversized decorative marker. */
 .project-milestone-row{grid-template-columns:minmax(110px,1fr) minmax(105px,auto) minmax(145px,auto) 32px}
 @media(max-width:720px){.project-milestone-row{grid-template-columns:minmax(0,1fr) 32px}.project-milestone-row time,.project-milestone-status{grid-column:1}.project-milestone-row time{grid-row:2}.project-milestone-status{grid-row:3}.project-milestone-row button{grid-column:2;grid-row:1}}
+
+.project-milestone-row{grid-template-columns:22px minmax(110px,1fr) minmax(105px,auto) minmax(145px,auto) 32px}
+.project-milestone-state-icon{box-sizing:border-box;align-self:center;justify-self:center;overflow:hidden}
+.project-milestone-state-icon svg{display:block;width:14px;height:14px;max-width:14px;max-height:14px;flex:0 0 14px}
+@media(max-width:720px){.project-milestone-row{grid-template-columns:22px minmax(0,1fr) 32px}.project-milestone-row time,.project-milestone-status{grid-column:2}.project-milestone-row time{grid-row:2}.project-milestone-status{grid-row:3}.project-milestone-row button{grid-column:3;grid-row:1}.project-milestone-state-icon{grid-column:1;grid-row:1}}
