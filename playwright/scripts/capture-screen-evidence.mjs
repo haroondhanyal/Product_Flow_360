@@ -6,7 +6,7 @@ const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:3100';
 const output = resolve('docs/images/screens');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 1600, height: 1100 }, deviceScaleFactor: 1 });
+const context = await browser.newContext({ viewport: { width: 1600, height: 1100 }, deviceScaleFactor: 1, timezoneId: 'Asia/Karachi' });
 const page = await context.newPage();
 // Some workspace pages contain tall tables, so allow enough time for full-page captures.
 const captureScreenshot = options => page.screenshot({ timeout: 120_000, ...options });
@@ -54,13 +54,39 @@ const screens = [
   ['10-billing-validation', 'Billing validation'], ['11-revenue-assurance', 'Revenue assurance'],
   ['12-releases', 'Releases'], ['13-reports', 'Reports'], ['14-workspace-tools', 'Workspace tools'],
   ['15-settings', 'Settings'], ['16-admin-board', 'Admin board'], ['17-help-resources', 'Help & resources'],
+  ['47-product-strategy', 'Product strategy'],
 ];
 for (const [file, name] of screens) {
+  if (process.env.SCREENSHOT_ONLY && file !== process.env.SCREENSHOT_ONLY) continue;
   const item = name === 'Settings' || name === 'Help & resources'
     ? page.locator('.sidebar button.nav-item').filter({ hasText: name }).first()
     : page.locator('.sidebar nav button.nav-item').filter({ hasText: name }).first();
   await item.click();
   await page.locator('.shell .main > main').waitFor();
+  if (name === 'Product strategy') {
+    await page.getByLabel('Idea title').fill('Guided fiber activation');
+    await page.getByLabel('Customer problem').fill('New customers need help completing activation without contacting support.');
+    await page.getByLabel('Feedback / evidence').fill('Support interviews: repeated activation questions.');
+    await page.locator('.strategy-form').first().getByLabel('Success metric').fill('Self-service activation');
+    await page.getByLabel('Target', { exact: true }).fill('Increase by 15%');
+    await page.getByLabel('Roadmap month').fill('2027-02');
+    await page.getByRole('button', { name: 'Add idea' }).click();
+    const idea = page.locator('.strategy-idea').first();
+    await idea.locator('.idea-controls select').nth(1).selectOption({ index: 1 });
+    await idea.getByRole('button', { name: 'View gates' }).click();
+    for (const checkbox of await idea.locator('.idea-gates input[type="checkbox"]').all()) await checkbox.check();
+    await idea.locator('.idea-controls select').first().selectOption('Prioritized');
+    await page.getByLabel('RFC / release').fill('RFC-0248');
+    await page.getByLabel('Release date').fill('2027-02-15');
+    await page.getByLabel('Rollout status').selectOption('Canary');
+    await page.getByLabel('Rollout progress %').fill('25');
+    await page.locator('.strategy-form').last().getByLabel('Success metric').fill('Self-service activation');
+    await page.getByLabel('Target value').fill('15');
+    await page.getByRole('button', { name: 'Add release plan' }).click();
+    await page.getByLabel('Escaped defects for snapshot').fill('1');
+    await page.getByRole('button', { name: 'Record snapshot' }).click();
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   await page.waitForTimeout(450);
   await captureScreenshot({ path: resolve(output, `${file}.png`), fullPage: true, animations: 'disabled' });
   if (name === 'Test management') {
@@ -90,6 +116,10 @@ for (const [file, name] of screens) {
     await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Overview' }).click();
   }
   console.log(`Captured ${name}`);
+}
+if (process.env.SCREENSHOT_ONLY) {
+  await browser.close();
+  process.exit(0);
 }
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'WorkForce 360' }).click();
 await page.getByRole('heading', { name: 'WorkForce 360', exact: true }).waitFor();

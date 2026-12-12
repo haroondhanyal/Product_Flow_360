@@ -13,6 +13,7 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Area | What is available now |
 | --- | --- |
 | Delivery | Workspace-scoped projects, RFCs, requirements, RTMs, tests, defects, approvals, billing, revenue assurance, releases, reports, and evidence. |
+| Product strategy | Customer ideas with sourced feedback and sentiment, value/effort/risk/fit prioritization, month-based roadmap lanes, linked RFC creation, per-idea Ready/Done gates, dependency impact and cycle prevention, engineering references, release rollout progress, target-versus-actual outcomes, and portfolio snapshot charts. |
 | Collaboration | Invite a PTCL colleague or any email address to a delivery project with a unique, seven-day acceptance link and invitation status. My Work includes role-aware review actions, a local approval audit, traceability gaps, saved RFC views, and notifications. |
 | RFC intake | Import an `.eml` file into a prefilled RFC draft; review its extracted subject/body and preserved source attachment before creating the RFC. |
 | AI assistant | Product and customer-support modes, local Ollama status, workspace-aware prompts, document/image context, icon-only attachment, project search, send and voice-note controls, and automatic spoken-language transcription. |
@@ -32,7 +33,9 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 
 ```mermaid
 flowchart LR
-  W[Workspace and project] --> R[RFC / change request]
+  W[Workspace and project] --> I[Idea and customer feedback]
+  I --> P[Prioritization and roadmap]
+  P --> R[RFC / change request]
   R --> Q[Requirement or user story]
   Q --> M[RTM mapping]
   M --> T[SIT / QA / UAT test case]
@@ -56,6 +59,7 @@ Lifecycle records can be assigned a manual version using a whole number or major
 | --- | --- |
 | Command Center | Portfolio overview, request pipeline, metrics, alerts, saved project RTMs, and combined workspace activity for RFC decisions, test executions, project planning and lifecycle records. |
 | Workspaces and products | Select a workspace, register projects, and browse a workspace-scoped product portfolio. Project detail includes date baselines, milestones, and dependencies with cycle prevention. |
+| Product Strategy | Capture an idea and sourced feedback, prioritize by value/effort/risk/fit, place it on a month-based roadmap, and create or link an RFC. Creating an RFC from an idea automatically links it back. Per-idea Ready/Done checks gate stage changes. Dependencies show blockers and prevent cycles. Release plans show rollout status/progress and compare numeric targets with actual values. Manual portfolio snapshots chart idea, completed release, and escaped-defect counts. |
 | Change requests | Create and manage RFCs with product, department, segment, delivery project, status, owner, priority, due date, impact/risk/cost/effort assessment, documents, and linked delivery work. Import `.eml` files into drafts, save named filters, and open an RFC to review or download its attached files. New RFCs use owner review followed by workspace approval in My Work. |
 | My Work | Assigned and created WorkForce tasks, private to-dos and rich notes, review inbox, local approval audit, and RFC requirement/test coverage gaps. |
 | WorkForce 360 | Team delivery hub with clickable workspace metrics, workload by team, upcoming deadlines, delivery progress, a seven-status task board, calendar, daily planner, standups, team management, workload reports, notifications, and task settings. Tasks support multiple assignees, icon-based team/type/priority/status indicators, evidence, threaded discussion, comment edit/delete, independent comment/activity visibility, deletion history, restore, and export. |
@@ -88,7 +92,7 @@ The copilot can summarize loaded project plans and milestones, WorkForce assignm
 
 ### Screen-by-screen screenshots
 
-The screenshots below were recaptured from the current workspace build in a clean Chromium browser on 29 November 2026. The gallery reflects the current responsive header and request list, workspace-scoped flow, lifecycle status controls, project invitation UI, My Work review inbox, and local AI assistant. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. The gallery includes every workspace screen plus mobile navigation, mobile change-request cards, project invitation, local assistant, login, signup, and password recovery. Login screenshots contain no password. The additional Midnight-theme WorkForce captures show the contrast pass for the overview, task detail, create-task form, and daily standup; the form is scrollable without a sticky footer covering fields, and feedback layers render above dialogs.
+The Product Strategy screenshot was captured from the fresh production build in Chromium on 13 December 2026. It shows a seeded local idea, roadmap placement, linked RFC, quality gates, release rollout and portfolio snapshot. The other gallery images document the existing workspace screens. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. Login screenshots contain no password. The additional Midnight-theme WorkForce captures show the contrast pass for the overview, task detail, create-task form, and daily standup; the form is scrollable without a sticky footer covering fields, and feedback layers render above dialogs.
 
 | Login | Sign up | Password recovery | Command Center |
 | --- | --- | --- | --- |
@@ -97,6 +101,10 @@ The screenshots below were recaptured from the current workspace build in a clea
 | Products | Change requests | Requirements | Test management |
 | --- | --- | --- | --- |
 | <img src="docs/images/screens/02-products.png" alt="Products screen" width="240"> | <img src="docs/images/screens/03-change-requests.png" alt="Change requests screen" width="240"> | <img src="docs/images/screens/04-requirements.png" alt="Requirements screen" width="240"> | <img src="docs/images/screens/05-test-management.png" alt="Test management screen" width="240"> |
+
+| Product Strategy | Defects | RTM | UAT approvals |
+| --- | --- | --- | --- |
+| <img src="docs/images/screens/47-product-strategy.png" alt="Product Strategy with customer idea, roadmap, gates, release rollout, dependencies and portfolio trend" width="300"> | <img src="docs/images/screens/06-defects.png" alt="Defects screen" width="240"> | <img src="docs/images/screens/07-rtm.png" alt="RTM screen" width="240"> | <img src="docs/images/screens/08-uat-approvals.png" alt="UAT approvals screen" width="240"> |
 
 | Defects | RTM | UAT approvals | Telecom configuration |
 | --- | --- | --- | --- |
