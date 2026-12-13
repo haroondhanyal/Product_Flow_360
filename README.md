@@ -42,7 +42,13 @@ Current screenshots were captured from the local production build in Chromium on
 
 | Revenue assurance | Releases |
 | --- | --- |
-| <img src="docs/images/screens/11-revenue-assurance.png" alt="Revenue assurance and recovery module" width="440"><br>Track suspected leakage, account references, recovery actions and amounts against delivery work. | <img src="docs/images/screens/12-releases.png" alt="Release readiness module" width="440"><br>Coordinate release readiness, rollout, validation, rollback plans and post-release outcomes. |
+| <img src="docs/images/screens/11-revenue-assurance.png" alt="Revenue assurance and recovery module" width="440"><br>Track suspected leakage, account references, recovery actions and amounts against delivery work. | <img src="docs/images/screens/12-releases.png" alt="Release module with the readiness scorecard" width="440"><br>Plan release rollout and rollback; open a release with **View** to see its readiness scorecard and blockers. |
+
+#### Release Readiness Scorecard
+
+In **Releases**, choose **View** on a release row. The scorecard appears below the rollout plan, with the readiness percentage, ten gate results, blocker reasons, linked evidence and shortcuts to the module where each blocker can be resolved.
+
+<img src="docs/images/screens/48-release-readiness-scorecard.png" alt="Release details with a ten-gate readiness scorecard, blocking reasons, linked module actions and release evidence" width="720">
 
 ### Teams and collaboration
 
