@@ -6,8 +6,6 @@
 
 ProductFlow 360 is a PTCL delivery workspace for connecting projects, change requests, requirements, RTMs, test cases, defects, billing validation, revenue assurance, and releases. The current web experience is a **browser-local prototype**. A separate NestJS API exists for development and is **not yet the web application's shared data store**.
 
-![ProductFlow 360 command center showing the delivery navigation, lifecycle, and requests](docs/images/command-center.png)
-
 ## At a glance
 
 | Area | What is available now |
@@ -90,89 +88,11 @@ These Phase 2 operations use browser-local storage, so the reminders run when th
 
 The copilot can summarize loaded project plans and milestones, WorkForce assignments, billing/revenue exceptions, test coverage, defects and release gates. Its fallback uses saved workspace data and labels results as snapshots; it does not invent historic trends. The assistant can draft analysis but does not execute approvals, releases, defect closures or financial changes. The separate NestJS API serializes local JSON writes and enforces a role/entity write matrix plus workspace checks. Manual backup and explicit-confirmation restore commands are documented in [operations](docs/OPERATIONS.md). These improvements do not connect browser storage to the API or provide SSO, managed database/object storage, off-host scheduled backups, centralized monitoring or production authorization; see the [implementation plan](docs/IMPLEMENTATION-PLAN.md).
 
-### Screen-by-screen screenshots
+### Latest UI screenshot
 
-The Product Strategy screenshot was captured from the fresh production build in Chromium on 13 December 2026. It shows a seeded local idea, roadmap placement, linked RFC, quality gates, delivery status icons, release rollout and portfolio snapshot. The other gallery images document the existing workspace screens. The Command Center lists saved RTMs with their workspace and case count; **Open RTM** selects that matrix in the existing editor so its rows and evidence flow continue there. A first-time browser gets a demo portfolio with 30 change requests, 30 records in each lifecycle board, 30 test cases, a 30-row RTM, and 30 delivery projects. Existing browser data is preserved. Login screenshots contain no password. The additional Midnight-theme WorkForce captures show the contrast pass for the overview, task detail, create-task form, and daily standup; the form is scrollable without a sticky footer covering fields, and feedback layers render above dialogs.
+Captured from the fresh production build in Chromium on 13 December 2026. This current Product Strategy view shows an idea with customer evidence, roadmap placement, a linked RFC, quality gates, engineering delivery links and status icons, release rollout, and portfolio learning.
 
-| Login | Sign up | Password recovery | Command Center |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/00-login.png" alt="Login screen" width="240"> | <img src="docs/images/screens/00-sign-up.png" alt="Signup screen" width="240"> | <img src="docs/images/screens/00-password-recovery.png" alt="Password recovery screen" width="240"> | <img src="docs/images/screens/01-command-center.png" alt="Command Center screen" width="240"> |
-
-| Products | Change requests | Requirements | Test management |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/02-products.png" alt="Products screen" width="240"> | <img src="docs/images/screens/03-change-requests.png" alt="Change requests screen" width="240"> | <img src="docs/images/screens/04-requirements.png" alt="Requirements screen" width="240"> | <img src="docs/images/screens/05-test-management.png" alt="Test management screen" width="240"> |
-
-| Product Strategy | Defects | RTM | UAT approvals |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/47-product-strategy.png" alt="Product Strategy with customer idea, roadmap, gates, release rollout, dependencies and portfolio trend" width="300"> | <img src="docs/images/screens/06-defects.png" alt="Defects screen" width="240"> | <img src="docs/images/screens/07-rtm.png" alt="RTM screen" width="240"> | <img src="docs/images/screens/08-uat-approvals.png" alt="UAT approvals screen" width="240"> |
-
-| Defects | RTM | UAT approvals | Telecom configuration |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/06-defects.png" alt="Defects screen" width="240"> | <img src="docs/images/screens/07-rtm.png" alt="RTM screen" width="240"> | <img src="docs/images/screens/08-uat-approvals.png" alt="UAT approvals screen" width="240"> | <img src="docs/images/screens/09-telecom-configuration.png" alt="Telecom configuration screen" width="240"> |
-
-| Billing validation | Revenue assurance | Releases | Reports |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/10-billing-validation.png" alt="Billing validation screen" width="240"> | <img src="docs/images/screens/11-revenue-assurance.png" alt="Revenue assurance screen" width="240"> | <img src="docs/images/screens/12-releases.png" alt="Releases screen" width="240"> | <img src="docs/images/screens/13-reports.png" alt="Reports screen" width="240"> |
-
-| Workspace tools | Settings | Admin board | Help & resources |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/14-workspace-tools.png" alt="Workspace tools screen" width="240"> | <img src="docs/images/screens/15-settings.png" alt="Settings screen" width="240"> | <img src="docs/images/screens/16-admin-board.png" alt="Admin board screen" width="240"> | <img src="docs/images/screens/17-help-resources.png" alt="Help and resources screen" width="240"> |
-
-| Mobile overview | Mobile navigation | Project invitation | AI Assistant |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/18-mobile-overview.png" alt="Responsive ProductFlow overview on a mobile screen" width="240"> | <img src="docs/images/screens/19-mobile-navigation.png" alt="Responsive mobile workspace navigation drawer" width="240"> | <img src="docs/images/screens/20-project-invitation.png" alt="Project team invitation with selected colleague email" width="240"> | <img src="docs/images/screens/21-ai-assistant.png" alt="ProductFlow local AI Assistant dialog" width="240"> |
-
-| <img src="docs/images/screens/38-command-center-dark.png" alt="Theme-aware Command Center with clickable workspace metrics in Midnight theme" width="240"> | <img src="docs/images/screens/39-command-center-refresh.png" alt="Command Center refresh using the ProductFlow logo loader" width="240"> | <img src="docs/images/screens/40-mobile-ai-assistant.png" alt="Responsive AI Assistant with icon-only message controls on mobile" width="240"> |
-
-| Mobile change requests |
-| --- |
-| <img src="docs/images/screens/28-mobile-change-requests.png" alt="Mobile change request cards with separate status, priority, owner, and due date rows" width="240"> |
-
-| My Work |
-| --- |
-| <img src="docs/images/screens/29-my-work.png" alt="My Work overview with a saved personal to-do, progress updates, notes, and assigned delivery records" width="640"> |
-
-| WorkForce 360 overview | WorkForce task board | WorkForce task detail | Delivery timesheets |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 overview with delivery metrics, team workload, deadlines, and progress" width="240"> | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce task board with status lanes, priorities, assignees, due dates, and task types" width="240"> | <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task detail with a logged work entry, evidence, comments, and activity" width="240"> | <img src="docs/images/screens/45-workforce-timesheets.png" alt="Delivery timesheets with period and employee filters and export" width="240"> |
-
-| Project milestone planner | Command Center, Midnight theme | ProductFlow logo loading state |
-| --- | --- | --- |
-| <img src="docs/images/screens/46-project-plan-milestones.png" alt="Responsive project plan with aligned milestone dates, status controls, icons and project metrics" width="320"> | <img src="docs/images/screens/38-command-center-dark.png" alt="Command Center cards and labels in the Midnight theme" width="320"> | <img src="docs/images/screens/39-command-center-refresh.png" alt="ProductFlow logo loader during workspace refresh" width="320"> |
-
-| WorkForce overview · Midnight | Task detail · Midnight | Create task · Midnight | Task form footer · Midnight | Daily standup · Midnight |
-| --- | --- | --- | --- | --- |
-| <img src="docs/images/screens/40-workforce-dark-overview.png" alt="WorkForce overview with readable metric cards in Midnight theme" width="200"> | <img src="docs/images/screens/41-workforce-dark-task-detail.png" alt="Task details with readable metadata and comment controls in Midnight theme" width="200"> | <img src="docs/images/screens/42-workforce-dark-create-task.png" alt="Scrollable create-task form with readable fields in Midnight theme" width="200"> | <img src="docs/images/screens/44-workforce-dark-create-task-footer.png" alt="Create-task evidence and submit controls after scrolling in Midnight theme" width="200"> | <img src="docs/images/screens/43-workforce-dark-daily-standup.png" alt="Daily standup fields and team updates in Midnight theme" width="200"> |
-
-| Dialog feedback above modal | Mobile task form actions |
-| --- | --- |
-| <img src="docs/images/screens/45-workforce-dark-dialog-feedback.png" alt="High contrast success toast displayed above the task dialog in Midnight theme" width="320"> | <img src="docs/images/screens/46-workforce-mobile-create-task-footer.png" alt="Create-task actions visible on a mobile viewport after scrolling the form" width="320"> |
-
-| My Work to-dos | My Work rich note editor | My Work overview |
-| --- | --- | --- |
-| <img src="docs/images/screens/36-my-work-todos.png" alt="Private My Work to-do with priority, due date, progress note and image evidence" width="320"> | <img src="docs/images/screens/37-my-work-note-editor.png" alt="My Work rich note editor with formatting, lists, tables, links, image, and file controls" width="320"> | <img src="docs/images/screens/35-my-work-overview.png" alt="My Work overview with retained personal tasks, notes, and team delivery work" width="320"> |
-
-| Tablet header |
-| --- |
-| <img src="docs/images/screens/26-tablet-header.png" alt="Tablet header with workspace selector on its own row without overlapping navigation or actions" width="480"> |
-
-| Lifecycle form |
-| --- |
-| <img src="docs/images/screens/27-billing-form.png" alt="Billing validation form with aligned fields and spaced save action" width="480"> |
-
-| Overview editor | Lifecycle status menu | New request form | Priority menu |
-| --- | --- | --- | --- |
-| <img src="docs/images/screens/22-overview-editor.png" alt="Overview editor with icon-based priority and status controls" width="240"> | <img src="docs/images/screens/23-lifecycle-status-options.png" alt="Modern lifecycle status options with related icons" width="240"> | <img src="docs/images/screens/24-new-request-form.png" alt="New delivery request form with workspace project selector" width="240"> | <img src="docs/images/screens/25-priority-options.png" alt="Priority options with severity icons" width="240"> |
-
-| Add evidence | View evidence |
-| --- | --- |
-| <img src="docs/images/screens/30-evidence-upload.png" alt="Centered evidence upload dialog with a fixed, dimmed backdrop" width="360"> | <img src="docs/images/screens/31-evidence-preview.png" alt="Centered evidence preview with its own scroll area" width="360"> |
-
-| Current Allure overview | Failure triage categories | k6 performance |
-| --- | --- | --- |
-| <img src="docs/images/automation-report-snapshots/allure-latest.png" alt="Latest branded Allure test report" width="320"> | <img src="docs/images/automation-report-snapshots/categories-latest.png" alt="Dark failure-triage dashboard with eight interactive root-cause categories" width="320"> | <img src="docs/images/automation-report-snapshots/k6-performance-latest.png" alt="Latest combined k6 performance dashboard" width="320"> |
-
-To capture the gallery again, start the web app at `http://127.0.0.1:3100`, then run `npm run screenshots` from the repository root. The screenshot runner seeds an isolated browser with the local demo administrator and writes no browser account data to the repository. Set `TEST_USER_EMAIL` and `TEST_USER_PASSWORD` to use a separately provisioned local account.
+![Latest Product Strategy screen showing delivery and rollout status icons](docs/images/screens/47-product-strategy.png)
 
 ### Employee access flow
 
@@ -188,8 +108,6 @@ flowchart LR
   R -->|Reject| X
   C --> L
 ```
-
-![ProductFlow 360 login screen with signup and password recovery entry points](docs/images/login.png)
 
 The browser prototype stores account records and recovery state locally. The administrator must share an approved recovery code with a verified employee through an appropriate channel. This workflow is suitable for demonstration and test automation, not production identity assurance.
 
