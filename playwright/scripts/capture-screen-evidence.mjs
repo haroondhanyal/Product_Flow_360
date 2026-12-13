@@ -252,14 +252,14 @@ await page.goto(`${baseURL}/reports/allure/overview.html`);
 await page.locator('.pagehead').waitFor();
 await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/allure-latest.png'), fullPage: false, animations: 'disabled' });
 console.log('Captured current Allure report overview');
-await page.goto(`${baseURL}/reports/allure/failure-triage.html`);
-await page.getByRole('heading', { name: 'Categories', exact: true }).waitFor();
+await page.goto(`${baseURL}/reports/allure/overview.html#categories`);
+await page.locator('#categories').waitFor();
 await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/categories-latest.png'), fullPage: false, animations: 'disabled' });
-console.log('Captured current category failure-triage dashboard');
-await page.goto(`${baseURL}/reports/allure/performance/index.html`);
-if (await page.locator('.brand-center').isVisible().catch(() => false)) {
+console.log('Captured the unified Allure Categories section');
+await page.goto(`${baseURL}/reports/allure/overview.html#performance`);
+if (await page.locator('#perf-rows').isVisible().catch(() => false)) {
   await captureScreenshot({ path: resolve('docs/images/automation-report-snapshots/k6-performance-latest.png'), fullPage: false, animations: 'disabled' });
-  console.log('Captured current combined performance report');
+  console.log('Captured the unified Allure Performance section');
 } else console.log('Skipped combined performance report: no generated k6 report is available');
 await page.goto(`${baseURL}/reports/allure/performance/native-k6-report.html`);
 if (await page.locator('h1').first().isVisible().catch(() => false)) {

@@ -170,7 +170,7 @@ const summary = {
   cases: rows, functionalCases,
 };
 writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
-writeFileSync(reportPath, buildReport(summary));
+writeFileSync(reportPath, '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/reports/allure/overview.html#performance"><title>Allure Performance</title><p>Open <a href="/reports/allure/overview.html#performance">the unified Allure performance section</a>.</p>');
 console.log(`\nProductFlow 360 k6 report: ${reportPath}`);
 console.log(`Cases ${passed}/${rows.length} passed · p95 ${summary.p95Ms.toFixed(1)} ms · ${summary.requests} requests`);
 const overviewStatus = spawnSync('node', [resolve(root, 'scripts/generate-report-overview.mjs')], { stdio: 'inherit' });

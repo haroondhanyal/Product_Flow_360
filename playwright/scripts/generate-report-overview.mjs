@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -12,9 +12,11 @@ const results = readdirSync(resultsDir)
   })
   .filter(Boolean);
 const categoriesPath = resolve(reportDir, 'failure-triage-summary.json');
+const triagePath = resolve(reportDir, 'failure-triage-data.json');
 const historyPath = resolve(reportDir, 'data/history-trend.json');
 const performancePath = resolve(reportDir, 'performance/summary.json');
 const categories = existsSync(categoriesPath) ? JSON.parse(readFileSync(categoriesPath, 'utf8')) : [];
+const triage = existsSync(triagePath) ? JSON.parse(readFileSync(triagePath, 'utf8')) : { cases: [] };
 const history = existsSync(historyPath) ? JSON.parse(readFileSync(historyPath, 'utf8')) : [];
 const performance = existsSync(performancePath) ? JSON.parse(readFileSync(performancePath, 'utf8')) : null;
 const reportCasesDir = resolve(reportDir, 'data/test-cases');
@@ -87,17 +89,23 @@ const reportData = {
   packages,
   behaviors,
   categories,
+  triageCases: triage.cases ?? [],
   history,
   performance: performance ? {
     total: performance.total ?? 0, passed: performance.passed ?? 0, failed: performance.failed ?? 0,
     p95Ms: performance.p95Ms ?? 0, avgMs: performance.avgMs ?? 0, requestsPerSecond: performance.requestsPerSecond ?? 0,
     requests: performance.requests ?? 0, generatedAt: performance.generatedAt ?? null,
+    avgMs: performance.avgMs ?? 0, medianMs: performance.medianMs ?? 0, p90Ms: performance.p90Ms ?? 0,
+    minMs: performance.minMs ?? 0, maxMs: performance.maxMs ?? 0,
+    thresholds: performance.thresholds ?? {},
+    cases: (performance.cases ?? []).map(item => ({ id: item.id, name: item.name, suite: item.suite, path: item.path, query: item.query, status: item.status, samples: item.samples, repetitions: item.repetitions, avgMs: item.avgMs, p90Ms: item.p90Ms, p95Ms: item.p95Ms, minMs: item.minMs, maxMs: item.maxMs, latencyBudgetMs: item.latencyBudgetMs, failedChecks: item.failedChecks, description: item.description })),
   } : null,
   attachments,
-  timeline: timeline.slice(0, 140),
+  timeline,
   retries: results.filter(item => item.statusDetails?.flaky || item.statusDetails?.message?.toLowerCase().includes('retry')).length,
 };
 const safeData = JSON.stringify(reportData).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e').replaceAll('&', '\\u0026');
 const template = readFileSync(templatePath, 'utf8');
 writeFileSync(resolve(reportDir, 'overview.html'), template.replace('/*__REPORT_DATA__*/', `window.REPORT_DATA=${safeData};`));
+copyFileSync(resolve(root, 'templates/report-overview.js'), resolve(reportDir, 'overview.js'));
 console.log(`ProductFlow Allure overview created from ${results.length} test results.`);

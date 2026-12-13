@@ -20,11 +20,11 @@ After both runs, open these pages from the ProductFlow web app:
 | --- | --- |
 | ProductFlow Allure overview | <http://127.0.0.1:3100/reports/allure/overview.html> |
 | Native Allure details | <http://127.0.0.1:3100/reports/allure/index.html> |
-| Failure triage categories | <http://127.0.0.1:3100/reports/allure/failure-triage.html> |
-| Combined performance dashboard | <http://127.0.0.1:3100/reports/allure/performance/index.html> |
+| Unified Allure Categories section | <http://127.0.0.1:3100/reports/allure/overview.html#categories> |
+| Unified Allure Performance section | <http://127.0.0.1:3100/reports/allure/overview.html#performance> |
 | Native Grafana k6 web dashboard export | <http://127.0.0.1:3100/reports/allure/performance/native-k6-report.html> |
 
-The ProductFlow overview combines UI, API, database and BDD totals with suites, components, root-cause categories, package and behavior coverage, test activity, screenshots, and optional k6 metrics. It links to the native Allure views for full test detail. The existing eight root-cause categories and their triage behavior are preserved. The Allure header links to the performance dashboard. The Categories view groups failures by root cause and opens each case's error, steps, and attachments. The performance dashboard links back to Allure and the native k6 export; it includes combined totals, latency charts, workload search and details, theme choices, and CSV/JSON downloads.
+The unified ProductFlow Allure report combines UI, API, database, BDD, root-cause categories, package and behavior coverage, full test activity, screenshots, and optional k6 workload metrics in one same-page experience. Its existing eight root-cause categories and case triage details are preserved. Search and filters stay within the report; native Allure and native k6 pages remain available for deep framework-specific details.
 
 ## Full report flow
 
@@ -37,11 +37,11 @@ flowchart TD
   E --> F[Generate branded 687-case Allure report]
   F --> G[npm run test:k6]
   G --> H[Run 170 k6 workloads, 10 requests per case by default]
-  H --> I[Write raw metrics, summary, combined dashboard, native k6 HTML]
-  I --> J[Open Allure or performance URL in Chrome]
+  H --> I[Write metrics and summary into unified Allure; export native k6 HTML]
+  I --> J[Open the unified Allure report in Chrome]
 ```
 
-**Order matters:** `test:allure` and `report:allure` clean and regenerate the Allure output directory. Run k6 after Allure; otherwise a later Allure generation can remove the performance files. `test:k6` reads the generated Allure case data to produce the combined 857-case view.
+**Order matters:** `test:allure` and `report:allure` clean and regenerate the Allure output directory. Run k6 after Allure; otherwise a later Allure generation can remove the performance files. `test:k6` reads the generated Allure case data to add 170 workload results to the same Allure Overview.
 
 ## Setup
 
@@ -72,7 +72,7 @@ npm run test:allure
 npm run test:k6
 ```
 
-`npm run test:allure` resets the previous Allure run, executes the Cucumber BDD suite, the Chromium UI suite, the API suite, and the isolated database validation suite, then creates the branded combined report. `npm run test:k6` requires that Allure data, executes the 170-workload performance suite, and writes the combined performance dashboard plus the native k6 HTML export.
+`npm run test:allure` resets the previous Allure run, executes the Cucumber BDD suite, the Chromium UI suite, the API suite, and the isolated database validation suite, then creates the branded combined report. `npm run test:k6` requires that Allure data, executes the 170-workload performance suite, and updates the unified Allure Performance section plus the native k6 HTML export.
 
 The API service currently uses an atomic local JSON store (`LOCAL_DATA_FILE`); the SQL migration defines a PostgreSQL schema but the service does not yet query PostgreSQL. The 100 database cases therefore verify real API writes and reads against an isolated temporary JSON store, including persisted rows and audit events. They do not claim live PostgreSQL query coverage. Each case attaches a result screenshot and execution video to Allure.
 
@@ -90,7 +90,7 @@ Open `http://127.0.0.1:3100/reports/allure/overview.html` for the ProductFlow la
 npm run report:allure
 ```
 
-Report-only generation cleans the output directory. If you need the performance dashboard afterward, rerun `npm run test:k6` after the Allure report is regenerated.
+Report-only generation cleans the output directory. If you need performance data afterward, rerun `npm run test:k6` after the Allure report is regenerated.
 
 ### Generate only the k6 reports
 
@@ -127,8 +127,8 @@ Changing these settings changes the run intensity and the number of recorded req
 | File or directory | Contents |
 | --- | --- |
 | `playwright/reports/allure/index.html` | Branded Allure report entry point. |
-| `playwright/reports/allure/data/` | Allure report data, including the functional case details consumed by the combined dashboard. |
-| `playwright/reports/allure/performance/index.html` | ProductFlow combined performance dashboard. |
+| `playwright/reports/allure/data/` | Allure report data, including the functional case details consumed by the unified Overview. |
+| `playwright/reports/allure/overview.html` | Unified ProductFlow Allure report, including optional Performance section. |
 | `playwright/reports/allure/performance/native-k6-report.html` | Native k6 web dashboard export. |
 | `playwright/reports/allure/performance/summary.json` | Summary, thresholds, functional totals, and detailed workload rows. |
 | `playwright/reports/allure/performance/k6-metrics.jsonl` | Raw k6 time-series metrics. |
