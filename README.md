@@ -6,6 +6,96 @@
 
 ProductFlow 360 is a PTCL delivery workspace for connecting projects, change requests, requirements, RTMs, test cases, defects, billing validation, revenue assurance, and releases. The current web experience is a **browser-local prototype**. A separate NestJS API exists for development and is **not yet the web application's shared data store**.
 
+## Product screenshots
+
+Current screenshots were captured from the local production build in Chromium on 13 December 2026. Each image shows a working module; the notes summarize the main work available on that screen.
+
+### Workspace and product portfolio
+
+| Command Center | Products |
+| --- | --- |
+| <img src="docs/images/screens/01-command-center.png" alt="ProductFlow Command Center portfolio overview" width="440"><br>Portfolio metrics, active delivery, saved RTMs, alerts and recent workspace activity. | <img src="docs/images/screens/02-products.png" alt="ProductFlow product portfolio" width="440"><br>Browse the products in the selected workspace and open their related requests. |
+
+| Product Strategy | Project plan |
+| --- | --- |
+| <img src="docs/images/screens/47-product-strategy.png" alt="Product Strategy with idea, roadmap, delivery and rollout status icons" width="440"><br>Capture customer ideas, prioritize outcomes, plan a roadmap, connect RFCs, track engineering delivery, quality gates and release results. | <img src="docs/images/screens/46-project-plan-milestones.png" alt="Project delivery plan with milestones and status controls" width="440"><br>Set project baselines, milestones and dependencies; review linked delivery health and prevent dependency cycles. |
+
+### Change requests and delivery quality
+
+| Change requests | Requirements |
+| --- | --- |
+| <img src="docs/images/screens/03-change-requests.png" alt="Change requests board" width="440"><br>Create and review RFCs, assess impact and risk, attach evidence, import email drafts, save filters and follow approvals. | <img src="docs/images/screens/04-requirements.png" alt="Requirements lifecycle board" width="440"><br>Capture and assign requirements, connect them to RFCs and trace them through validation. |
+
+| Test management | RTM |
+| --- | --- |
+| <img src="docs/images/screens/05-test-management.png" alt="Test management module" width="440"><br>Define linked SIT, QA and UAT cases, record execution outcomes, retest and attach evidence. | <img src="docs/images/screens/07-rtm.png" alt="Requirements traceability matrix" width="440"><br>Build or import traceability matrices that link requirements with test cases, stages, owners and results. |
+
+| Defects | UAT approvals |
+| --- | --- |
+| <img src="docs/images/screens/06-defects.png" alt="Defect management module" width="440"><br>Report, prioritize, assign and track defects alongside their related RFC, requirements and test evidence. | <img src="docs/images/screens/08-uat-approvals.png" alt="User acceptance approval workflow" width="440"><br>Review delivery evidence and record UAT approval decisions against the release flow. |
+
+### Operations, finance and releases
+
+| Telecom configuration | Billing validation |
+| --- | --- |
+| <img src="docs/images/screens/09-telecom-configuration.png" alt="Telecom configuration validation module" width="440"><br>Track configuration checks and validation work for telecom delivery requests. | <img src="docs/images/screens/10-billing-validation.png" alt="Billing validation module" width="440"><br>Reconcile expected and actual charges, apply tolerances, import batches and track exceptions. |
+
+| Revenue assurance | Releases |
+| --- | --- |
+| <img src="docs/images/screens/11-revenue-assurance.png" alt="Revenue assurance and recovery module" width="440"><br>Track suspected leakage, account references, recovery actions and amounts against delivery work. | <img src="docs/images/screens/12-releases.png" alt="Release readiness module" width="440"><br>Coordinate release readiness, rollout, validation, rollback plans and post-release outcomes. |
+
+### Teams and collaboration
+
+| WorkForce overview | WorkForce task board |
+| --- | --- |
+| <img src="docs/images/screens/32-workforce-overview.png" alt="WorkForce 360 team and delivery overview" width="440"><br>See team workload, deadlines, delivery progress and assignments; open matching tasks from workspace metrics. | <img src="docs/images/screens/33-workforce-task-board.png" alt="WorkForce 360 task board" width="440"><br>Move shared team tasks through seven delivery states with owners, priorities, dates and task types. |
+
+| WorkForce task details | Timesheets |
+| --- | --- |
+| <img src="docs/images/screens/34-workforce-task-detail.png" alt="WorkForce task details with evidence and activity" width="440"><br>Review task discussion, attachments, history and work logs; assign multiple team members. | <img src="docs/images/screens/45-workforce-timesheets.png" alt="WorkForce delivery timesheets" width="440"><br>Filter delivery time by team member and period, review hours and export timesheet data. |
+
+| My Work overview | Personal work and notes |
+| --- | --- |
+| <img src="docs/images/screens/35-my-work-overview.png" alt="My Work tasks and personal notes overview" width="440"><br>Bring assigned RFCs, tests, team tasks and personal work into one role-aware workspace. | <img src="docs/images/screens/36-my-work-todos.png" alt="My Work private to-dos with progress and evidence" width="440"><br>Manage private to-dos with priority, due dates, notes, comments and attachments. |
+
+| Rich notes | Project team invitation |
+| --- | --- |
+| <img src="docs/images/screens/37-my-work-note-editor.png" alt="My Work rich note editor" width="440"><br>Write private formatted notes with headings, tables, links and file or image attachments. | <img src="docs/images/screens/20-project-invitation.png" alt="Project team invitation flow" width="440"><br>Invite a colleague by email or review a shareable acceptance link with invitation status. |
+
+### Reports, workspace tools and administration
+
+| Reports module | Allure Overview |
+| --- | --- |
+| <img src="docs/images/screens/13-reports.png" alt="ProductFlow reports and evidence module" width="440"><br>Open automation reports and review uploaded delivery data. | <img src="docs/images/automation-report-snapshots/allure-latest.png" alt="Allure Overview of UI, API, database, BDD, module, package, evidence and performance results" width="440"><br>Combine UI, API, database, BDD and k6 run health with module coverage, evidence, activity and downloadable summaries. |
+
+| Allure Categories | Workspace tools |
+| --- | --- |
+| <img src="docs/images/automation-report-snapshots/categories-latest.png" alt="Allure failure categories and root-cause triage" width="440"><br>Keep the same eight root-cause categories and inspect failed, broken and skipped test evidence. | <img src="docs/images/screens/14-workspace-tools.png" alt="Workspace tools and lifecycle shortcuts" width="440"><br>Open connected project, QA, finance and delivery workflows and manage workspace-level tools. |
+
+| k6 performance | Native k6 report |
+| --- | --- |
+| <img src="docs/images/automation-report-snapshots/k6-performance-latest.png" alt="Combined functional and k6 performance dashboard" width="440"><br>Review workload health and response-time summaries alongside functional results. | <img src="docs/images/automation-report-snapshots/native-k6-latest.png" alt="Native Grafana k6 performance report" width="440"><br>Inspect the native request, latency and threshold view for the latest local load run. |
+
+| Settings | Admin Board |
+| --- | --- |
+| <img src="docs/images/screens/15-settings.png" alt="ProductFlow appearance and workspace settings" width="440"><br>Choose workspace themes, primary-action colors and personal preferences. | <img src="docs/images/screens/16-admin-board.png" alt="ProductFlow administrator review board" width="440"><br>Review employee signup requests, role and department access, and account recovery requests. |
+
+| AI Assistant | Help and resources |
+| --- | --- |
+| <img src="docs/images/screens/21-ai-assistant.png" alt="ProductFlow local AI assistant" width="440"><br>Ask product or support questions with workspace context, documents, image input and voice notes. | <img src="docs/images/screens/17-help-resources.png" alt="ProductFlow help and resources" width="440"><br>Find workflow guidance and shortcuts to the delivery workspace modules. |
+
+### Employee access
+
+| Login | Employee signup | Password recovery |
+| --- | --- | --- |
+| <img src="docs/images/screens/00-login.png" alt="ProductFlow account login" width="300"><br>Sign into the browser-local workspace. | <img src="docs/images/screens/00-sign-up.png" alt="Employee signup request form" width="300"><br>Submit an employee account for administrator review. | <img src="docs/images/screens/00-password-recovery.png" alt="Employee password recovery request" width="300"><br>Request an administrator-reviewed account recovery. |
+
+### Responsive screens
+
+| Mobile overview | Mobile navigation | Mobile change requests | Mobile AI Assistant |
+| --- | --- | --- | --- |
+| <img src="docs/images/screens/18-mobile-overview.png" alt="ProductFlow overview on mobile" width="240"><br>Portfolio at phone width. | <img src="docs/images/screens/19-mobile-navigation.png" alt="ProductFlow mobile navigation" width="240"><br>Compact workspace navigation. | <img src="docs/images/screens/28-mobile-change-requests.png" alt="Change request board on mobile" width="240"><br>Readable request cards and actions. | <img src="docs/images/screens/40-mobile-ai-assistant.png" alt="AI assistant on mobile" width="240"><br>Responsive assistant controls. |
+
 ## At a glance
 
 | Area | What is available now |
@@ -87,29 +177,6 @@ These Phase 2 operations use browser-local storage, so the reminders run when th
 ### Phase 3: AI, security and operational readiness
 
 The copilot can summarize loaded project plans and milestones, WorkForce assignments, billing/revenue exceptions, test coverage, defects and release gates. Its fallback uses saved workspace data and labels results as snapshots; it does not invent historic trends. The assistant can draft analysis but does not execute approvals, releases, defect closures or financial changes. The separate NestJS API serializes local JSON writes and enforces a role/entity write matrix plus workspace checks. Manual backup and explicit-confirmation restore commands are documented in [operations](docs/OPERATIONS.md). These improvements do not connect browser storage to the API or provide SSO, managed database/object storage, off-host scheduled backups, centralized monitoring or production authorization; see the [implementation plan](docs/IMPLEMENTATION-PLAN.md).
-
-### Latest UI screenshot
-
-Captured from the fresh production build in Chromium on 13 December 2026. This current Product Strategy view shows an idea with customer evidence, roadmap placement, a linked RFC, quality gates, engineering delivery links and status icons, release rollout, and portfolio learning.
-
-![Latest Product Strategy screen showing delivery and rollout status icons](docs/images/screens/47-product-strategy.png)
-
-### Employee access flow
-
-```mermaid
-flowchart LR
-  S[Employee signup] --> P[Pending account]
-  P --> A{Admin review}
-  A -->|Approve| L[Employee login]
-  A -->|Reject| X[Access denied]
-  L --> F[Forgot password request]
-  F --> R{Admin review}
-  R -->|Approve and share code| C[Employee enters code and new password]
-  R -->|Reject| X
-  C --> L
-```
-
-The browser prototype stores account records and recovery state locally. The administrator must share an approved recovery code with a verified employee through an appropriate channel. This workflow is suitable for demonstration and test automation, not production identity assurance.
 
 ## Architecture and data boundaries
 
@@ -243,10 +310,6 @@ Open the reports in Chrome:
 | Native Allure details | <http://127.0.0.1:3100/reports/allure/index.html> |
 | Combined performance dashboard | <http://127.0.0.1:3100/reports/allure/performance/index.html> |
 | Native k6 HTML report | <http://127.0.0.1:3100/reports/allure/performance/native-k6-report.html> |
-
-| Current Allure Overview · all automation components | Existing eight Categories · root-cause triage |
-| --- | --- |
-| <img src="docs/images/automation-report-snapshots/allure-latest.png" alt="Current Allure report overview with UI, API, database, BDD, modules, categories, packages, evidence, and k6 metrics" width="720"> | <img src="docs/images/automation-report-snapshots/categories-latest.png" alt="Existing Allure root-cause categories and failure triage" width="720"> |
 
 Generated reports live under `playwright/reports/allure` and are ignored by Git; the committed README screenshots above are static snapshots of the latest saved run. See the [detailed automation guide](playwright/README.md) and [automation architecture](playwright/docs/AUTOMATION_ARCHITECTURE.md) for suite structure and configuration.
 
