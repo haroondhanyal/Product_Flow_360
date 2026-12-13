@@ -1,6 +1,6 @@
 export const DELIVERY_BOARD_PREFIX = 'pf360-delivery-board-v1:';
 export const DELIVERY_STATUSES = ['Backlog','Selected','In Progress','In Review','In Testing','Blocked','Done'] as const;
-export const DELIVERY_TYPES = ['Epic','Story','Task','Bug','Sub-task'] as const;
+export const DELIVERY_TYPES = ['Issue','Epic','Story','Task','Bug','Sub-task'] as const;
 export const DELIVERY_PRIORITIES = ['Highest','High','Medium','Low','Lowest'] as const;
 export type DeliveryStatus = typeof DELIVERY_STATUSES[number];
 export type DeliveryType = typeof DELIVERY_TYPES[number];
