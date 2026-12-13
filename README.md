@@ -23,7 +23,7 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 | Phase 3 readiness | Context-aware assistant snapshots across projects, WorkForce, QA and finance; API role/entity write checks; serialized local API writes; validated manual backup/restore; explicit deployment limits. |
 | Workspace audit | Command Center activity combines local lifecycle, RFC approval, test execution and project-plan events. These browser-local events are useful for demo continuity, not tamper-proof enterprise audit. |
 | Access | Employee signup, administrator approval, login, profile, and administrator-reviewed employee password recovery in the browser prototype. Fresh demo browsers generate local-only credentials. |
-| Automation | **685 functional cases** in the current suite: 314 UI, 120 API, 100 database persistence, and 151 BDD. |
+| Automation | **687 functional cases** in the current suite: 314 UI, 122 API, 100 database persistence, and 151 BDD. |
 | Performance | **170 k6 workloads**, with a combined ProductFlow dashboard and native Grafana k6 HTML report. Pass totals depend on the latest local run. |
 | Stack | Next.js 16 and React 19 web app; NestJS 12 API with a local JSON development store; TypeScript automation. |
 
@@ -176,28 +176,28 @@ npm run api:dev
 
 ```mermaid
 flowchart LR
-  UI[314 UI cases] --> Allure[Branded 685-case Allure report]
-  API[120 API cases] --> Allure
+  UI[314 UI cases] --> Allure[Branded 687-case Allure report]
+  API[122 API cases] --> Allure
   DB[100 database cases] --> Allure
   BDD[151 BDD cases] --> Allure
   Allure --> K6[170 k6 workloads]
-  K6 --> Combined[Combined 855-case performance dashboard]
+  K6 --> Combined[Combined 857-case performance dashboard]
   K6 --> Native[Native Grafana k6 HTML report]
 ```
 
 ### Current report results
 
-Generate Allure and k6 reports from the current suite using the commands below. The latest verified run completed all 685 functional cases and all 170 k6 workloads successfully. Screenshots under `docs/images/automation-report-snapshots` were refreshed after that run.
+Generate Allure and k6 reports from the current suite using the commands below. The latest verified run completed all 687 functional cases and all 170 k6 workloads successfully. Screenshots under `docs/images/automation-report-snapshots` were refreshed after that run.
 
-### What the 685 functional cases cover
+### What the 687 functional cases cover
 
 | Allure section | Count | Coverage |
 | --- | ---: | --- |
 | **UI Automation** | **314** | Chromium UI navigation and interaction coverage, including 40 new cases across lifecycle boards, test management, RTM, Workspace tools, and settings. Existing form, status, search, responsive layout, and workflow checks remain included. |
-| **APIs Automation** | **120** | API health/readiness; login input validation and credential cases; success/token contracts; missing, malformed, or invalid authorization; protected resource checks; entity create/read workflows; and dashboard endpoint access. The runner creates an isolated temporary API store and test account for the API suite. |
+| **APIs Automation** | **122** | API health/readiness; login input validation and credential cases; success/token contracts; missing, malformed, or invalid authorization; protected resource checks; entity create/read workflows; and dashboard endpoint access. The runner creates an isolated temporary API store and test account for the API suite. |
 | **Database Validation** | **100** | Persisted writes, workspace-scoped reads, updates, audit rows, rejected invalid writes, workspace isolation, store integrity, and user/workspace membership checks. Includes 20 added UPDATE audit cases that verify before/after snapshots for each entity. These exercise the API's isolated local JSON store; they are not live PostgreSQL tests. Each case includes request and persisted-row evidence. |
 | **BDD Cases** | **151** | Gherkin workflows cover delivery board navigation, form acceptance, priorities, search/filter controls, negative searches, and draft cancellation across ProductFlow modules. Thirty-one new tagged scenarios extend acceptance coverage. |
-| **Total** | **685** | One branded Allure report with UI Automation, APIs Automation, Database Validation, and BDD Cases suites. |
+| **Total** | **687** | One branded Allure report with UI Automation, APIs Automation, Database Validation, and BDD Cases suites. |
 
 The UI automation includes 40 added cases covering five delivery modules, test management, RTM, Workspace tools, and settings, alongside navigation smoke, form regression, and negative unmatched-search coverage. UI tests use `@smoke`, `@regression`, `@uat`, `@e2e`, and `@negative` tags. Allure records test steps and failure screenshots for UI and BDD runs, plus request/response and persisted-row evidence for API and database checks.
 
@@ -233,15 +233,20 @@ npm run test:allure
 npm run test:k6
 ```
 
-The Allure runner generates 685 functional results. The k6 runner consumes that Allure data and creates its 170 workload results and native HTML export. **Run k6 after Allure:** Allure report generation cleans the output folder and can remove existing performance files. To refresh only the report from current Allure results, use `npm run report:allure`, then run `npm run test:k6` again to restore the combined performance files.
+The Allure runner generates 687 functional results. The k6 runner consumes that Allure data and creates its 170 workload results and native HTML export. **Run k6 after Allure:** Allure report generation cleans the output folder and can remove existing performance files. To refresh only the report from current Allure results, use `npm run report:allure`, then run `npm run test:k6` again to restore the combined performance files.
 
 Open the reports in Chrome:
 
 | Report | URL |
 | --- | --- |
-| Branded Allure report | <http://127.0.0.1:3100/reports/allure/index.html> |
+| ProductFlow Allure overview | <http://127.0.0.1:3100/reports/allure/overview.html> |
+| Native Allure details | <http://127.0.0.1:3100/reports/allure/index.html> |
 | Combined performance dashboard | <http://127.0.0.1:3100/reports/allure/performance/index.html> |
 | Native k6 HTML report | <http://127.0.0.1:3100/reports/allure/performance/native-k6-report.html> |
+
+| Current Allure Overview · all automation components | Existing eight Categories · root-cause triage |
+| --- | --- |
+| <img src="docs/images/automation-report-snapshots/allure-latest.png" alt="Current Allure report overview with UI, API, database, BDD, modules, categories, packages, evidence, and k6 metrics" width="720"> | <img src="docs/images/automation-report-snapshots/categories-latest.png" alt="Existing Allure root-cause categories and failure triage" width="720"> |
 
 Generated reports live under `playwright/reports/allure` and are ignored by Git; the committed README screenshots above are static snapshots of the latest saved run. See the [detailed automation guide](playwright/README.md) and [automation architecture](playwright/docs/AUTOMATION_ARCHITECTURE.md) for suite structure and configuration.
 

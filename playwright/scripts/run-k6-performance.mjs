@@ -173,6 +173,8 @@ writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
 writeFileSync(reportPath, buildReport(summary));
 console.log(`\nProductFlow 360 k6 report: ${reportPath}`);
 console.log(`Cases ${passed}/${rows.length} passed · p95 ${summary.p95Ms.toFixed(1)} ms · ${summary.requests} requests`);
+const overviewStatus = spawnSync('node', [resolve(root, 'scripts/generate-report-overview.mjs')], { stdio: 'inherit' });
+if (overviewStatus.status !== 0) throw new Error('Could not refresh the Allure report overview with performance results.');
 if (run.status !== 0 || passed !== rows.length) process.exitCode = 1;
 
 function buildReport(data) {
