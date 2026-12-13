@@ -66,7 +66,7 @@ Current screenshots were captured from the local production build in Chromium on
 
 | Reports module | Allure Overview |
 | --- | --- |
-| <img src="docs/images/screens/13-reports.png" alt="ProductFlow reports and evidence module" width="440"><br>Open automation reports and review uploaded delivery data. | <img src="docs/images/automation-report-snapshots/allure-latest.png" alt="Allure Overview of UI, API, database, BDD, module, package, evidence and performance results" width="440"><br>Combine UI, API, database, BDD and k6 run health with module coverage, evidence, activity and downloadable summaries. |
+| <img src="docs/images/screens/13-reports.png" alt="ProductFlow reports and evidence module" width="440"><br>Open automation reports and review uploaded delivery data. | <img src="docs/images/automation-report-snapshots/allure-latest.png" alt="Allure Overview of UI, API, database, BDD, module, package, evidence and performance results" width="440"><br>Compare the latest run with a local baseline; review suite health, failure changes, module coverage, evidence, activity and k6 results. |
 
 | Unified Allure · Categories | Workspace tools |
 | --- | --- |

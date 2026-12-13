@@ -26,6 +26,10 @@ After both runs, open these pages from the ProductFlow web app:
 
 The unified ProductFlow Allure report combines UI, API, database, BDD, root-cause categories, package and behavior coverage, full test activity, screenshots, and optional k6 workload metrics in one same-page experience. Its existing eight root-cause categories and case triage details are preserved. Search and filters stay within the report; native Allure and native k6 pages remain available for deep framework-specific details.
 
+### Run-to-run regression intelligence
+
+The report compares each saved local run with the previous one. It flags previously passing tests that now fail or skip, recovered cases, pass-rate changes, and k6 workload p95 increases that exceed both 20% and 50 ms. The per-workload threshold helps avoid surfacing tiny timing fluctuations as regressions. The feature starts collecting its baseline on the first generated run; comparisons appear from the next run onward. Its compact run history is stored in the Git-ignored `playwright/reports/.regression-history.json`, so regenerating Allure output does not erase it. This is local trend guidance, not a CI release gate or a production capacity signal.
+
 ## Full report flow
 
 ```mermaid

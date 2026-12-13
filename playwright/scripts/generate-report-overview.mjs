@@ -15,6 +15,7 @@ const categoriesPath = resolve(reportDir, 'failure-triage-summary.json');
 const triagePath = resolve(reportDir, 'failure-triage-data.json');
 const historyPath = resolve(reportDir, 'data/history-trend.json');
 const performancePath = resolve(reportDir, 'performance/summary.json');
+const regressionHistoryPath = resolve(root, 'reports/.regression-history.json');
 const categories = existsSync(categoriesPath) ? JSON.parse(readFileSync(categoriesPath, 'utf8')) : [];
 const triage = existsSync(triagePath) ? JSON.parse(readFileSync(triagePath, 'utf8')) : { cases: [] };
 const history = existsSync(historyPath) ? JSON.parse(readFileSync(historyPath, 'utf8')) : [];
@@ -78,6 +79,63 @@ const timeline = results.map(item => ({
 })).sort((a, b) => b.start - a.start);
 const executorPath = resolve(resultsDir, 'executor.json');
 const executor = existsSync(executorPath) ? JSON.parse(readFileSync(executorPath, 'utf8')) : {};
+const runId = String(executor.buildOrder || Math.max(0, ...results.map(item => Number(item.stop || 0))));
+let savedRuns = [];
+try { savedRuns = JSON.parse(readFileSync(regressionHistoryPath, 'utf8')); } catch {}
+if (!Array.isArray(savedRuns)) savedRuns = [];
+const previousRun = [...savedRuns].reverse().find(item => item.id !== runId) ?? null;
+const statusByCase = Object.fromEntries(results.map(item => [item.historyId || item.fullName || item.name, statusName(item).toLowerCase()]));
+const currentRun = {
+  id: runId,
+  build: executor.buildName || 'Local report',
+  generatedAt: new Date().toISOString(),
+  total: results.length,
+  statuses: statusTotals,
+  cases: statusByCase,
+  performance: performance ? {
+    total: performance.total ?? 0,
+    passed: performance.passed ?? 0,
+    failed: performance.failed ?? 0,
+    p95Ms: performance.p95Ms ?? 0,
+    cases: Object.fromEntries((performance.cases ?? []).map(item => [item.id, { status: item.status, p95Ms: item.p95Ms ?? 0, budgetMs: item.latencyBudgetMs ?? 0, name: item.name, path: item.path }])),
+  } : null,
+};
+const priorStatuses = previousRun?.statuses ?? {};
+const priorCases = previousRun?.cases ?? {};
+const newFailures = Object.entries(statusByCase)
+  .filter(([id, status]) => ['failed', 'broken', 'skipped', 'unknown'].includes(status) && priorCases[id] === 'passed')
+  .map(([id, status]) => ({ id, status, name: results.find(item => (item.historyId || item.fullName || item.name) === id)?.name || id }));
+const recovered = Object.entries(statusByCase)
+  .filter(([id, status]) => status === 'passed' && ['failed', 'broken', 'skipped', 'unknown'].includes(priorCases[id]))
+  .map(([id]) => ({ id, name: results.find(item => (item.historyId || item.fullName || item.name) === id)?.name || id }));
+const functionalPassRate = results.length ? statusTotals.passed / results.length * 100 : 0;
+const previousFunctionalPassRate = previousRun?.total ? (priorStatuses.passed || 0) / previousRun.total * 100 : null;
+const performanceChanges = [];
+if (previousRun?.performance && currentRun.performance) {
+  for (const [id, item] of Object.entries(currentRun.performance.cases)) {
+    const before = previousRun.performance.cases?.[id];
+    if (!before || !before.p95Ms || !item.p95Ms) continue;
+    const increaseMs = item.p95Ms - before.p95Ms;
+    if (increaseMs >= Math.max(50, before.p95Ms * 0.2)) {
+      performanceChanges.push({ id, name: item.name, path: item.path, beforeMs: before.p95Ms, afterMs: item.p95Ms, deltaPercent: increaseMs / before.p95Ms * 100, overBudget: Boolean(item.budgetMs && item.p95Ms > item.budgetMs) });
+    }
+  }
+}
+const regression = {
+  hasBaseline: Boolean(previousRun),
+  currentBuild: currentRun.build,
+  previousBuild: previousRun?.build ?? null,
+  newFailures,
+  recovered,
+  functionalPassRate,
+  previousFunctionalPassRate,
+  passRateDelta: previousFunctionalPassRate === null ? null : functionalPassRate - previousFunctionalPassRate,
+  previousPerformanceP95Ms: previousRun?.performance?.p95Ms ?? null,
+  performanceP95Ms: currentRun.performance?.p95Ms ?? null,
+  performanceChanges: performanceChanges.sort((a, b) => b.deltaPercent - a.deltaPercent).slice(0, 10),
+};
+const updatedRuns = [...savedRuns.filter(item => item.id !== runId), currentRun].slice(-30);
+writeFileSync(regressionHistoryPath, JSON.stringify(updatedRuns, null, 2));
 const reportData = {
   name: executor.reportName || 'ProductFlow 360 Automation Report',
   build: executor.buildName || 'Local report',
@@ -91,6 +149,7 @@ const reportData = {
   categories,
   triageCases: triage.cases ?? [],
   history,
+  regression,
   performance: performance ? {
     total: performance.total ?? 0, passed: performance.passed ?? 0, failed: performance.failed ?? 0,
     p95Ms: performance.p95Ms ?? 0, avgMs: performance.avgMs ?? 0, requestsPerSecond: performance.requestsPerSecond ?? 0,

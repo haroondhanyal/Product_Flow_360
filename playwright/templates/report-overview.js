@@ -26,6 +26,27 @@
     ['Broken / unknown', (data.statuses?.broken || 0) + (data.statuses?.unknown || 0), 'Automation or environment errors', '#9868ff', '◷'],
   ].map(([label, value, note, tone, icon]) => `<article class="metric" style="--tone:${tone}"><div class="metric-label"><span class="metric-icon">${icon}</span>${label}</div><div class="metric-value">${number(value)}</div><div class="metric-note">${note}</div></article>`).join('');
 
+  const regression = data.regression || {};
+  $('#regression-baseline').textContent = regression.hasBaseline ? `Compared with ${regression.previousBuild || 'previous saved run'}` : 'Local baseline';
+  const passDelta = regression.passRateDelta;
+  const p95Before = regression.previousPerformanceP95Ms;
+  const p95Now = regression.performanceP95Ms;
+  const p95Delta = p95Before > 0 && p95Now > 0 ? (p95Now - p95Before) / p95Before * 100 : null;
+  const regressions = regression.performanceChanges || [];
+  const findings = [
+    ...(regression.newFailures || []).map(item => ({ tone: 'red', label: `New ${item.status}`, title: item.name, note: 'Previously passed' })),
+    ...regressions.map(item => ({ tone: item.overBudget ? 'red' : 'amber', label: `p95 +${item.deltaPercent.toFixed(0)}%`, title: item.name, note: `${duration(item.beforeMs)} → ${duration(item.afterMs)}${item.overBudget ? ' · over budget' : ''}` })),
+  ];
+  const regressionStatus = !regression.hasBaseline ? 'baseline' : findings.some(item => item.tone === 'red') ? 'attention' : findings.length || (passDelta !== null && passDelta <= -2) ? 'watch' : 'healthy';
+  $('#regression-health').className = `regression-health ${regressionStatus}`;
+  $('#regression-health').textContent = !regression.hasBaseline ? 'Baseline starts now' : regressionStatus === 'attention' ? 'Regression detected' : regressionStatus === 'watch' ? 'Review changes' : 'No regressions detected';
+  const metricCard = (title, value, note, tone = '') => `<article class="regression-metric ${tone}"><small>${title}</small><b>${value}</b><span>${note}</span></article>`;
+  const passValue = passDelta === null || passDelta === undefined ? '—' : `${passDelta > 0 ? '+' : ''}${passDelta.toFixed(1)} pp`;
+  const p95Value = p95Delta === null ? (p95Now ? duration(p95Now) : '—') : `${p95Delta > 0 ? '+' : ''}${p95Delta.toFixed(0)}%`;
+  const cards = `${metricCard('New failing tests', number(regression.newFailures?.length || 0), regression.hasBaseline ? 'Passed in the previous run' : 'Awaiting the next comparison', regression.newFailures?.length ? 'risk' : '')}${metricCard('Recovered tests', number(regression.recovered?.length || 0), 'Failed cases now passing', 'good')}${metricCard('Pass-rate change', passValue, passDelta === null || passDelta === undefined ? 'Current run pass rate' : `${percent(passed, total)} current`, passDelta < -2 ? 'risk' : 'good')}${metricCard('Overall k6 p95', p95Value, p95Delta === null ? 'No previous k6 baseline' : `${duration(p95Before)} previous · ${duration(p95Now)} current`, p95Delta >= 20 ? 'risk' : 'good')}`;
+  const findingList = findings.length ? `<div class="regression-findings"><h3>Actionable changes</h3>${findings.slice(0, 8).map(item => `<div class="regression-finding ${item.tone}"><i></i><span><b>${esc(item.label)}</b><strong>${esc(item.title)}</strong><small>${esc(item.note)}</small></span></div>`).join('')}</div>` : `<div class="regression-empty">${regression.hasBaseline ? 'No new failures or material p95 slowdowns versus the saved baseline.' : 'This is the first saved run. A local baseline is being recorded; the next run will show new failures, recoveries and meaningful k6 slowdowns here.'}</div>`;
+  $('#regression-content').innerHTML = `<div class="regression-metrics">${cards}</div>${findingList}<p class="regression-footnote">Performance flags require at least a 20% and 50 ms p95 increase to reduce local-run noise. Results stay in an ignored, local history file.</p>`;
+
   const passRate = percent(passed, total);
   $('#pass-rate').textContent = `${passRate} passed`;
   $('#distribution').innerHTML = `<div class="donut" style="--passed:${total ? passed / total * 100 : 0}%"><div class="donut-center"><b>${passRate}</b><small>Passed</small></div></div><div class="legend">${['passed', 'failed', 'broken', 'skipped', 'unknown'].map(status => `<div class="legend-row"><i class="status-dot" style="--tone:${color[status]}"></i><span>${status[0].toUpperCase() + status.slice(1)}</span><b>${number(data.statuses?.[status])} <em>${percent(data.statuses?.[status] || 0, total)}</em></b></div>`).join('')}</div>`;
