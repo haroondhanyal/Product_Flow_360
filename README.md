@@ -10,6 +10,14 @@ ProductFlow 360 is a PTCL delivery workspace for connecting projects, change req
 
 Current screenshots were captured from the local production build in Chromium on 13 December 2026. Each image shows a working module; the notes summarize the main work available on that screen.
 
+### Delivery Board
+
+| Delivery Board | Issue detail and traceability |
+| --- | --- |
+| <img src="docs/images/screens/49-delivery-board.png" alt="ProductFlow Delivery Board with workflow columns, filters and delivery signals" width="560"><br>Plan workspace work in a Jira-familiar ProductFlow board, backlog, list or sprint view. | <img src="docs/images/screens/50-delivery-issue-detail.png" alt="ProductFlow issue detail with linked RFC, requirement, test, defect, blockers, comments and activity" width="560"><br>Open an issue without losing board context; inspect its RFC, requirement, test and defect links, blockers, discussion and audit trail. |
+
+Delivery Board lives in the main sidebar. Issues are stored under a versioned, workspace-specific `pf360-delivery-board-v1:<workspace>` localStorage key. Existing RFC, project, requirement, test, defect, UAT and release records remain in their current stores and are linked by ID; the board does not copy their records. Status moves and comments are audited, transitions are constrained, columns can be reordered, and issue completion is held while linked tests, defects or blocking dependencies remain unresolved. Issue attachments are stored locally with the issue (up to 5 MB per file, subject to the browser's overall storage quota). This is a browser-local workflow: it does not sync with Jira or share board changes across browsers or devices. The separate development API is not this app's shared persistence layer.
+
 ### Workspace and product portfolio
 
 | Command Center | Products |
@@ -154,6 +162,7 @@ Lifecycle records can be assigned a manual version using a whole number or major
 | Command Center | Portfolio overview, request pipeline, metrics, alerts, saved project RTMs, and combined workspace activity for RFC decisions, test executions, project planning and lifecycle records. |
 | Workspaces and products | Select a workspace, register projects, and browse a workspace-scoped product portfolio. Project detail includes date baselines, milestones, and dependencies with cycle prevention. |
 | Product Strategy | Capture an idea and sourced feedback, prioritize by value/effort/risk/fit, place it on a month-based roadmap, and create or link an RFC. Creating an RFC from an idea automatically links it back. Per-idea Ready/Done checks gate stage changes. Dependencies show blockers and prevent cycles. Engineering delivery and release rollout status menus use distinct icons; release plans track progress and compare numeric targets with actual values. Manual portfolio snapshots chart idea, completed release, and escaped-defect counts. |
+| Delivery Board | Open from the main sidebar. Switch between Board, Backlog, List and Sprint views; create Epics, Stories, Tasks, Bug work wrappers and Sub-tasks; filter and save views, plan sprints, carry incomplete work forward and open an issue detail drawer. Link canonical RFC, project, requirement, test and defect records by ID; use module shortcuts for UAT and release work. Status changes are workspace-local and audited, with completion checks for linked tests, defects and blockers. This is a native ProductFlow workflow with no Jira account sync. |
 | Change requests | Create and manage RFCs with product, department, segment, delivery project, status, owner, priority, due date, impact/risk/cost/effort assessment, documents, and linked delivery work. Import `.eml` files into drafts, save named filters, and open an RFC to review or download its attached files. New RFCs use owner review followed by workspace approval in My Work. |
 | My Work | Assigned and created WorkForce tasks, private to-dos and rich notes, review inbox, local approval audit, and RFC requirement/test coverage gaps. |
 | WorkForce 360 | Team delivery hub with clickable workspace metrics, workload by team, upcoming deadlines, delivery progress, a seven-status task board, calendar, daily planner, standups, team management, workload reports, notifications, and task settings. Tasks support multiple assignees, icon-based team/type/priority/status indicators, evidence, threaded discussion, comment edit/delete, independent comment/activity visibility, deletion history, restore, and export. |
