@@ -76,9 +76,16 @@ for (const [file, name] of screens) {
     await idea.getByRole('button', { name: 'View gates' }).click();
     for (const checkbox of await idea.locator('.idea-gates input[type="checkbox"]').all()) await checkbox.check();
     await idea.locator('.idea-controls select').first().selectOption('Prioritized');
+    await page.getByLabel('RFC / idea').fill('RFC-0248');
+    await page.getByLabel('Repository URL').fill('https://github.com/example/fiber-activation');
+    await page.getByLabel('Pull request URL').fill('https://github.com/example/fiber-activation/pull/42');
+    await page.getByRole('button', { name: 'Delivery status' }).click();
+    await page.getByRole('option', { name: 'Build passed' }).click();
+    await page.getByRole('button', { name: 'Add delivery link' }).click();
     await page.getByLabel('RFC / release').fill('RFC-0248');
     await page.getByLabel('Release date').fill('2027-02-15');
-    await page.getByLabel('Rollout status').selectOption('Canary');
+    await page.getByRole('button', { name: 'Rollout status' }).click();
+    await page.getByRole('option', { name: 'Canary' }).click();
     await page.getByLabel('Rollout progress %').fill('25');
     await page.locator('.strategy-form').last().getByLabel('Success metric').fill('Self-service activation');
     await page.getByLabel('Target value').fill('15');
