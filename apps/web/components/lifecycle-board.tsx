@@ -76,7 +76,7 @@ export function LifecycleBoard({kind, requests, onOpenRequest, onNavigate, works
       if (existing && existing.version !== expectedVersion) throw new Error('This record changed in another tab. Reopen this module before saving.');
       const next = commitRecord(latest, record, action);
       localStorage.setItem(LIFECYCLE_KEY, JSON.stringify(next));
-      setState(next); setError(''); setMessage(`${module.singular} saved successfully.`); notifyUser(`${module.singular[0].toUpperCase()}${module.singular.slice(1)} saved successfully.`); return true;
+      setState(next); window.dispatchEvent(new Event('pf360-lifecycle-refresh')); setError(''); setMessage(`${module.singular} saved successfully.`); notifyUser(`${module.singular[0].toUpperCase()}${module.singular.slice(1)} saved successfully.`); return true;
     } catch (error) { const message=error instanceof Error ? error.message : 'Unable to save. Browser storage may be full.'; setError(message); notifyUser(message,'error'); return false; }
   }
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -109,7 +109,7 @@ export function LifecycleBoard({kind, requests, onOpenRequest, onNavigate, works
       if(!rows.length)throw new Error('No valid billing rows found.');setBillingBatch({rows,errors,batchId});setError('');
     }catch(error){setBillingBatch(null);setError((error as Error).message)}
   }
-  function commitBillingBatch(){if(!billingBatch||!ready||blocked)return;try{const latest=parseLifecycle(localStorage.getItem(LIFECYCLE_KEY)??JSON.stringify(EMPTY_LIFECYCLE));if(billingBatch.rows.some(row=>!requests.some(request=>request.id===row.requestId)))throw new Error('One or more linked RFCs are no longer available. Refresh and preview the batch again.');let next=latest;for(const row of billingBatch.rows)next=commitRecord(next,row,`Billing batch ${billingBatch.batchId} processed`);localStorage.setItem(LIFECYCLE_KEY,JSON.stringify(next));setState(next);setMessage(`${billingBatch.rows.length} billing checks processed in ${billingBatch.batchId}.`);notifyUser(`${billingBatch.rows.length} billing checks processed.`);setBillingBatch(null)}catch(error){setError((error as Error).message);notifyUser((error as Error).message,'error')}}
+  function commitBillingBatch(){if(!billingBatch||!ready||blocked)return;try{const latest=parseLifecycle(localStorage.getItem(LIFECYCLE_KEY)??JSON.stringify(EMPTY_LIFECYCLE));if(billingBatch.rows.some(row=>!requests.some(request=>request.id===row.requestId)))throw new Error('One or more linked RFCs are no longer available. Refresh and preview the batch again.');let next=latest;for(const row of billingBatch.rows)next=commitRecord(next,row,`Billing batch ${billingBatch.batchId} processed`);localStorage.setItem(LIFECYCLE_KEY,JSON.stringify(next));setState(next);window.dispatchEvent(new Event('pf360-lifecycle-refresh'));setMessage(`${billingBatch.rows.length} billing checks processed in ${billingBatch.batchId}.`);notifyUser(`${billingBatch.rows.length} billing checks processed.`);setBillingBatch(null)}catch(error){setError((error as Error).message);notifyUser((error as Error).message,'error')}}
   function transition(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!selected) return;
     const data = new FormData(event.currentTarget);
