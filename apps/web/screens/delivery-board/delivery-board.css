@@ -72,3 +72,4 @@
 [data-theme="dark"] .delivery-icon-select-menu button{color:var(--ink)}
 .delivery-drawer-title{display:grid;gap:5px}
 .delivery-activity form>svg{align-self:center;flex:none;color:var(--db-brand)}
+.delivery-inline-status .delivery-icon-select-trigger>span{position:static;width:auto;height:auto;overflow:hidden;clip:auto;flex:1}
