@@ -23,7 +23,8 @@
     "test:k6": "node playwright/scripts/run-k6-performance.mjs",
     "screenshots": "node playwright/scripts/capture-screen-evidence.mjs",
     "api:build": "npm run build --workspace apps/api",
-    "api:dev": "npm run dev --workspace apps/api"
+    "api:dev": "npm run dev --workspace apps/api",
+    "test:unit:delivery": "tsx --test apps/web/screens/delivery-board/delivery-board-store.test.ts"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.2.1",
