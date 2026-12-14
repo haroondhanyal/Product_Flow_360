@@ -12,6 +12,7 @@ export type DeliveryIssue = {
  workspaceId:string; projectId:string; rfcId:string; requirementId:string; parentId:string; status:DeliveryStatus;
  priority:string; assignee:string; reporter:string; labels:string[]; dueDate:string; estimate:number|null; sprintId:string;
  testIds:string[]; defectIds:string[]; links:DeliveryLink[]; comments:DeliveryComment[]; attachments:DeliveryAttachment[]; createdAt:string; updatedAt:string;
+ details?:Record<string,string>;
 };
 export type DeliverySprint = {id:string; name:string; goal:string; startDate:string; endDate:string; status:'Planned'|'Active'|'Complete'};
 export type DeliveryAudit = {id:string; issueId:string; actor:string; action:string; at:string};
@@ -23,6 +24,6 @@ export function parseDeliveryBoard(raw:string):DeliveryBoardData {
  const parsed=JSON.parse(raw) as DeliveryBoardData;
  if(!parsed||parsed.version!==1||!Number.isInteger(parsed.nextNumber)||!Array.isArray(parsed.issues)||!Array.isArray(parsed.sprints)||!Array.isArray(parsed.audit)||!Array.isArray(parsed.savedViews))throw new Error('Saved Delivery Board data is invalid. Existing data has been left untouched.');
  if(!parsed.issues.every(issue=>issue&&typeof issue.id==='string'&&typeof issue.key==='string'&&DELIVERY_TYPES.includes(issue.type)&&typeof issue.title==='string'&&DELIVERY_STATUSES.includes(issue.status)&&Array.isArray(issue.labels)&&Array.isArray(issue.links)&&Array.isArray(issue.comments)&&Array.isArray(issue.testIds)&&Array.isArray(issue.defectIds)))throw new Error('A saved delivery issue is invalid. Existing data has been left untouched.');
- return {...parsed,columnOrder:Array.isArray(parsed.columnOrder)&&parsed.columnOrder.length===DELIVERY_STATUSES.length&&parsed.columnOrder.every((status,index)=>DELIVERY_STATUSES.includes(status)&&parsed.columnOrder!.indexOf(status)===index)?parsed.columnOrder:[...DELIVERY_STATUSES]};
+ return {...parsed,issues:parsed.issues.map(issue=>({...issue,details:issue.details&&typeof issue.details==='object'?issue.details:{}})),columnOrder:Array.isArray(parsed.columnOrder)&&parsed.columnOrder.length===DELIVERY_STATUSES.length&&parsed.columnOrder.every((status,index)=>DELIVERY_STATUSES.includes(status)&&parsed.columnOrder!.indexOf(status)===index)?parsed.columnOrder:[...DELIVERY_STATUSES]};
 }
 export function makeDeliveryKey(number:number){return `PF-${String(number).padStart(4,'0')}`}
