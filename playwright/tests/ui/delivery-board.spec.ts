@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
-import { LoginPage } from '../../src/ui/pages/login.page';
 import { SidebarComponent } from '../../src/ui/components/sidebar.component';
+import * as XLSX from 'xlsx';
+import { LoginPage } from '../../src/ui/pages/login.page';
 
 async function openDeliveryBoard(page: import('@playwright/test').Page) {
   const login = new LoginPage(page);
@@ -22,17 +23,17 @@ test.describe('@ui @regression Delivery Board', () => {
     await page.setViewportSize({ width: 1440, height: 1100 });
     await page.locator('.delivery-header').getByRole('button', { name: 'Add new' }).click();
     const dialog = page.getByRole('dialog', { name: 'Add work item' });
-    await expect(dialog.getByText('Story details')).toBeVisible();
+    await expect(dialog.getByText('User story')).toBeVisible();
     await expect(dialog.getByLabel('As a (persona)')).toBeVisible();
     if (testInfo.project.name === 'chromium') await page.screenshot({ path: resolve(process.cwd(), 'docs/images/screens/53-delivery-story-form.png') });
     await chooseType(page, 'Epic');
-    await expect(dialog.getByText('Epic outcomes')).toBeVisible();
+    await expect(dialog.getByText('Epic outcome')).toBeVisible();
     await expect(dialog.getByLabel('Success metric')).toBeVisible();
     await chooseType(page, 'Task');
-    await expect(dialog.getByText('Work planning')).toBeVisible();
+    await expect(dialog.getByText('Task planning')).toBeVisible();
     await expect(dialog.getByLabel('Task checklist')).toBeVisible();
-    await chooseType(page, 'Bug');
-    await expect(dialog.getByText('Bug report')).toBeVisible();
+    await chooseType(page, 'Bug / Issue');
+    await expect(dialog.getByText('Bug / issue report')).toBeVisible();
     await expect(dialog.getByLabel('Steps to reproduce')).toBeVisible();
     await expect(dialog.getByLabel('Expected result')).toBeVisible();
     await expect(dialog.getByLabel('Actual result')).toBeVisible();
@@ -44,14 +45,14 @@ test.describe('@ui @regression Delivery Board', () => {
   test('creates a canonical Bug and synchronizes board status back to Defects', async ({ page }) => {
     await page.locator('.delivery-header').getByRole('button', { name: 'Add new' }).click();
     const dialog = page.getByRole('dialog', { name: 'Add work item' });
-    await chooseType(page, 'Bug');
+    await chooseType(page, 'Bug / Issue');
     await dialog.getByPlaceholder('Describe the work').fill('PF360 regression bug — delivery sync');
     await dialog.getByLabel('Steps to reproduce').fill('1. Open Delivery Board\n2. Move defect to In Progress');
     await dialog.getByLabel('Expected result').fill('Defects status mirrors the board.');
     await dialog.getByLabel('Actual result').fill('Status remains stale.');
     await dialog.getByRole('button', { name: 'Add new' }).click();
     const drawer = page.locator('.delivery-drawer');
-    await expect(drawer.getByText('Bug', { exact: true })).toBeVisible();
+    await expect(drawer.getByText('Bug / Issue', { exact: true })).toBeVisible();
     await expect(drawer.getByText('Steps to reproduce')).toBeVisible();
     await drawer.getByRole('button', { name: 'Status' }).click();
     await page.getByRole('listbox', { name: 'Status options' }).getByRole('option', { name: 'In Progress' }).click();
@@ -111,4 +112,42 @@ test.describe('@ui @regression Delivery Board', () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
   });
+  test('imports editable defect CSV rows, custom fields, then exports XLSX and reflects linked defect status on board', async ({ page }) => {
+    await new SidebarComponent(page).open('Defects');
+    const id = `DEF-IMPORT-${Date.now()}`;
+    const csv = ['ID,RFC,Title,Type,Status,Priority,Owner,Description,Expected,Actual,Component', `${id},,Imported board sync,UI,In progress,High,QA Owner,Repro steps,Expected state,Observed state,Delivery Board`].join('\n');
+    await page.getByLabel('Import project defects CSV or Excel').setInputFiles({ name: 'project-defects.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+    const review = page.locator('.defect-import-review');
+    await expect(review).toBeVisible();
+    await review.getByLabel('Edit Title row 1').fill('Imported board sync edited');
+    await review.getByLabel('New defect field name').fill('Release train');
+    await review.getByRole('button', { name: 'Add field' }).click();
+    await review.getByLabel('Edit Release train row 1').fill('2026.12');
+    await review.getByRole('button', { name: 'Delete field Component' }).click();
+    await review.getByRole('button', { name: 'Save 1 defects' }).click();
+    const defectRow = page.getByRole('row').filter({ hasText: id });
+    await expect(defectRow).toContainText('Imported board sync edited');
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download Excel' }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('PF360-defects.xlsx');
+    await new SidebarComponent(page).open('Delivery Board');
+    await page.getByLabel('Search issues').fill(id);
+    await expect(page.locator('.delivery-issue-card').filter({ hasText: id })).toContainText('Bug / Issue');
+    await expect(page.locator('.delivery-issue-card').filter({ hasText: id })).toContainText('In Progress');
+  });
+
+  test('imports binary legacy XLS defect workbook', async ({ page }) => {
+    await new SidebarComponent(page).open('Defects');
+    const id = `DEF-XLS-${Date.now()}`;
+    const workbook = XLSX.utils.book_new();
+    const sheet = XLSX.utils.aoa_to_sheet([['ID','RFC','Title','Type','Status','Priority','Owner','Description','Expected','Actual'],[id,'','Legacy XLS import','Functional','Open','Medium','QA','Step one','Expected','Actual']]);
+    XLSX.utils.book_append_sheet(workbook,sheet,'Project defects');
+    const bytes = XLSX.write(workbook,{type:'buffer',bookType:'xls'});
+    await page.getByLabel('Import project defects CSV or Excel').setInputFiles({name:'legacy-defects.xls',mimeType:'application/vnd.ms-excel',buffer:bytes});
+    await expect(page.locator('.defect-import-review')).toContainText('Project defects');
+    await page.locator('.defect-import-review').getByRole('button',{name:'Save 1 defects'}).click();
+    await expect(page.getByRole('row').filter({hasText:id})).toContainText('Legacy XLS import');
+  });
+
 });

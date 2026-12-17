@@ -9,6 +9,7 @@ export type WorkRecord = {
   type: string; description: string; notes: string; linkedId: string; priority: string;
   expected: string; actual: string; date: string; version: string; updatedAt: string; workspaceId?: string; workspaceName?: string;
   tolerance?: string; batchId?: string; accountReference?: string; rootCause?: string; recoveryStatus?: string; recoveryAmount?: string;
+  customFields?: Record<string,string>;
 };
 export type AuditEntry = {id: string; recordId: string; action: string; at: string; owner: string; before: WorkRecord | null; after: WorkRecord};
 export type LifecycleState = {version: 1; records: WorkRecord[]; audit: AuditEntry[]};
