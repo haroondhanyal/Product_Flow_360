@@ -10,6 +10,8 @@ export type TestCase = {
   expected: string; status: TestStatus; runs: TestRun[]; workspaceId?: string; workspaceName?: string;
   requirementId?: string;
   objective?: string; module?: string; testData?: string; remarks?: string;
+  customFields?: Record<string, string>; importedFrom?: string; sourceSheet?: string; importedActual?: string;
+  sourceFields?: Array<{name: string; value: string}>;
 };
 export const TEST_STORAGE_KEY = 'pf360-test-cases';
 
@@ -18,7 +20,10 @@ export function parseTestCases(raw: string): TestCase[] {
   if (!Array.isArray(data) || !data.every(item => item &&
     ['id', 'requestId', 'title', 'priority', 'owner', 'preconditions', 'steps', 'expected'].every(key => typeof item[key] === 'string') &&
     TEST_STAGES.includes(item.stage) && TEST_STATUSES.includes(item.status) && Array.isArray(item.runs) &&
-    (item.requirementId === undefined || typeof item.requirementId === 'string') && item.runs.every((run: TestRun) => run && ['Passed', 'Failed', 'Blocked'].includes(run.result) &&
+    (item.requirementId === undefined || typeof item.requirementId === 'string') &&
+    (item.customFields === undefined || (item.customFields && typeof item.customFields === 'object' && Object.values(item.customFields).every(value => typeof value === 'string'))) &&
+    (item.sourceFields === undefined || (Array.isArray(item.sourceFields) && item.sourceFields.every((field: {name?:unknown;value?:unknown}) => field && typeof field.name === 'string' && typeof field.value === 'string'))) &&
+    (item.importedFrom === undefined || typeof item.importedFrom === 'string') && (item.sourceSheet === undefined || typeof item.sourceSheet === 'string') && (item.importedActual === undefined || typeof item.importedActual === 'string') && item.runs.every((run: TestRun) => run && ['Passed', 'Failed', 'Blocked'].includes(run.result) &&
       ['id', 'actual', 'tester', 'at'].every(key => typeof run[key as keyof TestRun] === 'string')))) {
     throw new Error('Saved test cases could not be read. Existing data has been left untouched.');
   }

@@ -14,3 +14,15 @@
 .test-case-details::-webkit-scrollbar-track,.test-case-editor::-webkit-scrollbar-track{margin:12px;border-radius:9px;background:#eef3ef}
 .test-case-details::-webkit-scrollbar-thumb,.test-case-editor::-webkit-scrollbar-thumb{border:2px solid #eef3ef;border-radius:9px;background:#9ab6a3}
 .test-case-details::-webkit-scrollbar-thumb:hover,.test-case-editor::-webkit-scrollbar-thumb:hover{background:#6e9a7b}
+.custom-test-sheet-tools{display:grid;gap:10px;padding:12px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+.custom-test-sheet-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.custom-test-sheet-tabs button{flex:0 0 auto;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-weight:750}
+.custom-test-sheet-tabs button[aria-selected=true]{border-color:var(--green);background:var(--accent-soft);color:var(--green)}
+.custom-test-add-field{display:flex;align-items:end;gap:8px;max-width:500px}
+.custom-test-add-field label,.custom-source-edit label{display:grid;gap:5px;flex:1;color:var(--muted);font-size:12px;font-weight:750}
+.custom-test-add-field input,.custom-source-edit textarea,.test-case-board .custom-test-sheet-tools input{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.test-case-board .custom-field-remove{display:inline-grid;place-items:center;margin-left:7px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.test-case-board .table-scroll td>input,.test-case-board .table-scroll td>select{min-width:110px;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
+.custom-source-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
+.custom-source-edit h3{grid-column:1/-1;margin:0;color:var(--ink)}
+@media(max-width:650px){.custom-test-add-field{align-items:stretch;flex-direction:column}.custom-source-edit{grid-template-columns:1fr}.custom-source-edit h3{grid-column:auto}}
