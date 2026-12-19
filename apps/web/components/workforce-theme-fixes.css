@@ -227,9 +227,9 @@
 @media (max-width: 700px) {
   .wf-form-actions {
     position: sticky;
-    bottom: -22px;
-    margin: 4px -22px -22px;
-    padding: 12px 22px max(12px, env(safe-area-inset-bottom));
+    bottom: 0;
+    margin: 4px 0 0;
+    padding: 12px 0 max(12px, env(safe-area-inset-bottom));
     background: var(--wf-surface);
     box-shadow: 0 -8px 20px color-mix(in srgb, var(--ink) 8%, transparent);
   }
