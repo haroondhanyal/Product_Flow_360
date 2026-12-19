@@ -64,3 +64,7 @@ body .main .profile-menu .profile-dropdown{z-index:120;width:min(340px,calc(100v
 .main>header .profile small{margin-top:2px;max-width:100%}
 @media(max-width:1350px){.main>header .profile-trigger{max-width:240px;flex-basis:240px}.main>header .profile{max-width:170px}}
 @media(max-width:650px){.main>header .profile-trigger{width:40px;max-width:40px;flex:0 0 40px;padding:0}.main>header .profile-trigger>.header-photo,.main>header .profile-trigger>.avatar{width:36px;height:36px;flex-basis:36px}}
+
+.main>header .breadcrumb-workspace,.main>header .breadcrumb strong{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:750}
+.main>header .breadcrumb strong svg{flex:none;color:var(--green)}
+.main>header .breadcrumb-workspace svg{flex:none;color:var(--green)}
