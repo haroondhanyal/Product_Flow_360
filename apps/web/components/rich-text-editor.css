@@ -11,3 +11,9 @@
 .rich-text-display p{margin:0 0 6px}
 .rich-text-display ul,.rich-text-display ol{margin:5px 0;padding-left:22px}
 .rich-text-display [style*="text-align"]{width:100%}
+
+.rtm-rich-size-control{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:108px;height:32px;margin-left:auto;padding:0 8px;border:1px solid var(--line,#dce4e8);border-radius:7px;background:var(--surface,#fff);color:var(--muted,#536158)}
+.rtm-rich-size-control>svg{flex:none}
+.rtm-rich-toolbar .rtm-rich-size-control select{width:100%;min-width:0;height:28px;margin:0;padding:0 16px 0 0;border:0;background:transparent;font-size:11px}
+.rtm-rich-toolbar .rtm-rich-size-control:focus-within{outline:2px solid color-mix(in srgb,var(--green,#087c59) 35%,transparent);outline-offset:1px}
+@media(max-width:420px){.rtm-rich-size-control{margin-left:0;min-width:96px}}

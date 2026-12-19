@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, List, ListOrdered, Underline } from 'lucide-react';
+import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, List, ListOrdered, Type, Underline } from 'lucide-react';
 import './rich-text-editor.css';
 
 export const RICH_TEXT_PREFIX = '__PF_RICH_V1__';
@@ -82,7 +82,7 @@ export function RtmRichEditor({ value, onChange, label, editorRef }: { value: st
       <button type="button" title="Align left" aria-label="Align left" onMouseDown={event => event.preventDefault()} onClick={() => command('justifyLeft')}><AlignLeft size={15}/></button>
       <button type="button" title="Align center" aria-label="Align center" onMouseDown={event => event.preventDefault()} onClick={() => command('justifyCenter')}><AlignCenter size={15}/></button>
       <button type="button" title="Align right" aria-label="Align right" onMouseDown={event => event.preventDefault()} onClick={() => command('justifyRight')}><AlignRight size={15}/></button>
-      <select aria-label="Font size" title="Font size" defaultValue="3" onChange={event => { editor.current?.focus(); document.execCommand('fontSize', false, event.target.value); emit(); }}><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="7">Huge</option></select>
+      <label className="rtm-rich-size-control" title="Text size"><Type size={15} aria-hidden="true"/><select aria-label="Text size" defaultValue="3" onChange={event => { editor.current?.focus(); document.execCommand('fontSize', false, event.target.value); emit(); }}><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="7">Huge</option></select></label>
     </div>
     <div ref={element => { editor.current = element; if (editorRef) editorRef.current = element; }} className="rtm-rich-editor" role="textbox" aria-label={label} aria-multiline="true" contentEditable suppressContentEditableWarning onInput={emit}/>
   </>;

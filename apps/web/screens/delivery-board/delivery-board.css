@@ -94,3 +94,29 @@
 .delivery-metric>small svg{margin-left:auto;color:var(--db-brand)}
 .delivery-metrics>.delivery-metric.warn>svg,.delivery-metrics>.delivery-metric.warn>strong,.delivery-metrics>.delivery-metric.warn>small{color:#b34e29}
 @media(max-width:720px){.delivery-metrics>.delivery-metric{padding:12px}.delivery-metric>strong{font-size:21px}}
+
+/* Keep issue list columns aligned even when the work type wraps. */
+.delivery-list>article{grid-template-columns:28px 132px minmax(240px,1fr) 100px minmax(120px,160px) 190px 32px;gap:12px;align-items:center;min-height:66px}
+.delivery-list>article>.delivery-type{width:max-content;max-width:132px;min-height:34px;white-space:normal;line-height:1.15}
+.delivery-list-title{min-height:40px;align-content:center;overflow:hidden}
+.delivery-list-title small{font-size:11px;font-weight:650;line-height:1.2}
+.delivery-list-title strong{font-size:14px;font-weight:780;line-height:1.35;white-space:nowrap}
+.delivery-priority,.delivery-list-assignee{font-size:12px;font-weight:650}
+.delivery-sort{gap:9px;flex:0 0 auto;font-weight:650}
+.delivery-sort>.rtm-icon-select{width:155px}
+.delivery-sort .status-select{min-height:40px;border-radius:9px}
+.delivery-detail-field>.rtm-rich-toolbar{margin-top:2px}
+.delivery-detail-field>.rtm-rich-editor{min-height:95px}
+.delivery-detail-field .rtm-rich-size-control{margin-left:auto}
+.delivery-activity h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.delivery-activity form>.rtm-rich-toolbar{padding:7px;border-radius:10px}
+.delivery-activity form>.rtm-rich-editor{min-height:90px}
+.delivery-activity-entry{padding:12px 11px;margin-top:7px;border:1px solid var(--db-line);border-radius:10px;background:color-mix(in srgb,var(--db-brand) 2%,var(--surface,#fff))}
+.delivery-activity-entry>span{font-size:10px;font-weight:600}
+.delivery-activity-entry>strong{font-size:12px;font-weight:800}
+.delivery-activity-entry .rich-text-display{font-size:12px;line-height:1.65}
+@media(max-width:900px){.delivery-list{overflow-x:auto}.delivery-list>article{min-width:940px}}
+@media(max-width:720px){.delivery-sort{width:100%;justify-content:flex-end}.delivery-sort>.rtm-icon-select{width:min(190px,65vw)}.delivery-list>article{grid-template-columns:24px 112px minmax(220px,1fr) 82px 145px 170px 28px;min-width:850px;gap:8px}.delivery-detail-field>.rtm-rich-editor{min-height:88px}}
+.delivery-sort>.delivery-icon-select{width:155px}
+@media(max-width:720px){.delivery-list>article>.delivery-priority{display:flex}.delivery-list-assignee{display:block}.delivery-open-issue{grid-column:auto;grid-row:auto}}
+[data-theme="dark"] .delivery-metrics>.delivery-metric{background:var(--surface);border-color:var(--line);color:var(--muted)}
