@@ -110,9 +110,9 @@ html:has(.command-center-overlay),body:has(.command-center-overlay),html:has(.as
 
 /* The create/edit dialog stays anchored; its own panel takes the scroll. */
 .lifecycle-board .lifecycle-edit-dialog,.lifecycle-board .lifecycle-detail-dialog{position:fixed!important;top:16px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;width:min(900px,calc(100vw - 32px))!important;max-height:calc(100dvh - 32px)!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important;isolation:isolate;background:linear-gradient(150deg,var(--surface),var(--surface-soft))!important;box-shadow:0 0 0 100vmax color-mix(in srgb,var(--ink) 48%,transparent),0 28px 90px color-mix(in srgb,var(--ink) 30%,transparent)!important}
-.lifecycle-board .lifecycle-edit-dialog>.section-title,.lifecycle-board .lifecycle-detail-dialog>.section-title{position:sticky!important;top:-24px!important;z-index:4!important;background:var(--surface)!important}
+.lifecycle-board .lifecycle-edit-dialog>.section-title,.lifecycle-board .lifecycle-detail-dialog>.section-title{position:sticky!important;top:0!important;z-index:4!important;background:var(--surface)!important}
 .lifecycle-board .lifecycle-edit-dialog:before,.lifecycle-board .lifecycle-detail-dialog:before{content:none!important;display:none!important}
-@media(max-width:700px){.lifecycle-board .lifecycle-edit-dialog,.lifecycle-board .lifecycle-detail-dialog{top:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important}.lifecycle-board .lifecycle-edit-dialog>.section-title,.lifecycle-board .lifecycle-detail-dialog>.section-title{top:-15px!important}}
+@media(max-width:700px){.lifecycle-board .lifecycle-edit-dialog,.lifecycle-board .lifecycle-detail-dialog{top:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important}.lifecycle-board .lifecycle-edit-dialog>.section-title,.lifecycle-board .lifecycle-detail-dialog>.section-title{top:0!important}}
 
 /* Select one of 30 named brand colours from a compact floating palette. */
 .sidebar:has(.brand-color-menu){z-index:1300;overflow:visible}

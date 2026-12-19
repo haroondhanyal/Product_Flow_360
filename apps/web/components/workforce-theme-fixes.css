@@ -238,3 +238,10 @@
     min-height: 40px;
   }
 }
+
+/* Keep WorkForce tab icons legible when the navigation row gets crowded. */
+.wf-tabs button > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
