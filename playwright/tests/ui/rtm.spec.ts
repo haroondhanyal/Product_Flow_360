@@ -46,6 +46,8 @@ test.describe('@ui @rtm @regression RTM management', () => {
     await expect(page.locator('.rtm-row-detail [aria-label="Corporate Website FS formatting"] [aria-label="Underline"]')).toBeVisible();
     await expect(page.locator('.rtm-row-detail [aria-label="Corporate Website FS formatting"] [aria-label="Bulleted list"]')).toBeVisible();
     await expect(page.locator('.rtm-data-table tbody tr .rtm-icon-select svg')).toHaveCount(3);
+    const fieldIconBounds = await page.locator('.rtm-data-table tbody tr .rtm-icon-select').evaluateAll(wrappers => wrappers.map(wrapper => { const icon = wrapper.querySelector('svg')!.getBoundingClientRect(); const select = wrapper.querySelector('select')!.getBoundingClientRect(); return icon.left >= select.left && icon.right <= select.right && icon.top >= select.top && icon.bottom <= select.bottom; }));
+    expect(fieldIconBounds).toEqual([true, true, true]);
     await page.locator('.rtm-row-detail [contenteditable="true"][aria-label="Images"]').fill('Screenshot evidence pending');
     await expect(page.locator('.rtm-data-table tbody tr textarea[placeholder="Images"]')).toHaveValue('Screenshot evidence pending');
     await page.getByRole('button',{name:'Close RTM details'}).click();
