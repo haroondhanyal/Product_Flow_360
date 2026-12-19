@@ -8,7 +8,7 @@ import { changeTestStatus, parseTestCases, recordTestRun, TEST_STAGES, TEST_STAT
 import { activeWorkspaceLink, commitRecord, EMPTY_LIFECYCLE, LIFECYCLE_KEY, parseLifecycle, type WorkRecord } from '../lib/lifecycle';
 import { notifyUser } from '../lib/feedback';
 import type { SheetData } from '../lib/reporting';
-import { RtmRichEditor, rtmPlainText } from './rtm-workspace';
+import { RtmRichEditor, richTextPlain as rtmPlainText } from './rich-text-editor';
 import './test-case-board.css';
 
 type Request = { id:string; title:string }; type Editor = TestCase | 'new' | null;
