@@ -1,0 +1,49 @@
+/* Consistent, modern page titles and readable workbook field labels. */
+.test-intro > div > :is(h1, h2),
+.page-heading > div:first-child > h1,
+.wf-heading > div:first-child > h1,
+.strategy-heading h1 {
+  color: var(--ink, #1d302a);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.test-intro > div > :is(h1, h2),
+.page-heading > div:first-child > h1,
+.wf-heading > div:first-child > h1,
+.strategy-heading h1 {
+  background: linear-gradient(105deg, var(--ink, #1d302a) 4%, color-mix(in srgb, var(--green, #087c59) 72%, var(--ink, #1d302a)) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.test-intro > div > :is(h1, h2)::after,
+.page-heading > div:first-child > h1::after,
+.wf-heading > div:first-child > h1::after,
+.strategy-heading h1::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green, #087c59), color-mix(in srgb, var(--green, #087c59) 30%, white));
+}
+
+/* Imported RTM and test workbook columns use the same strong label weight. */
+.shell :is(table th, .rtm-data-table th, .custom-workbook-table th) {
+  color: var(--ink, #1d302a);
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .test-intro > div > :is(h1, h2),
+  .page-heading > div:first-child > h1,
+  .wf-heading > div:first-child > h1,
+  .strategy-heading h1 {
+    letter-spacing: -0.035em;
+  }
+}
