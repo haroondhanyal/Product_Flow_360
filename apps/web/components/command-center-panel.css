@@ -36,3 +36,8 @@
 @keyframes assistant-sparkle{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
 @media(max-width:650px){.copilot-compose-actions{gap:6px}.copilot-compose-actions .copilot-file-picker,.copilot-compose-actions .voice-note-button,.copilot-compose-actions .voice-language,.copilot-compose-actions .project-search-button{height:36px;min-height:36px;padding-inline:7px;font-size:9px}.copilot-compose-actions .voice-language select{max-width:86px}.project-search-button span{display:none}.copilot-compose-actions .copilot-send{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.main>header .copilot-launcher.inline:after,.main>header .copilot-launcher.inline svg{animation:none}}
+.assistant-user-chip strong{display:block;color:var(--ink);font-size:11px;font-weight:750;white-space:nowrap}
+.copilot-send svg{color:#fff;stroke-width:2.25}
+.assistant-chat-modal{width:min(800px,calc(100vw - 32px));height:min(720px,calc(100dvh - 36px))}
+.assistant-chat-modal .copilot-thread{min-height:0;padding:16px}
+.assistant-chat-modal .copilot-welcome{margin:auto;max-width:620px}

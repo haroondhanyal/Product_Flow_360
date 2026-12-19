@@ -30,3 +30,7 @@ body > .toast {
     transform: none;
   }
 }
+
+/* Keep the profile dialog above the fixed assistant launcher. */
+body:has(.profile-editor) .modal-overlay{z-index:110}
+body:has(.profile-editor) .copilot-launcher{display:none!important}

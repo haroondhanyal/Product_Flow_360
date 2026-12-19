@@ -136,3 +136,19 @@
 .delivery-modal>header,.delivery-modal>footer{z-index:3}
 @media(max-width:720px){.delivery-modal .delivery-create-evidence{align-items:flex-start;flex-direction:column}.delivery-modal .delivery-create-evidence>.delivery-quiet{width:100%}}
 .delivery-type-fields>.delivery-editor-field{display:grid;gap:5px;color:#33434a;font-size:11px;font-weight:750;min-width:0}
+
+/* Keep each issue action beside its status control inside the row. */
+.delivery-list>article{grid-template-columns:28px 132px minmax(220px,1fr) 100px minmax(120px,160px) minmax(220px,250px)}
+.delivery-list-status{display:flex;align-items:center;gap:6px;min-width:0}
+.delivery-list-status .delivery-icon-select{flex:1 1 auto;width:auto;min-width:0}
+.delivery-list-status .delivery-open-issue{position:static;flex:0 0 30px;width:30px;height:34px;border:1px solid var(--db-line);border-radius:8px;background:var(--surface,#fff);color:var(--db-brand);transition:background .15s,border-color .15s,transform .15s}
+.delivery-list-status .delivery-open-issue:hover{border-color:color-mix(in srgb,var(--db-brand) 45%,var(--db-line));background:var(--accent-soft,#edf5f1);transform:translateX(1px)}
+.delivery-list-status .delivery-open-issue:focus-visible{outline:3px solid color-mix(in srgb,var(--db-brand) 35%,transparent);outline-offset:2px}
+@media(max-width:900px){.delivery-list>article{min-width:940px}}
+@media(max-width:720px){.delivery-list>article{grid-template-columns:24px 112px minmax(220px,1fr) 82px 145px minmax(210px,235px);min-width:900px;gap:8px}.delivery-list>article>.delivery-priority,.delivery-list-assignee{display:none}.delivery-list-status{grid-column:4/-1}.delivery-list-status .delivery-icon-select{flex:1}}
+/* Group board, backlog, list and sprint views into a single clear switcher. */
+.delivery-tabs{width:max-content;max-width:100%;padding:4px;border:1px solid var(--db-line);border-radius:11px;background:var(--db-soft);gap:3px}
+.delivery-tabs button{border:1px solid transparent;border-radius:8px;border-bottom:1px solid transparent;padding:8px 11px;transition:background .15s,border-color .15s,color .15s}
+.delivery-tabs button.active{background:var(--surface,#fff);border-color:var(--db-line);border-bottom-color:var(--db-line);color:var(--db-brand);box-shadow:0 1px 3px #17342b0d}
+.delivery-tabs button:focus-visible{outline:3px solid color-mix(in srgb,var(--db-brand) 34%,transparent);outline-offset:2px}
+@media(max-width:720px){.delivery-tabs{width:100%;overflow-x:auto}.delivery-tabs button{flex:1 0 auto;justify-content:center}}
