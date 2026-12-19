@@ -126,6 +126,14 @@ for (const [file, name] of screens) {
       await firstRow.getByRole('combobox', { name: 'Trace status' }).click();
       await captureScreenshot({ path: resolve(output, '57-rtm-status-icons.png'), animations: 'disabled' });
       await page.keyboard.press('Escape');
+      await page.getByLabel('Import RTM CSV or Excel workbook').setInputFiles({ name: 'ProductFlow-fields-example.csv', mimeType: 'text/csv', buffer: Buffer.from('RFC,Status,FS Section Reference,Corporate Website FS,FF Website FS,SL-FS\nRFC-21247,Covered,Section 2,Book your own number is available on Internet and Telephone,Order Now supports book your number,N-A\n') });
+      const reports = page.getByLabel('Project RTM documents');
+      const importedReport = await reports.locator('option').filter({ hasText: 'ProductFlow-fields-example' }).getAttribute('value');
+      await reports.selectOption(importedReport);
+      await page.getByRole('button', { name: /Hide fields/ }).waitFor();
+      await captureScreenshot({ path: resolve(output, '58-rtm-fields-shown.png'), fullPage: true, animations: 'disabled' });
+      await page.getByRole('button', { name: /Hide fields/ }).click();
+      await captureScreenshot({ path: resolve(output, '59-rtm-fields-hidden.png'), fullPage: true, animations: 'disabled' });
     }
   }
   if (name === 'Overview') {
