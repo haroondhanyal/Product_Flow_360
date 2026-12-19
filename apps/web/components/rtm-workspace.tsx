@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type TextareaHTMLAttributes } from 'react';
-import { AlignCenter, AlignLeft, AlignRight, Bold, CalendarDays, CircleDot, Download, Eye, FileSpreadsheet, ImagePlus, Italic, List, Paperclip, Plus, Printer, Save, Search, Trash2, Underline, UploadCloud, X } from 'lucide-react';
+import { AlignCenter, AlignLeft, AlignRight, Bold, Download, Eye, FileSpreadsheet, ImagePlus, Italic, List, Paperclip, Plus, Printer, Save, Search, Trash2, Underline, UploadCloud, X } from 'lucide-react';
 import { notifyUser } from '../lib/feedback';
 import { attachDocument } from '../lib/documents';
 import { EvidenceImageStrip, RfcDocuments } from './rfc-documents';
+import { StatusSelect } from './status-indicator';
 import './rtm-workspace.css';
 import './rtm-action-layout.css';
 import './rtm-custom-field-ui.css';
@@ -88,7 +89,7 @@ export function RtmWorkspace({openRtmId='',workspaceId}:{openRtmId?:string;works
  const importedFields=selected?selected.customFields.slice(0,importedFieldCount):[];
  const manualFields=selected?selected.customFields.slice(importedFieldCount):[];
  const rows=selected?.rows.filter(row=>[...headers.map(item=>rtmPlainText(row[item])),...Object.values(row.custom)].join(' ').toLowerCase().includes(query.toLowerCase()))??[];
- const renderNativeField=(row:Row,item:(typeof headers)[number],prefix='')=><td key={`${prefix}${item}`}>{['changeType','testStage','status'].includes(item)?<span className={`rtm-icon-select rtm-icon-select-${item}`}>{item==='testStage'?<CalendarDays size={15}/>:<CircleDot size={15}/>}<select aria-label={labels[item]} value={rtmPlainText(row[item])} onChange={event=>update(row.id,item,event.target.value)}>{Array.from(new Set([...(item==='changeType'?['New','Migration','Enhancement','Fix']:item==='testStage'?['SIT','QA','UAT']:['Not started','In progress','Blocked','Failed','Passed']),rtmPlainText(row[item])])).map(option=><option key={option}>{option}</option>)}</select></span>:<RtmTextarea aria-label={labels[item]} value={rtmPlainText(row[item])} onChange={event=>update(row.id,item,event.target.value)} placeholder={labels[item]}/>}</td>;
+ const renderNativeField=(row:Row,item:(typeof headers)[number],prefix='')=><td key={`${prefix}${item}`}>{['changeType','testStage','status'].includes(item)?<div className="rtm-icon-select"><StatusSelect ariaLabel={labels[item]} value={rtmPlainText(row[item])} options={Array.from(new Set([...(item==='changeType'?['New','Migration','Enhancement','Fix']:item==='testStage'?['SIT','QA','UAT']:['Not started','In progress','Blocked','Failed','Passed']),rtmPlainText(row[item])]))} onChange={value=>update(row.id,item,value)}/></div>:<RtmTextarea aria-label={labels[item]} value={rtmPlainText(row[item])} onChange={event=>update(row.id,item,event.target.value)} placeholder={labels[item]}/>}</td>;
  const renderWorkbookField=(row:Row,item:Field)=>{const imageField=/image|screenshot/i.test(normalizeHeader(item.label));return <td key={item.id}><div className={imageField?'rtm-image-field':'rtm-workbook-field'}><RtmTextarea aria-label={item.label} value={rtmPlainText(row.custom[item.id]??'')} onChange={event=>updateCustom(row.id,item.id,event.target.value)} placeholder={item.label}/>{imageField&&<><EvidenceImageStrip requestId={'rtm:'+(selected?.id??selectedId)+':'+row.id}/><button type="button" className="rtm-image-action" aria-label={`Add screenshot for ${row.requirement||row.testCase||'RTM row'}`} onClick={()=>setEvidenceRow(row)}><ImagePlus size={15}/>{row.evidence.startsWith('Attached')?'Manage screenshots':'Add screenshot'}</button></>}</div></td>};
  return <main className="rtm-page rtm-embedded">
   <div className="test-intro"><div><span className="eyebrow">REQUIREMENTS TRACEABILITY MATRIX</span><h1>Project RTM</h1><p>Create, extract, edit, attach evidence and map every delivery requirement in one controlled matrix.</p></div><FileSpreadsheet className="rtm-icon" size={34}/></div>

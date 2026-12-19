@@ -122,6 +122,10 @@ for (const [file, name] of screens) {
       await page.locator('.rtm-row-detail').waitFor();
       await captureScreenshot({ path: resolve(output, '56-rtm-rich-editor.png'), fullPage: true, animations: 'disabled' });
       await page.getByRole('button', { name: 'Close RTM details' }).click();
+      await page.evaluate(() => window.scrollTo(0, 450));
+      await firstRow.getByRole('combobox', { name: 'Trace status' }).click();
+      await captureScreenshot({ path: resolve(output, '57-rtm-status-icons.png'), animations: 'disabled' });
+      await page.keyboard.press('Escape');
     }
   }
   if (name === 'Overview') {

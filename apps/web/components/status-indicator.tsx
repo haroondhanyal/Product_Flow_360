@@ -23,6 +23,11 @@ const iconFor=(value:string)=>{
   if(key.includes('consumer')||key.includes('enterprise')||key.includes('wholesale'))return Briefcase;
   if(key.includes('segment'))return Users;
   if(key==='critical')return CircleAlert;
+  if(key==='migration')return PackageCheck;
+  if(key==='enhancement')return Layers3;
+  if(key==='fix')return Wrench;
+  if(key==='covered')return ShieldCheck;
+  if(key==='partially-covered')return CircleDashed;
   if(key==='smoke')return Activity;
   if(key==='regression')return RotateCcw;
   if(key==='sit')return Network;

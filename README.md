@@ -49,7 +49,7 @@ Delivery Board checks: run `npm run test:unit:delivery` for store parsing, compa
 | --- | --- |
 | <img src="docs/images/screens/05-test-management.png" alt="Test management module" width="440"><br>Define linked SIT, QA and UAT cases, record execution outcomes, retest and attach evidence. | <img src="docs/images/screens/07-rtm.png" alt="Requirements traceability matrix" width="440"><br>Build or import traceability matrices that link requirements with test cases, stages, owners and results. |
 
-Rich text editing and screenshot evidence flows: [Test Management editor screenshot](docs/images/screens/55-test-case-rich-editor.png) · [RTM source-row editor screenshot](docs/images/screens/56-rtm-rich-editor.png).
+Rich text editing, screenshot evidence and distinct status icons: [Test Management editor](docs/images/screens/55-test-case-rich-editor.png) · [RTM source-row editor](docs/images/screens/56-rtm-rich-editor.png) · [RTM status menu](docs/images/screens/57-rtm-status-icons.png).
 
 | Defects | UAT approvals |
 | --- | --- |
