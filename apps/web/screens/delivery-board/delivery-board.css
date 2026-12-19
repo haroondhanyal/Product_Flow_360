@@ -82,3 +82,15 @@
 .delivery-activity-entry>span{font-size:9px;color:var(--db-muted)}
 .delivery-activity-entry>strong{font-size:10px}
 .delivery-activity-entry .rich-text-display{font-size:11px}
+
+/* Summary metrics are keyboard accessible shortcuts into board views. */
+.delivery-metrics>.delivery-metric{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;justify-items:start;gap:3px 8px;width:100%;min-width:0;padding:16px 18px;border:1px solid var(--db-line);border-radius:14px;background:var(--surface,#fff);color:var(--db-muted);text-align:left;box-shadow:0 2px 8px #1c333808;transition:transform .16s,border-color .16s,box-shadow .16s}
+.delivery-metrics>.delivery-metric:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--db-brand) 42%,var(--db-line));box-shadow:0 10px 24px #1c333812}
+.delivery-metrics>.delivery-metric:focus-visible{outline:3px solid color-mix(in srgb,var(--db-brand) 38%,white);outline-offset:3px}
+.delivery-metric>svg{grid-column:1;grid-row:1;color:var(--db-brand)}
+.delivery-metric>span{grid-column:2;grid-row:1;font-size:12px;font-weight:750;color:var(--db-muted)}
+.delivery-metric>strong{grid-column:1/-1;max-width:100%;font-size:clamp(22px,2vw,30px);font-weight:850;color:var(--db-ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+.delivery-metric>small{grid-column:1/-1;display:flex;align-items:center;gap:6px;color:var(--db-muted);font-size:11px}
+.delivery-metric>small svg{margin-left:auto;color:var(--db-brand)}
+.delivery-metrics>.delivery-metric.warn>svg,.delivery-metrics>.delivery-metric.warn>strong,.delivery-metrics>.delivery-metric.warn>small{color:#b34e29}
+@media(max-width:720px){.delivery-metrics>.delivery-metric{padding:12px}.delivery-metric>strong{font-size:21px}}

@@ -14,3 +14,12 @@
   .sidebar,.shell.sidebar-collapsed .sidebar{top:107px;bottom:0;height:auto;z-index:36}
   .sidebar.open,.shell.sidebar-collapsed .sidebar.open{top:107px;z-index:36;box-shadow:18px 0 50px #1b342c30}
 }
+
+/* Stronger, more legible navigation hierarchy across every workspace module. */
+.sidebar .workspace{min-height:58px;padding:11px 12px;border-radius:12px;background:linear-gradient(135deg,var(--surface),var(--surface-soft));box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px;font-weight:750}
+.sidebar .workspace-icon{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--green)}
+.sidebar .workspace small{font-size:10px;font-weight:600}
+.sidebar .nav-label{font-size:10px;font-weight:850;letter-spacing:1.7px}
+.sidebar .nav-item{min-height:40px;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:650;letter-spacing:-.01em}
+.sidebar .nav-item>svg{width:18px;height:18px;flex:0 0 18px}
+.sidebar .nav-item.selected{font-weight:800;box-shadow:inset 3px 0 0 var(--green)}

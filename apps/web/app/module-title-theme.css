@@ -2,7 +2,8 @@
 .test-intro > div > :is(h1, h2),
 .page-heading > div:first-child > h1,
 .wf-heading > div:first-child > h1,
-.strategy-heading h1 {
+.strategy-heading h1,
+.delivery-header h1 {
   color: var(--ink, #1d302a);
   font-weight: 850;
   letter-spacing: -0.045em;
@@ -13,7 +14,8 @@
 .test-intro > div > :is(h1, h2),
 .page-heading > div:first-child > h1,
 .wf-heading > div:first-child > h1,
-.strategy-heading h1 {
+.strategy-heading h1,
+.delivery-header h1 {
   background: linear-gradient(105deg, var(--ink, #1d302a) 4%, color-mix(in srgb, var(--green, #087c59) 72%, var(--ink, #1d302a)) 100%);
   background-clip: text;
   -webkit-background-clip: text;
@@ -23,7 +25,8 @@
 .test-intro > div > :is(h1, h2)::after,
 .page-heading > div:first-child > h1::after,
 .wf-heading > div:first-child > h1::after,
-.strategy-heading h1::after {
+.strategy-heading h1::after,
+.delivery-header h1::after {
   content: "";
   display: block;
   width: 46px;
@@ -43,7 +46,8 @@
   .test-intro > div > :is(h1, h2),
   .page-heading > div:first-child > h1,
   .wf-heading > div:first-child > h1,
-  .strategy-heading h1 {
+  .strategy-heading h1,
+  .delivery-header h1 {
     letter-spacing: -0.035em;
   }
 }
