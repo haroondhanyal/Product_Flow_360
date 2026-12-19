@@ -8,7 +8,14 @@ import { attachDocument, DOCUMENT_ACCEPT, EVIDENCE_ACCEPT, evidenceMime, preview
 import './evidence-preview.css';
 import './evidence-popup-flow.css';
 
-export function RfcDocuments({ requestId, evidence = false, title = 'RFC documents' }: { requestId: string; evidence?: boolean; title?: string }) {
+export function EvidenceImageStrip({requestId}:{requestId:string}) {
+  const [images,setImages]=useState<{id:string;name:string;url:string}[]>([]);
+  useEffect(()=>{let active=true;let urls:string[]=[];const load=async()=>{try{const docs=await listDocuments(requestId);const imageDocs=docs.filter(item=>evidenceMime(item.name)?.startsWith('image/'));const next=await Promise.all(imageDocs.map(async item=>({id:item.id,name:item.name,url:URL.createObjectURL(await previewDocument(item.id))})));if(active){urls=next.map(item=>item.url);setImages(next)}else next.forEach(item=>URL.revokeObjectURL(item.url))}catch{if(active)setImages([])}};void load();const changed=(event:Event)=>{if((event as CustomEvent<{requestId:string}>).detail?.requestId===requestId)void load()};window.addEventListener('pf360-evidence-changed',changed);return()=>{active=false;window.removeEventListener('pf360-evidence-changed',changed);urls.forEach(url=>URL.revokeObjectURL(url))}},[requestId]);
+  if(!images.length)return null;
+  return <div className="evidence-image-strip" aria-label={`${images.length} attached images`}>{images.map(item=><a key={item.id} href={item.url} target="_blank" rel="noreferrer" title={item.name}><img src={item.url} alt={item.name}/></a>)}</div>;
+}
+
+export function RfcDocuments({ requestId, evidence = false, title = 'RFC documents', maxFiles, imagesOnly = false }: { requestId: string; evidence?: boolean; title?: string; maxFiles?: number; imagesOnly?: boolean }) {
   const [preview, setPreview] = useState<{url: string; type: string; name: string} | null>(null);
   const [zoom, setZoom] = useState(1);
   const [previewExpanded, setPreviewExpanded] = useState(false);
@@ -88,19 +95,23 @@ export function RfcDocuments({ requestId, evidence = false, title = 'RFC documen
 
   async function upload(files: File[]) {
     if (lock.current || loading || !files.length) return;
+    const imageFiles = imagesOnly ? files.filter(file => file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(file.name)) : files;
+    const rejected = files.length - imageFiles.length;
+    const remaining = maxFiles === undefined ? imageFiles : imageFiles.slice(0, Math.max(0, maxFiles - documents.length));
+    if (!remaining.length) { setError(imagesOnly ? `Attach up to ${maxFiles} images to this record.` : 'This record has reached its attachment limit.'); return; }
     lock.current = true;
     setBusy(true); setError(''); setMessage('');
     const failures: string[] = [];
     let added = 0;
     try {
-      for (const file of files) {
+      for (const file of remaining) {
         try {
           const info = await attachDocument(requestId, file, evidence);
           setDocuments(items => { const next = [info, ...items]; window.dispatchEvent(new CustomEvent('pf360-evidence-changed', {detail: {requestId, count: next.length}})); return next; });
           added++;
         } catch (error) { failures.push(`${file.name}: ${documentError(error)}`); }
       }
-      setError(failures.join('\n'));
+      setError([...failures, ...(rejected ? ['Only image files can be attached here.'] : []), ...(remaining.length < imageFiles.length ? [`Only ${maxFiles} attachments are allowed; the remaining files were skipped.`] : [])].join('\n'));
       if (added) setMessage(`${added} document${added === 1 ? '' : 's'} attached successfully.`);
     } finally {
       setBusy(false); lock.current = false;
@@ -135,10 +146,10 @@ export function RfcDocuments({ requestId, evidence = false, title = 'RFC documen
       onDragLeave={() => setDragging(false)}
       onDrop={event => { event.preventDefault(); setDragging(false); void upload(Array.from(event.dataTransfer.files)); }}>
       <UploadCloud size={26} />
-      <strong>{busy ? 'Saving document…' : evidence ? 'Drop screenshots, videos or documents here' : 'Drop RFC documents, screenshots or videos here'}</strong>
-      <span>PNG, JPG, WebP, GIF · MP4, WebM, MOV · PDF, Word, Excel, CSV, JSON, TXT, LOG · Maximum 25 MB per file</span>
-      <button type="button" className="text-button" disabled={busy || loading} onClick={() => input.current?.click()}>Choose documents</button>
-      <input ref={input} className="sr-only" tabIndex={-1} type="file" multiple accept={evidence ? EVIDENCE_ACCEPT : DOCUMENT_ACCEPT}
+      <strong>{busy ? 'Saving document…' : imagesOnly ? 'Drop screenshots or images here' : evidence ? 'Drop screenshots, videos or documents here' : 'Drop RFC documents, screenshots or videos here'}</strong>
+      <span>{imagesOnly ? `PNG, JPG, WebP, GIF · Up to ${maxFiles} images · Maximum 25 MB per file` : 'PNG, JPG, WebP, GIF · MP4, WebM, MOV · PDF, Word, Excel, CSV, JSON, TXT, LOG · Maximum 25 MB per file'}</span>
+      <button type="button" className="text-button" disabled={busy || loading} onClick={() => input.current?.click()}>{imagesOnly ? 'Choose images' : 'Choose documents'}</button>
+      <input ref={input} className="sr-only" tabIndex={-1} type="file" multiple accept={imagesOnly ? 'image/png,image/jpeg,image/webp,image/gif' : evidence ? EVIDENCE_ACCEPT : DOCUMENT_ACCEPT}
         aria-label={evidence ? `Upload ${title.toLowerCase()}` : 'Upload RFC documents'} disabled={busy || loading}
         onChange={event => void upload(Array.from(event.target.files ?? []))} />
     </div>}

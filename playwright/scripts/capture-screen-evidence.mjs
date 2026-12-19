@@ -97,6 +97,10 @@ for (const [file, name] of screens) {
   await page.waitForTimeout(450);
   await captureScreenshot({ path: resolve(output, `${file}.png`), fullPage: true, animations: 'disabled' });
   if (name === 'Test management') {
+    await page.getByRole('button', { name: 'New test case', exact: true }).click();
+    await page.locator('.test-case-editor').waitFor();
+    await captureScreenshot({ path: resolve(output, '55-test-case-rich-editor.png'), fullPage: true, animations: 'disabled' });
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
     await page.locator('.test-management .test-row-actions .test-actions-open').first().click();
     await page.getByRole('button', { name: /Add evidence/ }).last().click();
     await page.locator('.evidence-panel-backdrop').waitFor();
@@ -110,6 +114,15 @@ for (const [file, name] of screens) {
     await page.getByRole('button', { name: 'Close preview' }).click();
     await page.getByRole('button', { name: 'Close evidence popup' }).click();
     await page.getByRole('button', { name: 'Close details' }).click();
+  }
+  if (name === 'RTM') {
+    const firstRow = page.locator('.rtm-table tbody tr').first();
+    if (await firstRow.count()) {
+      await firstRow.locator('button.rtm-full-text').click();
+      await page.locator('.rtm-row-detail').waitFor();
+      await captureScreenshot({ path: resolve(output, '56-rtm-rich-editor.png'), fullPage: true, animations: 'disabled' });
+      await page.getByRole('button', { name: 'Close RTM details' }).click();
+    }
   }
   if (name === 'Overview') {
     await page.getByRole('button', { name: 'Open RTM', exact: true }).click();

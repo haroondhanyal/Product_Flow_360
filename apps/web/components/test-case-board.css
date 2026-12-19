@@ -21,6 +21,21 @@
 .custom-test-add-field{display:flex;align-items:end;gap:8px;max-width:500px}
 .custom-test-add-field label,.custom-source-edit label{display:grid;gap:5px;flex:1;color:var(--muted);font-size:12px;font-weight:750}
 .custom-test-add-field input,.custom-source-edit textarea,.test-case-board .custom-test-sheet-tools input{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.custom-test-workbook-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.custom-test-workbook-selectors label{display:grid;gap:6px;min-width:0;color:var(--muted);font-size:12px;font-weight:750}
+.custom-test-workbook-selectors select{width:100%;min-width:0;min-height:42px;padding:8px 34px 8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;text-overflow:ellipsis}
+.custom-test-sheet-hint{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.test-management .table-scroll table.custom-workbook-table{width:max-content!important;min-width:100%!important;table-layout:auto!important;white-space:normal!important}
+.test-management .table-scroll table.custom-workbook-table th,.test-management .table-scroll table.custom-workbook-table td{width:auto!important;min-width:190px!important;max-width:310px!important;padding:12px 10px!important;vertical-align:top!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+.test-management .table-scroll table.custom-workbook-table th:first-child,.test-management .table-scroll table.custom-workbook-table td:first-child{position:sticky;left:0;z-index:2;min-width:230px!important;max-width:270px!important;background:var(--surface)!important}
+.test-management .table-scroll table.custom-workbook-table thead th{position:sticky;top:0;z-index:3;background:var(--surface-soft)!important;line-height:1.35}
+.test-management .table-scroll table.custom-workbook-table thead th:first-child{z-index:4}
+.test-management .table-scroll table.custom-workbook-table th:last-child,.test-management .table-scroll table.custom-workbook-table td:last-child{min-width:250px!important;max-width:290px!important}
+.test-management .table-scroll table.custom-workbook-table td>input,.test-management .table-scroll table.custom-workbook-table td>select,.test-management .table-scroll table.custom-workbook-table td>textarea{box-sizing:border-box;width:100%;min-width:170px;max-width:100%;min-height:40px;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;line-height:1.5}
+.test-management .table-scroll table.custom-workbook-table td>textarea{min-height:78px;resize:vertical;white-space:pre-wrap}
+.test-management .table-scroll table.custom-workbook-table .test-record{min-width:0;overflow-wrap:anywhere}
+.test-management .table-scroll table.custom-workbook-table .test-row-actions{min-width:220px}
+@media(max-width:650px){.custom-test-workbook-selectors{grid-template-columns:1fr}.test-management .table-scroll table.custom-workbook-table th,.test-management .table-scroll table.custom-workbook-table td{min-width:175px!important;padding:9px 8px!important}.test-management .table-scroll table.custom-workbook-table th:first-child,.test-management .table-scroll table.custom-workbook-table td:first-child{min-width:200px!important}}
 .test-case-board .custom-field-remove{display:inline-grid;place-items:center;margin-left:7px;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .test-case-board .table-scroll td>input,.test-case-board .table-scroll td>select{min-width:110px;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
 .custom-source-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
