@@ -36,6 +36,13 @@ const iconFor=(value:string)=>{
   if(key==='high')return ArrowUp;
   if(key==='medium')return Minus;
   if(key==='low')return ArrowDown;
+  if(key==='investigating')return Eye;
+  if(key==='recovery-in-progress')return RotateCcw;
+  if(key==='partially-recovered')return CircleDashed;
+  if(key==='disputed')return CircleAlert;
+  if(key==='recovered')return BadgeCheck;
+  if(key==='written-off')return Archive;
+  if(key==='not-recoverable')return Ban;
   if(['in-review','review','under-review'].includes(key))return Eye;
   if(['in-development','development','in-progress','working'].includes(key))return key==='in-progress'||key==='working'?LoaderCircle:Code2;
   if(['in-testing','testing','retesting','retest'].includes(key))return key.includes('retest')?RotateCcw:FlaskConical;

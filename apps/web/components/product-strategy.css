@@ -33,3 +33,13 @@
 .strategy-stat:focus-visible{outline:3px solid color-mix(in srgb,var(--button,#087c59) 42%,white);outline-offset:3px}
 .roadmap-total{display:inline-flex;align-items:center;justify-content:center;width:max-content;min-width:0;min-height:0;height:auto;aspect-ratio:auto;align-self:flex-start;white-space:nowrap;line-height:1.2}
 .roadmap-total:before{content:"";width:7px;height:7px;flex:0 0 7px;margin-right:6px;border-radius:50%;background:currentColor;opacity:.75}
+.strategy-shell{max-width:none;margin:18px clamp(14px,2vw,30px) 30px;padding:clamp(18px,2.4vw,34px);border:1px solid var(--line,#dce4e8);border-radius:20px;background:color-mix(in srgb,var(--surface,#fff) 76%,var(--bg,#f7f9f6));box-shadow:0 8px 26px color-mix(in srgb,var(--ink,#17242b) 4%,transparent)}
+@media(max-width:580px){.strategy-shell{margin:10px 8px 20px;padding:13px;border-radius:14px}}
+.strategy-shell{border-color:#cbd8df;background:color-mix(in srgb,var(--surface,#fff) 88%,#e2edf2);box-shadow:0 10px 30px color-mix(in srgb,#294354 8%,transparent)}
+[data-theme="dark"] .strategy-shell{background:var(--surface);border-color:var(--line);box-shadow:0 10px 30px #0003}
+
+/* Match the shared module header rhythm used by Requirements and Test Management. */
+.strategy-heading{min-height:142px;padding:clamp(20px,2.5vw,32px);border-color:#cbd8df;background:linear-gradient(115deg,color-mix(in srgb,var(--surface,#fff) 91%,#e2edf2),var(--surface,#fff));box-shadow:0 8px 24px color-mix(in srgb,#294354 6%,transparent)}
+.strategy-heading>div{min-width:0}.strategy-heading h1{font-size:clamp(27px,3vw,38px);line-height:1.12;letter-spacing:-.045em}.strategy-heading p{max-width:700px;line-height:1.55}
+[data-theme="dark"] .strategy-heading{background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 92%,#253744),var(--surface));border-color:var(--line);box-shadow:0 8px 24px #0003}
+@media(max-width:650px){.strategy-heading{min-height:0;padding:18px 16px;border-radius:14px}.strategy-heading h1{font-size:25px}}

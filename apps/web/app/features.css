@@ -203,3 +203,21 @@
 .project-team-panel .icon-button{flex:0 0 auto}
 @media(max-width:700px){.version-snapshot-grid{grid-template-columns:minmax(0,1fr)}.project-team-panel .section-title{align-items:flex-start}}
 .request-approval-progress{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--ink)}.request-approval-progress h3{margin:0 0 10px;font-size:14px}.request-approval-progress>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.request-approval-progress article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}.request-approval-progress article strong{font-size:11px}.request-approval-progress article span{grid-column:1;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.request-approval-progress article .status{grid-column:2;grid-row:1/3}@media(max-width:560px){.request-approval-progress>div{grid-template-columns:1fr}}
+
+/* Keep Test Management and Requirements headers aligned with the workspace header system. */
+.test-management>.test-intro,.lifecycle-board>.test-intro{align-items:center;min-width:0;padding:clamp(18px,2.2vw,28px);border:1px solid #cbd8df;border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 91%,#e2edf2),var(--surface));box-shadow:0 8px 24px color-mix(in srgb,#294354 6%,transparent)}
+.test-management>.test-intro>div:first-child,.lifecycle-board>.test-intro>div:first-child{min-width:0}
+.test-management>.test-intro h2,.lifecycle-board>.test-intro h2{font-size:clamp(26px,2.8vw,36px);line-height:1.12;letter-spacing:-.045em}
+.test-management>.test-intro p,.lifecycle-board>.test-intro p{max-width:680px;line-height:1.55}
+.test-management>.test-intro .test-board-actions{justify-content:flex-end;gap:9px;min-width:0}
+.test-management>.test-intro .test-board-actions>button{min-height:42px;white-space:nowrap}
+[data-theme="dark"] .test-management>.test-intro,[data-theme="dark"] .lifecycle-board>.test-intro{background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 92%,#253744),var(--surface));border-color:var(--line);box-shadow:0 8px 24px #0003}
+@media(max-width:850px){.test-management>.test-intro,.lifecycle-board>.test-intro{align-items:flex-start;flex-wrap:wrap}.test-management>.test-intro .test-board-actions{justify-content:flex-start}}
+
+/* Light, label-friendly button treatments across module action groups. */
+.test-management>.test-intro .test-board-actions>button{transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
+.test-management>.test-intro .test-board-actions>button:nth-of-type(-n+3){background:color-mix(in srgb,var(--blue,#1b6fb4) 6%,var(--surface));border-color:color-mix(in srgb,var(--blue,#1b6fb4) 16%,var(--line));color:var(--muted)}
+.test-management>.test-intro .test-board-actions>button:nth-of-type(4){background:color-mix(in srgb,var(--green) 5%,var(--surface));border-color:color-mix(in srgb,var(--green) 18%,var(--line))}
+.test-management>.test-intro .test-board-actions>button:nth-of-type(5){background:color-mix(in srgb,var(--green) 9%,var(--surface));border-color:color-mix(in srgb,var(--green) 23%,var(--line));color:var(--green)}
+.test-management>.test-intro .test-board-actions>button:hover{transform:translateY(-1px);box-shadow:0 5px 14px color-mix(in srgb,var(--ink) 8%,transparent)}
+.test-management>.test-intro .test-board-actions>button:nth-of-type(-n+3):hover{background:color-mix(in srgb,var(--blue,#1b6fb4) 12%,var(--surface));border-color:color-mix(in srgb,var(--blue,#1b6fb4) 30%,var(--line))}

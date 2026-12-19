@@ -143,7 +143,7 @@ const rtmChecks: PageCheck[] = [
   ['RTM search is available', async (page: Page) => {
     const l = rtmLocators(page);
     await page.getByRole('combobox', { name: 'Project RTM documents' }).selectOption({ index: 1 });
-    await expect(page.getByPlaceholder(/Search requirements, test cases or custom fields/i)).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Search RTM rows' })).toBeVisible();
   }],
   ['RTM table stays within its scroll container', async (page: Page) => {
     const l = rtmLocators(page);

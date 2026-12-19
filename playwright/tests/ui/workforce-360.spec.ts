@@ -40,8 +40,8 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await page.getByLabel('Details / notes').fill('Keep task context with the personal item.');
     await page.getByRole('button', { name: 'Add task' }).click();
 
-    await expect(page.getByLabel('Note text')).toBeVisible();
-    await page.getByLabel('Note text').fill('First progress note.');
+    await expect(page.getByRole('textbox', { name: 'Note text' })).toBeVisible();
+    await page.getByRole('textbox', { name: 'Note text' }).fill('First progress note.');
     await page.locator('.todo-attach input').setInputFiles({ name: 'screenshot.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/SscAAAAASUVORK5CYII=', 'base64') });
     await expect(page.locator('.todo-staged-files')).toContainText('screenshot.png');
     await page.getByRole('button', { name: 'Post note' }).click();
@@ -49,7 +49,7 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await expect(page.locator('.todo-message-list img[alt="screenshot.png"]')).toBeVisible();
 
     await page.getByLabel('Update type').selectOption('Comment');
-    await page.getByLabel('Comment text').fill('Comment with task context.');
+    await page.getByRole('textbox', { name: 'Comment text' }).fill('Comment with task context.');
     await page.getByRole('button', { name: 'Post comment' }).click();
     await expect(page.locator('.todo-message-list')).toContainText('Comment with task context.');
     await page.getByRole('button', { name: 'Change status for My Work notes and files flow' }).click();
@@ -70,7 +70,7 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await page.getByLabel('To-do').fill('Send and restore workflow');
     await page.getByLabel('Details / notes').fill('Keep the original request details.');
     await page.getByRole('button', { name: 'Add task' }).click();
-    await page.getByLabel('Note text').fill('Carry this note into the assigned task.');
+    await page.getByRole('textbox', { name: 'Note text' }).fill('Carry this note into the assigned task.');
     await page.getByRole('button', { name: 'Post note' }).click();
     await page.getByRole('button', { name: 'Send task' }).click();
 
@@ -134,10 +134,11 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await page.getByRole('listbox', { name: 'Filter tasks by status options' }).getByRole('option', { name: 'All statuses' }).click();
     await page.getByRole('button', { name: /New task/ }).click();
     await page.getByLabel('Task title').fill('WF UI verification task');
-    await page.getByLabel('Description').fill('Created by the WorkForce UI regression.');
+    await page.getByRole('textbox', { name: 'Task description' }).fill('Created by the WorkForce UI regression.');
     await page.getByRole('checkbox', { name: /Playwright Admin/ }).check();
     await page.getByRole('checkbox', { name: /Workforce Reviewer/ }).check();
-    await page.locator('.wf-form select').first().selectOption({ label: 'QA' });
+    await page.getByRole('button', { name: 'Team', exact: true }).click();
+    await page.getByRole('listbox', { name: 'Team options' }).getByRole('option', { name: 'QA' }).click();
     await page.getByLabel('Due date').fill('2026-12-15');
     await page.getByLabel('Estimated hours').fill('6');
     const priorityMenu = page.getByRole('button', { name: 'Priority' });
@@ -167,7 +168,7 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await expect(page.locator('.wf-evidence-thumb img')).toBeVisible();
     await page.getByRole('button', { name: 'Status', exact: true }).click();
     await page.getByRole('listbox', { name: 'Status options' }).getByRole('option', { name: 'In Progress' }).click();
-    await page.getByPlaceholder('Write a comment…').fill('The shared task is underway.');
+    await page.getByRole('textbox', { name: 'Comment' }).fill('The shared task is underway.');
     await page.getByLabel('Attach comment files').setInputFiles({ name: 'comment-proof.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/SscAAAAASUVORK5CYII=', 'base64') });
     await page.getByRole('button', { name: 'Send comment' }).click();
     const discussionCard = page.locator('.wf-comment-card').filter({ hasText: 'The shared task is underway.' });
@@ -188,10 +189,10 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await expect(discussionCard).toBeVisible();
     await expect(commentActivity).toBeVisible();
     await discussionCard.getByRole('button', { name: 'Edit comment by Playwright Admin' }).click();
-    await page.getByPlaceholder('Write a comment…').fill('The shared task is underway and reviewed.');
+    await page.getByRole('textbox', { name: 'Comment' }).fill('The shared task is underway and reviewed.');
     await page.getByRole('button', { name: 'Save comment' }).click();
     await expect(page.locator('.wf-comment-card').filter({ hasText: 'The shared task is underway and reviewed.' })).toBeVisible();
-    await page.getByPlaceholder('Write a comment…').fill('Remove this comment');
+    await page.getByRole('textbox', { name: 'Comment' }).fill('Remove this comment');
     await page.getByRole('button', { name: 'Send comment' }).click();
     const removableComment = page.locator('.wf-comment-card').filter({ hasText: 'Remove this comment' });
     await expect(removableComment).toBeVisible();
@@ -292,7 +293,7 @@ test.describe('@ui @e2e WorkForce 360', () => {
     await page.getByRole('button', { name: 'Timeline', exact: true }).click();
     await expect(page.getByText('WF planner activity check')).toBeVisible();
     await page.locator('.wf-timeline > button').filter({ hasText: 'WF planner activity check' }).click();
-    await page.getByPlaceholder('Write a comment…').fill('Planner activity comment');
+    await page.getByRole('textbox', { name: 'Comment' }).fill('Planner activity comment');
     await page.getByRole('button', { name: 'Send comment' }).click();
     await expect(page.locator('.wf-comments')).toContainText('Planner activity comment');
     await page.locator('.wf-detail .wf-close').click();

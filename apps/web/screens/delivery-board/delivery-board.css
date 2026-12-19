@@ -152,3 +152,104 @@
 .delivery-tabs button.active{background:var(--surface,#fff);border-color:var(--db-line);border-bottom-color:var(--db-line);color:var(--db-brand);box-shadow:0 1px 3px #17342b0d}
 .delivery-tabs button:focus-visible{outline:3px solid color-mix(in srgb,var(--db-brand) 34%,transparent);outline-offset:2px}
 @media(max-width:720px){.delivery-tabs{width:100%;overflow-x:auto}.delivery-tabs button{flex:1 0 auto;justify-content:center}}
+
+/* Status and open action are one outlined control, with the arrow contained. */
+.delivery-list-status{gap:0;padding:3px;border:1px solid var(--db-line);border-radius:10px;background:var(--surface,#fff)}
+.delivery-list-status .delivery-icon-select{min-width:0;z-index:1}
+.delivery-list-status .delivery-icon-select-trigger{min-height:32px;padding:5px 8px;border:0;border-radius:6px;background:transparent}
+.delivery-list-status .delivery-icon-select-trigger:hover{background:var(--db-soft)}
+.delivery-list-status .delivery-open-issue{flex:0 0 28px;width:28px;height:30px;border:0;border-left:1px solid var(--db-line);border-radius:0;background:transparent}
+.delivery-list-status .delivery-open-issue:hover{border-color:var(--db-line);background:var(--accent-soft,#edf5f1);transform:none}
+.delivery-list>article>.delivery-type{width:132px;max-width:132px;min-height:34px;justify-content:flex-start;white-space:nowrap;flex-wrap:nowrap}
+.delivery-type-fields .delivery-form-grid>div:has(.rtm-rich-wrap){display:grid;gap:5px;color:#33434a;font-size:11px;font-weight:750;min-width:0}
+.delivery-page{margin:18px clamp(14px,2vw,30px) 30px;padding:clamp(18px,2.2vw,32px);border:1px solid var(--db-line);border-radius:18px;background:color-mix(in srgb,var(--surface,#fff) 78%,var(--bg,#f7f9f6));box-shadow:0 8px 26px color-mix(in srgb,var(--db-ink) 4%,transparent)}
+@media(max-width:720px){.delivery-page{margin:10px 8px 20px;padding:14px 12px;border-radius:14px}}
+
+/* Constrain the status selector and open action to the row's status column. */
+.delivery-list>article{min-width:0}
+.delivery-list-status{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.delivery-list-status .delivery-icon-select{flex:1 1 0;width:0;max-width:100%;min-width:0}
+.delivery-list-status .delivery-icon-select-trigger{width:100%;min-width:0;box-sizing:border-box}
+.delivery-list-status .delivery-open-issue{flex:0 0 30px;width:30px;min-width:30px;max-width:30px;box-sizing:border-box}
+.delivery-list-status .delivery-icon-select-menu{z-index:1400}
+.delivery-list>article>.delivery-type{box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+.delivery-team-select{position:relative;display:block;min-width:0}
+.delivery-team-select>svg{position:absolute;left:12px;top:50%;z-index:1;transform:translateY(-50%);color:var(--db-brand);pointer-events:none}
+.delivery-type-fields .delivery-team-select select{padding-left:38px}
+[data-theme="dark"] .delivery-team-select>svg{color:var(--green)}
+/* The action belongs to the status control; keep the row within its list card. */
+.delivery-list{width:100%;max-width:100%;min-width:0}
+.delivery-list>article{width:100%;max-width:100%;min-width:0;grid-template-columns:24px 118px minmax(140px,1fr) 84px minmax(100px,145px) minmax(185px,225px);gap:clamp(5px,.8vw,10px);overflow:hidden}
+.delivery-list-status{width:100%;min-width:0;padding:2px;border:1px solid var(--db-line);border-radius:9px;background:var(--surface,#fff)}
+.delivery-list-status .delivery-icon-select{flex:1 1 0;width:0;min-width:0}
+.delivery-list-status .delivery-open-issue{display:grid;place-items:center;flex:0 0 27px;width:27px;height:29px;min-width:27px;margin-left:2px;padding:0;border:0;border-radius:6px;background:color-mix(in srgb,var(--db-brand) 7%,var(--surface,#fff));color:var(--db-brand)}
+.delivery-list-status .delivery-open-issue:hover{background:color-mix(in srgb,var(--db-brand) 14%,var(--surface,#fff))}
+@media(max-width:900px){.delivery-list{overflow-x:auto}.delivery-list>article{width:900px;max-width:none;min-width:900px}}
+@media(max-width:720px){.delivery-list>article{width:900px;max-width:none;min-width:900px;grid-template-columns:24px 112px minmax(220px,1fr) 82px 145px minmax(210px,235px)}.delivery-list-status{grid-column:auto}.delivery-list-status .delivery-icon-select{flex:1 1 0}}
+
+/* Keep work-item badges inside their own grid track so Bug / Issue and Story
+   never collide with the issue key or title. */
+.delivery-list>article{grid-template-columns:24px 118px minmax(160px,1fr) 84px minmax(100px,145px) minmax(185px,225px)}
+.delivery-list>article>.delivery-type{display:inline-flex;width:100%;max-width:100%;min-width:0;min-height:34px;box-sizing:border-box;justify-content:flex-start;gap:5px;padding-inline:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
+.delivery-list>article>.delivery-type svg{flex:0 0 auto;width:13px;height:13px}
+.delivery-list>article>.delivery-type>*{min-width:0}
+.delivery-page{border-color:#cbd8df;background:color-mix(in srgb,var(--surface,#fff) 88%,#e2edf2);box-shadow:0 10px 30px color-mix(in srgb,#294354 8%,transparent)}
+[data-theme="dark"] .delivery-page{background:var(--surface);border-color:var(--line);box-shadow:0 10px 30px #0003}
+
+/* Prevent planning fields from stretching vertically beside rich text editors. */
+.delivery-type-fields{align-items:start}
+.delivery-type-fields>label,.delivery-type-fields>.delivery-editor-field,.delivery-type-fields>div:has(.rtm-rich-wrap){align-self:start;align-content:start;min-width:0}
+.delivery-type-fields>label{grid-auto-rows:max-content}
+.delivery-team-select{position:relative;display:flex;align-items:center;gap:7px;min-width:0;min-height:40px;padding:0 0 0 11px;border:1px solid var(--db-line);border-radius:8px;background:var(--surface,#fff);transition:border-color .15s,box-shadow .15s}
+.delivery-team-select:focus-within{border-color:var(--db-brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--db-brand) 18%,transparent)}
+.delivery-team-select>svg{position:static;display:block;flex:0 0 17px;width:17px;height:17px;transform:none;color:var(--db-brand);pointer-events:none}
+.delivery-type-fields .delivery-team-select select{flex:1 1 auto;width:0;min-width:0;min-height:38px;margin:0;padding:8px 10px 8px 0;border:0!important;border-radius:7px;background:transparent!important;box-shadow:none;color:var(--db-ink)}
+[data-theme="dark"] .delivery-team-select{background:var(--surface-soft);border-color:var(--line)}
+.delivery-bug-fields>div.delivery-editor-field:first-of-type,.delivery-bug-fields>.delivery-form-grid{grid-column:1/-1}
+.delivery-bug-fields>.delivery-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.delivery-bug-fields>.delivery-form-grid>div:has(.rtm-rich-wrap),.delivery-bug-fields>.delivery-form-grid>label{align-self:start;min-width:0}
+.delivery-bug-fields .rtm-rich-toolbar{width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:3px;padding:4px}
+.delivery-bug-fields .rtm-rich-toolbar button{flex:0 0 28px;width:28px;height:28px}
+.delivery-bug-fields .rtm-rich-divider{margin-inline:1px}
+.delivery-bug-fields .rtm-rich-size-control{flex:0 1 108px;min-width:88px;margin-left:auto}
+.delivery-bug-fields .rtm-rich-size-control select{min-width:0}
+@media(max-width:720px){.delivery-bug-fields>.delivery-form-grid{grid-template-columns:minmax(0,1fr)}.delivery-bug-fields>.delivery-form-grid>label{grid-column:auto}}
+
+/* Match the other workspace modules with a contained, responsive header panel. */
+.delivery-page>header.delivery-header{align-items:center;gap:20px;margin:0 0 22px!important;padding:clamp(18px,2.4vw,30px)!important;border:1px solid #cbd8df!important;border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--surface,#fff) 91%,#e2edf2),var(--surface,#fff))!important;box-shadow:0 8px 24px color-mix(in srgb,#294354 6%,transparent)!important}
+.delivery-header>div:first-child{min-width:0}.delivery-header h1{font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-.045em}.delivery-header p{max-width:690px;line-height:1.55}.delivery-header-actions{justify-content:flex-end;flex-wrap:wrap}
+[data-theme="dark"] .delivery-page>header.delivery-header{background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 92%,#253744),var(--surface))!important;border-color:var(--line)!important;box-shadow:0 8px 24px #0003!important}
+@media(max-width:720px){.delivery-page>header.delivery-header{align-items:flex-start;padding:17px 15px!important;border-radius:14px}.delivery-header-actions{justify-content:flex-start}}
+
+/* Keep the font-size picker compact and vertically centered in bug-result toolbars. */
+.delivery-bug-fields .rtm-rich-toolbar{display:flex;align-items:center;flex-wrap:nowrap;min-height:42px;overflow:hidden}
+.delivery-bug-fields .rtm-rich-toolbar .rtm-rich-size-control{display:flex!important;align-items:center;justify-content:center;gap:4px;flex:0 0 112px!important;width:112px!important;min-width:112px!important;height:32px!important;min-height:32px!important;max-height:32px!important;margin:0 0 0 auto!important;padding:0 7px!important;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.delivery-bug-fields .rtm-rich-toolbar .rtm-rich-size-control>svg{flex:0 0 15px;width:15px;height:15px}
+.delivery-bug-fields .rtm-rich-toolbar .rtm-rich-size-control select{display:block;flex:1 1 auto;width:0!important;min-width:0!important;height:26px!important;min-height:26px!important;margin:0!important;padding:0 15px 0 0!important;box-sizing:border-box;font-size:11px!important;line-height:1.2}
+@media(max-width:520px){.delivery-bug-fields .rtm-rich-toolbar{flex-wrap:wrap}.delivery-bug-fields .rtm-rich-toolbar .rtm-rich-size-control{margin-left:auto!important}}
+
+/* Turn the workspace totals into a clear, navigable delivery hub. */
+.delivery-context{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.6fr);align-items:center;gap:22px;padding:17px 19px;border-color:#cfe3da;background:linear-gradient(120deg,#edf6f2,#f7faf9);box-shadow:0 5px 18px #184b3510}
+.delivery-context-summary{display:flex;align-items:center;gap:12px;min-width:0}.delivery-context-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #d1e5dc;border-radius:12px;background:white;color:var(--db-brand)}
+.delivery-context-summary>div{display:grid;gap:5px;min-width:0}.delivery-context-summary strong{font-size:14px;letter-spacing:-.01em}.delivery-context-summary>div>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:11px;line-height:1.5;color:var(--db-muted)}.delivery-context-summary i{width:3px;height:3px;border-radius:50%;background:#9caaa5}
+.delivery-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;min-width:0}.delivery-shortcuts button{display:flex;align-items:center;gap:7px;min-width:0;min-height:51px;padding:7px;border:1px solid #dce9e3;border-radius:10px;background:color-mix(in srgb,var(--surface,#fff) 90%,#e5f2ec);text-align:left;transition:transform .16s,border-color .16s,box-shadow .16s}.delivery-shortcuts button:hover{transform:translateY(-2px);border-color:#a9cdbb;background:white;box-shadow:0 7px 18px #164a3414}.delivery-shortcut-icon{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:8px;background:#eaf4ef;color:var(--db-brand)}.delivery-shortcut-copy{display:grid;gap:3px;min-width:0;flex:1}.delivery-shortcut-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--db-ink);font-size:10px}.delivery-shortcut-copy small{color:var(--db-muted);font-size:9px;white-space:nowrap}.delivery-shortcuts button>svg:last-child{flex:0 0 auto;color:var(--db-brand)}
+[data-theme="dark"] .delivery-context{background:linear-gradient(120deg,color-mix(in srgb,var(--surface) 90%,#244938),var(--surface));border-color:var(--line)}[data-theme="dark"] .delivery-context-mark,[data-theme="dark"] .delivery-shortcuts button{background:var(--surface-soft);border-color:var(--line)}[data-theme="dark"] .delivery-shortcut-icon{background:color-mix(in srgb,var(--green) 15%,var(--surface));color:var(--green)}
+@media(max-width:1180px){.delivery-context{grid-template-columns:1fr}.delivery-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){.delivery-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.delivery-shortcuts button:last-child{grid-column:span 2}}
+@media(max-width:420px){.delivery-context{padding:13px}.delivery-shortcuts{grid-template-columns:1fr}.delivery-shortcuts button:last-child{grid-column:auto}}
+
+/* Give the workspace summary its own row so shortcut labels and arrows never collide. */
+.delivery-context{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:13px;padding:18px 20px}
+.delivery-context-summary{align-items:center}
+.delivery-context-mark{flex-basis:46px;width:46px;height:46px}
+.delivery-context-summary strong{font-size:16px}
+.delivery-context-summary>div>span{font-size:13px;line-height:1.55}
+.delivery-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.delivery-shortcuts button{min-height:62px;gap:9px;padding:9px 10px}
+.delivery-shortcut-icon{flex-basis:34px;width:34px;height:34px}
+.delivery-shortcut-copy b{white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;line-height:1.25}
+.delivery-shortcut-copy small{font-size:10px}
+.delivery-shortcuts button>svg:last-child{flex:0 0 16px;margin-left:auto}
+@media(max-width:980px){.delivery-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.delivery-context{padding:14px}.delivery-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.delivery-shortcuts button:last-child{grid-column:auto}}
+@media(max-width:420px){.delivery-shortcuts{grid-template-columns:1fr}}

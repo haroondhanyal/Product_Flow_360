@@ -87,3 +87,31 @@
 .auth-form .remember-me{margin:11px 0 16px}.auth-form .primary{min-height:48px;border-radius:10px;box-shadow:0 8px 18px color-mix(in srgb,var(--green) 22%,transparent)}
 @media(max-width:650px){.overview-flow-title{align-items:stretch}.overview-flow-title .project-scope-picker{align-items:flex-start;flex-direction:column;gap:6px}.overview-project-select{width:100%;min-width:0}.project-filter{max-width:none;flex-basis:100%}.lifecycle{grid-template-columns:1fr 1fr;gap:5px;padding:7px}.lifecycle .stage{padding:12px 10px;border-right:0;border-bottom:1px solid var(--line)}.stage-open-hint{opacity:1}.enterprise-command>.copilot-chat{min-height:560px}.assistant-chat-modal{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.assistant-chat-modal .assistant-prompt-grid{grid-template-columns:1fr}.auth-panel{padding:25px 21px;border-radius:17px}.auth-brand{margin-bottom:28px}.auth-copy h1{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.copilot-chat:before,.copilot-mark:after,.main>header .copilot-launcher.inline{animation:none}}
+
+/* Give Overview and Change requests a light bordered workspace canvas. */
+.main>main:has(>.page-heading){max-width:min(1650px,calc(100% - 36px));margin:18px auto 30px;padding:clamp(20px,2.5vw,36px);border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 78%,var(--bg));box-shadow:0 8px 26px color-mix(in srgb,var(--ink) 4%,transparent)}
+@media(max-width:700px){.main>main:has(>.page-heading){max-width:calc(100% - 16px);margin:10px auto 20px;padding:16px 12px;border-radius:14px}}
+.main>main:has(>.page-heading){border-color:#cbd8df;background:color-mix(in srgb,var(--surface) 88%,#e2edf2);box-shadow:0 10px 30px color-mix(in srgb,#294354 8%,transparent)}
+[data-theme="dark"] .main>main:has(>.page-heading){background:var(--surface);border-color:var(--line);box-shadow:0 10px 30px #0003}
+
+/* Give the primary dashboard headers the same contained module-header treatment
+   used by Requirements and Test Management. */
+.page-heading{align-items:center;min-width:0;padding:clamp(18px,2.4vw,30px);border:1px solid #cbd8df;border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 91%,#e2edf2),var(--surface));box-shadow:0 8px 24px color-mix(in srgb,#294354 6%,transparent)}
+.page-heading>div:first-child{min-width:0}
+.page-heading h1{font-size:clamp(27px,3vw,38px);line-height:1.12;letter-spacing:-.045em}
+.page-heading .eyebrow{display:block;margin-bottom:8px}
+.page-heading p{max-width:650px;line-height:1.55}
+.page-heading-actions{align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;min-width:0}
+.page-heading-actions>.primary,.page-heading-actions>.text-button{min-height:44px}
+[data-theme="dark"] .page-heading{background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 92%,#253744),var(--surface));border-color:var(--line);box-shadow:0 8px 24px #0003}
+@media(max-width:800px){.page-heading{align-items:flex-start;flex-wrap:wrap}.page-heading-actions{justify-content:flex-start}}
+@media(max-width:650px){.page-heading{padding:17px 15px;border-radius:14px}.page-heading h1{font-size:25px}.page-heading-actions{width:100%}}
+.request-capture-form .request-rich-field,.request-editor-form .request-rich-field{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.request-capture-form .request-rich-field .rtm-rich-toolbar,.request-editor-form .request-rich-field .rtm-rich-toolbar,.request-rich-field .rtm-rich-editor{width:100%;box-sizing:border-box}
+.request-rich-field .rtm-rich-editor{min-height:110px}
+.request-description .rich-text-display{overflow-wrap:anywhere;font-size:12px;line-height:1.6}
+.rfc-impact-grid>label.request-rich-field{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+.rfc-impact-grid .request-rich-field .rtm-rich-toolbar,.rfc-impact-grid .request-rich-field .rtm-rich-editor{width:100%;min-width:0;box-sizing:border-box}
+.rfc-impact-grid .request-rich-field .rtm-rich-editor{min-height:92px}
+.rfc-impact-grid .rtm-rich-toolbar{flex-wrap:wrap;gap:5px;padding:7px}
+.rfc-impact-grid .rtm-rich-size-control{margin-left:auto;max-width:140px}

@@ -126,14 +126,6 @@ for (const [file, name] of screens) {
       await firstRow.getByRole('combobox', { name: 'Trace status' }).click();
       await captureScreenshot({ path: resolve(output, '57-rtm-status-icons.png'), animations: 'disabled' });
       await page.keyboard.press('Escape');
-      await page.getByLabel('Import RTM CSV or Excel workbook').setInputFiles({ name: 'ProductFlow-fields-example.csv', mimeType: 'text/csv', buffer: Buffer.from('RFC,Status,FS Section Reference,Corporate Website FS,FF Website FS,SL-FS\nRFC-21247,Covered,Section 2,Book your own number is available on Internet and Telephone,Order Now supports book your number,N-A\n') });
-      const reports = page.getByLabel('Project RTM documents');
-      const importedReport = await reports.locator('option').filter({ hasText: 'ProductFlow-fields-example' }).getAttribute('value');
-      await reports.selectOption(importedReport);
-      await page.getByRole('button', { name: /Hide fields/ }).waitFor();
-      await captureScreenshot({ path: resolve(output, '58-rtm-fields-shown.png'), fullPage: true, animations: 'disabled' });
-      await page.getByRole('button', { name: /Hide fields/ }).click();
-      await captureScreenshot({ path: resolve(output, '59-rtm-fields-hidden.png'), fullPage: true, animations: 'disabled' });
     }
   }
   if (name === 'Overview') {
@@ -176,7 +168,7 @@ await page.getByLabel('Details / notes').fill('Review milestones, open risks, ow
 await page.getByRole('button', { name: 'Add task' }).click();
 const sampleTodo = page.locator('.personal-todo').filter({ hasText: 'Prepare weekly delivery review' });
 const todoMessages = sampleTodo.locator('.todo-message-form');
-await todoMessages.getByLabel('Note text').fill('Collect status updates and confirm the next release checkpoint.');
+await todoMessages.getByRole('textbox', { name: 'Note text' }).fill('Collect status updates and confirm the next release checkpoint.');
 await todoMessages.locator('.todo-attach input').setInputFiles({ name: 'review-checklist.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/SscAAAAAScSgAAABl0RVh0Q29tbWVudABDcmVhdGVkIHdpdGggR0lNUFeBDhcAAAAASUVORK5CYII=', 'base64') });
 await todoMessages.getByRole('button', { name: 'Post note' }).click();
 await page.evaluate(() => window.scrollTo(0, 0));
@@ -193,6 +185,10 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(150);
 await captureScreenshot({ path: resolve(output, '29-my-work.png'), fullPage: true, animations: 'disabled' });
 await captureScreenshot({ path: resolve(output, '35-my-work-overview.png'), fullPage: true, animations: 'disabled' });
+await page.locator('.workforce-mywork-card').scrollIntoViewIfNeeded();
+await page.locator('.workforce-mywork-card .personal-work-filters button').filter({ hasText: /^History$/ }).click();
+await page.locator('.workforce-history-range input[type=date]').first().waitFor();
+await page.locator('.workforce-mywork-card').screenshot({ path: resolve(output, '60-workforce-history-date-range.png'), animations: 'disabled' });
 
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Overview' }).click();
 await page.setViewportSize({ width: 390, height: 844 });
@@ -216,6 +212,12 @@ if (headerOverlap) throw new Error(`Tablet header controls overlap: ${JSON.strin
 if (headerRects['.global-workspace-picker'].width < 220) throw new Error(`Tablet workspace selector is too narrow: ${JSON.stringify(headerRects)}`);
 await captureScreenshot({ path: resolve(output, '26-tablet-header.png'), animations: 'disabled' });
 await page.setViewportSize({ width: 1600, height: 1100 });
+await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Delivery Board' }).click();
+await page.getByRole('heading', { name: 'Delivery Board', exact: true }).waitFor();
+await page.waitForTimeout(250);
+await captureScreenshot({ path: resolve(output, '49-delivery-board.png'), fullPage: true, animations: 'disabled' });
+const boardCard = page.locator('.delivery-issue-card').first();
+if (await boardCard.count()) { await boardCard.click(); await page.locator('.delivery-drawer').waitFor(); await page.locator('.delivery-drawer').screenshot({ path: resolve(output, '50-delivery-issue-detail.png'), animations: 'disabled' }); await page.locator('.delivery-drawer>header>button').last().click(); }
 await page.locator('.sidebar nav button.nav-item').filter({ hasText: 'Billing validation' }).click();
 await page.getByRole('button', { name: /New billing check/i }).click();
 await page.locator('.test-editor.feature-form').screenshot({ path: resolve(output, '27-billing-form.png'), animations: 'disabled' });
@@ -271,6 +273,8 @@ await captureScreenshot({ path: resolve(output, '23-lifecycle-status-options.png
 await page.getByRole('button', { name: 'Close editor' }).click();
 await page.getByRole('button', { name: 'New request' }).click();
 await captureScreenshot({ path: resolve(output, '24-new-request-form.png'), animations: 'disabled' });
+await page.locator('.request-capture-form .rfc-impact-grid').scrollIntoViewIfNeeded();
+await captureScreenshot({ path: resolve(output, '61-change-request-impact-formatting.png'), animations: 'disabled' });
 await page.getByRole('combobox', { name: 'Priority' }).click();
 await captureScreenshot({ path: resolve(output, '25-priority-options.png'), animations: 'disabled' });
 await page.goto(`${baseURL}/reports/allure/overview.html`);

@@ -65,12 +65,12 @@ test.describe('@ui @rtm @regression RTM management', () => {
     await page.getByRole('button',{name:'Add field',exact:true}).click();
     await page.locator('.rtm-table tbody tr textarea[placeholder="Release Wave"]').first().fill('Wave 1');
     await page.getByRole('button',{name:'Add test case',exact:true}).click();
-    const hideFields=page.getByRole('button',{name:/Hide fields/});
+    const hideFields=page.getByRole('button',{name:/Hide ProductFlow fields/});
     await expect(hideFields).toHaveAttribute('aria-pressed','true');
     await expect(hideFields).toHaveClass(/is-shown/);
     await expect(page.getByRole('columnheader',{name:'Trace status',exact:true})).toBeVisible();
     await hideFields.click();
-    const showFields=page.getByRole('button',{name:/Show fields/});
+    const showFields=page.getByRole('button',{name:/Show ProductFlow fields/});
     await expect(showFields).toHaveAttribute('aria-pressed','false');
     await expect(showFields).toHaveClass(/is-hidden/);
     await expect(page.getByRole('columnheader',{name:'Trace status',exact:true})).toHaveCount(0);
