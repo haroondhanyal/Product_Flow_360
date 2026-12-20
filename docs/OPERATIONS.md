@@ -1,6 +1,6 @@
 # Local API operations
 
-These commands operate only on the standalone NestJS API JSON file. The web application continues to store its product data in browser storage; these backups do not include browser-local records, browser IndexedDB attachments, or the separate project-invitation store.
+The backup and restore commands in this guide operate only on the standalone NestJS API JSON development file. When `DATABASE_URL` is configured, the API uses Prisma/PostgreSQL instead; use provider-managed backups and a tested PostgreSQL restore process for that environment. The web application continues to store its product data in browser storage; neither API backup method includes browser-local records, browser IndexedDB attachments, or the separate project-invitation store.
 
 ## Create a backup
 

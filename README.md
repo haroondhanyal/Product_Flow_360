@@ -4,7 +4,7 @@
 
 <p align="center"><strong>One workspace for product delivery, quality, evidence, and release decisions.</strong></p>
 
-ProductFlow 360 is a PTCL delivery workspace for connecting projects, change requests, requirements, RTMs, test cases, defects, billing validation, revenue assurance, and releases. The current web experience is a **browser-local prototype**. A separate NestJS API exists for development and is **not yet the web application's shared data store**.
+ProductFlow 360 is a PTCL delivery workspace for connecting projects, change requests, requirements, RTMs, test cases, defects, billing validation, revenue assurance, and releases. The web experience still uses browser-local data and is **not yet connected to the NestJS API**. The API now has a Prisma/PostgreSQL persistence path when `DATABASE_URL` is configured; it falls back to a local JSON file only in local development. No public SaaS deployment is configured.
 
 ## Product screenshots
 
@@ -257,16 +257,15 @@ Open [http://localhost:3000](http://localhost:3000). A fresh browser seeds the l
 
 The Product Copilot can connect to a local Ollama installation. By default it checks `http://127.0.0.1:11434` and uses `lfm3-omni:latest`; set `OLLAMA_BASE_URL` and `OLLAMA_MODEL` to select another local endpoint or installed model. Start Ollama and pull the selected model before using chat, document extraction, image context, or voice transcription. The default local setup needs no hosted AI API key. Availability depends on the local machine and installed Ollama models.
 
-To run the separate development API, copy `.env.example` to `.env`, then provision a user and start the service:
+To run the separate development API, copy `.env.example` to `.env`, set a private `JWT_SECRET`, then provision a local file-backed user and start the service:
 
 ```bash
 cp .env.example .env
-npm run migrate --workspace apps/api
 npm run provision:user --workspace apps/api -- admin@example.com "PF360 Admin" "use-a-strong-password" "PTCL QA Workspace" "Super Admin"
 npm run api:dev
 ```
 
-`GET /health` reports API and local-store health. Authenticated endpoints include `POST /auth/login`, workspace-scoped `/api/:type` records, and `/dashboard/*` statistics. API data is separate from browser-local UI data.
+For PostgreSQL, set `DATABASE_URL` in the environment and run `npm run migrate --workspace apps/api` before starting the API. Production API startup refuses to use the JSON fallback. `GET /health` identifies the active API store. Authenticated endpoints include `POST /auth/login`, workspace-scoped `/api/:type` records, and `/dashboard/*` statistics. API data is still separate from browser-local UI data until the web modules are migrated to the API client.
 
 ## Quality and reports
 

@@ -6,6 +6,8 @@ import helmet from 'helmet';
 import { randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { type LocalData, type Role, type StoredRecord, readLocalData, writeLocalData } from './local-store.js';
+import { Prisma, type EntityRecord } from './generated/prisma/client.js';
+import { PrismaService } from './prisma.service.js';
 
 const ROLE_VALUES = ['Super Admin', 'Admin', 'Project Manager', 'Product Manager', 'QA Lead', 'QA Engineer', 'Developer', 'Viewer'] as const;
 const ENTITY_VALUES = ['project', 'rfc', 'user-story', 'requirement', 'test-case', 'test-run', 'bug', 'document', 'comment', 'link', 'release', 'approval', 'risk'] as const;
@@ -29,7 +31,53 @@ function verifyPassword(password: string, stored: string) {
 @Injectable()
 class DatabaseService {
   private writeQueue: Promise<void> = Promise.resolve();
-  async read() { return readLocalData(); }
+  constructor(private readonly prisma: PrismaService) {}
+  async storageStatus() { return this.prisma.client ? (await this.prisma.ping(), 'postgresql') : 'local-file'; }
+  async findLogin(email: string) {
+    if (this.prisma.client) {
+      const user = await this.prisma.client.appUser.findFirst({ where: { email: { equals: email, mode: 'insensitive' }, active: true }, include: { memberships: true } });
+      const member = user?.memberships[0];
+      return user && member ? { user: { id: user.id, email: user.email, displayName: user.displayName, passwordHash: user.passwordHash, active: user.active, createdAt: user.createdAt.toISOString() }, member: { workspaceId: member.workspaceId, userId: member.userId, role: member.role as Role } } : null;
+    }
+    const data = await readLocalData();
+    const user = data.users.find(candidate => candidate.active && candidate.email.toLowerCase() === email.toLowerCase());
+    const member = user && data.memberships.find(candidate => candidate.userId === user.id);
+    return user && member ? { user, member } : null;
+  }
+  private mapRecord(record: EntityRecord): StoredRecord { return { id: record.id, workspaceId: record.workspaceId, projectId: record.projectId, entityType: record.entityType, title: record.title, status: record.status, payload: record.payload as Record<string, unknown>, createdBy: record.createdBy, updatedBy: record.updatedBy, createdAt: record.createdAt.toISOString(), updatedAt: record.updatedAt.toISOString() }; }
+  async read(workspaceId?: string) {
+    if (!this.prisma.client) return readLocalData();
+    const scope = workspaceId ? { workspaceId } : {};
+    const [records, audits] = await Promise.all([
+      this.prisma.client.entityRecord.findMany({ where: scope, orderBy: { updatedAt: 'desc' } }),
+      this.prisma.client.auditEvent.findMany({ where: scope, orderBy: { createdAt: 'desc' }, take: 500 }),
+    ]);
+    return { version: 1 as const, users: [], workspaces: [], memberships: [], records: records.map(record => this.mapRecord(record)), audits: audits.map(audit => ({ id: audit.id, workspaceId: audit.workspaceId, actorId: audit.actorId, entityId: audit.entityId, action: audit.action, before: audit.before, after: audit.after, createdAt: audit.createdAt.toISOString() })) };
+  }
+  async saveRecord(type: EntityType, id: string | null, body: z.infer<typeof entitySchema>, user: Session) {
+    if (!this.prisma.client) {
+      let result: StoredRecord | undefined;
+      await this.write(data => {
+        const existing = id ? data.records.find(record => record.id === id && record.workspaceId === user.workspaceId && record.entityType === type) : undefined;
+        if (id && !existing) throw new HttpException('Record not found.', HttpStatus.NOT_FOUND);
+        const now = new Date().toISOString();
+        result = existing ? { ...existing, projectId: body.projectId ?? null, title: body.title, status: body.status, payload: body.payload, updatedBy: user.sub, updatedAt: now } : { id: randomUUID(), workspaceId: user.workspaceId, projectId: body.projectId ?? null, entityType: type, title: body.title, status: body.status, payload: body.payload, createdBy: user.sub, updatedBy: user.sub, createdAt: now, updatedAt: now };
+        if (existing) data.records[data.records.indexOf(existing)] = result; else data.records.push(result);
+        data.audits.push({ id: randomUUID(), workspaceId: user.workspaceId, actorId: user.sub, entityId: result.id, action: existing ? 'updated' : 'created', before: existing?.payload ?? null, after: body, createdAt: now });
+      });
+      return { id: result!.id };
+    }
+    return this.prisma.client.$transaction(async tx => {
+      const existing = id ? await tx.entityRecord.findFirst({ where: { id, workspaceId: user.workspaceId, entityType: type } }) : null;
+      if (id && !existing) throw new HttpException('Record not found.', HttpStatus.NOT_FOUND);
+      const values = { projectId: body.projectId ?? null, title: body.title, status: body.status, payload: body.payload as Prisma.InputJsonValue, updatedBy: user.sub };
+      const result = existing
+        ? await tx.entityRecord.update({ where: { id: existing.id }, data: values })
+        : await tx.entityRecord.create({ data: { ...values, workspaceId: user.workspaceId, entityType: type, createdBy: user.sub } });
+      await tx.auditEvent.create({ data: { workspaceId: user.workspaceId, actorId: user.sub, entityId: result.id, action: existing ? 'updated' : 'created', before: existing?.payload ?? Prisma.JsonNull, after: body as Prisma.InputJsonValue } });
+      return { id: result.id };
+    });
+  }
   async write(mutator: (data: LocalData) => void) {
     let release!: () => void;
     const previous = this.writeQueue;
@@ -46,10 +94,9 @@ class AuthService {
   async login(input: unknown) {
     const parsed = loginSchema.safeParse(input);
     if (!parsed.success) throw new HttpException('Enter a valid email and password (minimum 12 characters).', HttpStatus.BAD_REQUEST);
-    const data = await this.database.read();
-    const user = data.users.find(candidate => candidate.active && candidate.email.toLowerCase() === parsed.data.email.toLowerCase());
-    const member = user && data.memberships.find(candidate => candidate.userId === user.id);
-    if (!user || !member || !verifyPassword(parsed.data.password, user.passwordHash)) throw new HttpException('Invalid credentials.', HttpStatus.UNAUTHORIZED);
+    const identity = await this.database.findLogin(parsed.data.email);
+    if (!identity || !verifyPassword(parsed.data.password, identity.user.passwordHash)) throw new HttpException('Invalid credentials.', HttpStatus.UNAUTHORIZED);
+    const { user, member } = identity;
     const payload: Session = { sub: user.id, workspaceId: member.workspaceId, role: member.role };
     return { accessToken: await this.jwt.signAsync(payload), tokenType: 'Bearer', expiresIn: '15m' };
   }
@@ -70,7 +117,7 @@ class JwtGuard implements CanActivate {
 @Controller('health')
 class HealthController {
   constructor(private readonly database: DatabaseService) {}
-  @Get() async health() { await this.database.read(); return { status: 'ok', service: 'pf360-api', storage: 'local-file', at: new Date().toISOString() }; }
+  @Get() async health() { const storage = await this.database.storageStatus(); return { status: 'ok', service: 'pf360-api', storage, at: new Date().toISOString() }; }
 }
 
 @Controller('auth')
@@ -109,7 +156,7 @@ const WRITE_PERMISSIONS: Record<Role, readonly EntityType[]> = {
 @UseGuards(JwtGuard)
 class DashboardController {
   constructor(private readonly database: DatabaseService) {}
-  private async records(user: Session) { return dashboardRecords(await this.database.read(), user); }
+  private async records(user: Session) { return dashboardRecords(await this.database.read(user.workspaceId), user); }
   @Get('summary') async summary(@Req() request: { user: Session }) {
     const records = await this.records(request.user);
     const count = (type: string, predicate: (record: StoredRecord) => boolean = () => true) => records.filter(record => record.entityType === type && predicate(record)).length;
@@ -130,7 +177,7 @@ class DashboardController {
   @Get('approval-statistics') async approvalStatistics(@Req() request: { user: Session }) { const records = await this.records(request.user); const approvals = records.filter(record => ['pending approval', 'pending'].includes(record.status.toLowerCase())); return { pending: approvals.length, items: approvals.map(record => ({ id: record.id, title: record.title, entityType: record.entityType, status: record.status, updatedAt: record.updatedAt })) }; }
   @Get('workload') async workload(@Req() request: { user: Session }) { const records = await this.records(request.user); const mine = records.filter(record => record.updatedBy === request.user.sub && isOpen(record)); return { assignedToMe: mine.length, items: mine.map(record => ({ id: record.id, title: record.title, entityType: record.entityType, status: record.status, priority: priority(record), dueDate: dueDate(record) })) }; }
   @Get('risks') async risks(@Req() request: { user: Session }) { const records = await this.records(request.user); return records.filter(record => record.entityType === 'rfc' && ['critical', 'high'].includes(priority(record).toLowerCase()) && isOpen(record)).map(record => ({ id: record.id, title: record.title, priority: priority(record), status: record.status, projectId: record.projectId, owner: record.updatedBy, mitigation: record.payload.mitigation ?? null })); }
-  @Get('activity-feed') async activity(@Req() request: { user: Session }) { const data = await this.database.read(); return data.audits.filter(audit => audit.workspaceId === request.user.workspaceId).sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(0,50); }
+  @Get('activity-feed') async activity(@Req() request: { user: Session }) { const data = await this.database.read(request.user.workspaceId); return data.audits.filter(audit => audit.workspaceId === request.user.workspaceId).sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(0,50); }
   @Get('notifications') async notifications(@Req() request: { user: Session }) { const records = await this.records(request.user); const now = new Date(); return records.flatMap(record => { const due = dueDate(record); if (record.entityType === 'bug' && isOpen(record) && ['critical', 'high'].includes(priority(record).toLowerCase())) return [{ level: 'Critical', type: 'bug', recordId: record.id, message: `Critical bug open: ${record.title}` }]; if (record.status.toLowerCase() === 'blocked') return [{ level: 'Warning', type: 'blocked', recordId: record.id, message: `Blocked item: ${record.title}` }]; if (due && new Date(due) < now && isOpen(record)) return [{ level: 'Warning', type: 'overdue', recordId: record.id, message: `Deadline missed: ${record.title}` }]; return []; }); }
 }
 
@@ -140,7 +187,7 @@ class EntityController {
   constructor(private readonly database: DatabaseService) {}
   @Get(':type') async list(@Param('type') type: string, @Req() request: { user: Session }) {
     const entityType = assertEntity(type);
-    return (await this.database.read()).records.filter(record => record.workspaceId === request.user.workspaceId && record.entityType === entityType).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    return (await this.database.read(request.user.workspaceId)).records.filter(record => record.workspaceId === request.user.workspaceId && record.entityType === entityType).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
   @Post(':type') async create(@Param('type') type: string, @Body() body: unknown, @Req() request: { user: Session }) { return this.write(assertEntity(type), null, body, request.user); }
   @Post(':type/:id') async update(@Param('type') type: string, @Param('id') id: string, @Body() body: unknown, @Req() request: { user: Session }) { return this.write(assertEntity(type), id, body, request.user); }
@@ -149,27 +196,22 @@ class EntityController {
     const parsed = entitySchema.safeParse(body);
     if (!parsed.success) throw new HttpException(parsed.error.issues.map(issue => issue.message).join(' '), HttpStatus.BAD_REQUEST);
     if (parsed.data.workspaceId !== user.workspaceId) throw new HttpException('Workspace boundary violation.', HttpStatus.FORBIDDEN);
-    let result: StoredRecord | undefined;
-    await this.database.write(data => {
-      const existing = id ? data.records.find(record => record.id === id && record.workspaceId === user.workspaceId && record.entityType === type) : undefined;
-      if (id && !existing) throw new HttpException('Record not found.', HttpStatus.NOT_FOUND);
-      const now = new Date().toISOString();
-      result = existing ? { ...existing, projectId: parsed.data.projectId ?? null, title: parsed.data.title, status: parsed.data.status, payload: parsed.data.payload, updatedBy: user.sub, updatedAt: now } : { id: randomUUID(), workspaceId: user.workspaceId, projectId: parsed.data.projectId ?? null, entityType: type, title: parsed.data.title, status: parsed.data.status, payload: parsed.data.payload, createdBy: user.sub, updatedBy: user.sub, createdAt: now, updatedAt: now };
-      if (existing) data.records[data.records.indexOf(existing)] = result; else data.records.push(result);
-      data.audits.push({ id: randomUUID(), workspaceId: user.workspaceId, actorId: user.sub, entityId: result.id, action: existing ? 'updated' : 'created', before: existing?.payload ?? null, after: parsed.data, createdAt: now });
-    });
-    return { id: result!.id };
+    return this.database.saveRecord(type, id, parsed.data, user);
   }
 }
 
-@Module({ imports: [JwtModule.register({ secret: process.env.JWT_SECRET ?? 'not-valid-for-production', signOptions: { expiresIn: '15m' } })], controllers: [HealthController, AuthController, DashboardController, EntityController], providers: [DatabaseService, AuthService, JwtGuard] })
+@Module({ imports: [JwtModule.register({ secret: process.env.JWT_SECRET ?? 'not-valid-for-production', signOptions: { expiresIn: '15m' } })], controllers: [HealthController, AuthController, DashboardController, EntityController], providers: [PrismaService, DatabaseService, AuthService, JwtGuard] })
 class AppModule {}
 
 async function bootstrap() {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET (at least 32 characters) is required.');
+  if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) throw new Error('DATABASE_URL is required in production; file storage is development-only.');
+  const allowedOrigins = (process.env.WEB_ORIGIN ?? '').split(',').map(origin => origin.trim()).filter(Boolean);
+  if (process.env.NODE_ENV === 'production' && allowedOrigins.length === 0) throw new Error('WEB_ORIGIN must list the exact allowed production web origin(s).');
   const app = await NestFactory.create(AppModule);
   app.use(helmet());
-  app.enableCors({ origin: process.env.WEB_ORIGIN?.split(',') ?? false, credentials: true });
+  app.enableCors({ origin: allowedOrigins.length ? allowedOrigins : false, credentials: true });
+  app.enableShutdownHooks();
   await app.listen(Number(process.env.PORT ?? 4000), '0.0.0.0');
 }
 void bootstrap();

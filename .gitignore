@@ -5,6 +5,7 @@ node_modules/
 .data/
 *.tsbuildinfo
 apps/api/dist/
+apps/api/src/generated/prisma/
 .DS_Store
 
 test-results/

@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Workspace {
+  id          String             @id @default(uuid()) @db.Uuid
+  name        String             @db.VarChar(120)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  memberships WorkspaceMember[]
+  records     EntityRecord[]
+  audits      AuditEvent[]
+
+  @@map("workspace")
+}
+
+model AppUser {
+  id          String             @id @default(uuid()) @db.Uuid
+  email       String             @unique @db.VarChar(320)
+  displayName String             @map("display_name") @db.VarChar(160)
+  passwordHash String            @map("password_hash") @db.Text
+  active      Boolean            @default(true)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  memberships WorkspaceMember[]
+  created     EntityRecord[]     @relation("RecordCreatedBy")
+  updated     EntityRecord[]     @relation("RecordUpdatedBy")
+  audits      AuditEvent[]
+
+  @@map("app_user")
+}
+
+model WorkspaceMember {
+  workspaceId String    @map("workspace_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  role        String    @db.VarChar(40)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        AppUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, userId])
+  @@index([userId], map: "workspace_member_user_id_idx")
+  @@map("workspace_member")
+}
+
+model EntityRecord {
+  id          String      @id @default(uuid()) @db.Uuid
+  workspaceId String      @map("workspace_id") @db.Uuid
+  projectId   String?     @map("project_id") @db.Uuid
+  entityType  String      @map("entity_type") @db.VarChar(40)
+  title       String      @db.VarChar(160)
+  status      String      @db.VarChar(80)
+  payload     Json        @default("{}") @db.JsonB
+  createdBy   String      @map("created_by") @db.Uuid
+  updatedBy   String      @map("updated_by") @db.Uuid
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  creator     AppUser     @relation("RecordCreatedBy", fields: [createdBy], references: [id])
+  updater     AppUser     @relation("RecordUpdatedBy", fields: [updatedBy], references: [id])
+  audits      AuditEvent[]
+
+  @@index([workspaceId, entityType, updatedAt(sort: Desc)], map: "entity_workspace_type_updated")
+  @@index([projectId, updatedAt(sort: Desc)], map: "entity_project_updated")
+  @@map("entity_record")
+}
+
+model AuditEvent {
+  id          String       @id @default(uuid()) @db.Uuid
+  workspaceId String       @map("workspace_id") @db.Uuid
+  actorId     String       @map("actor_id") @db.Uuid
+  entityId    String       @map("entity_id") @db.Uuid
+  action      String       @db.VarChar(40)
+  before      Json?
+  after       Json?
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  actor       AppUser      @relation(fields: [actorId], references: [id])
+  entity      EntityRecord @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, createdAt(sort: Desc)], map: "audit_entity_created")
+  @@index([workspaceId, createdAt(sort: Desc)], map: "audit_workspace_created")
+  @@map("audit_event")
+}

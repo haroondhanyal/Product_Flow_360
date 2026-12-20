@@ -2,11 +2,15 @@
   "name": "@pf360/api",
   "private": true,
   "version": "0.2.0",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "start": "node --env-file=../../.env dist/main.js",
-    "dev": "npm run build && npm run start",
-    "migrate": "node --env-file=../../.env scripts/migrate.mjs",
+    "build": "npm run db:generate && tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "dev": "npm run build && node --env-file=../../.env dist/main.js",
+    "migrate": "prisma migrate deploy --config prisma.config.ts",
+    "db:generate": "DATABASE_URL=${DATABASE_URL:-postgresql://pf360:build-only@127.0.0.1:5432/pf360} prisma generate --config prisma.config.ts",
+    "db:validate": "DATABASE_URL=${DATABASE_URL:-postgresql://pf360:build-only@127.0.0.1:5432/pf360} prisma validate --config prisma.config.ts",
     "provision:user": "node --env-file=../../.env scripts/provision-user.mjs",
     "backup": "node --env-file-if-exists=../../.env scripts/backup.mjs",
     "restore": "node --env-file-if-exists=../../.env scripts/restore.mjs"
@@ -24,5 +28,8 @@
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.0"
   }
 }
