@@ -17,7 +17,7 @@
 | Tenant isolation against database | Not run | No database-backed tenant runtime. Existing API-level workspace checks do not protect browser-local modules. |
 | Cloud file storage | Not run | No provider integration or project configured. |
 | Public routes/mobile on deployment | Not run | No deployed URL exists. |
-| CI workflow | Added; hosted run pending | `.github/workflows/ci.yml` checks Prisma schema, web typecheck/build, API build, and the isolated API regression suite. |
+| CI workflow | Added; GitHub-hosted run blocked | `.github/workflows/ci.yml` checks Prisma schema, web typecheck/build, API build, and the isolated API regression suite. GitHub reports the account is locked due to a billing issue, so the job did not receive a runner. |
 | Provider deployment workflow | Not configured | No Vercel, Render or Supabase project is connected. |
 
 ## Conclusion

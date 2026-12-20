@@ -41,7 +41,7 @@ The existing Next.js application can build for production, and the NestJS API co
 - Existing isolated API/local-store suite — 222 passed. These are not live PostgreSQL tests.
 - Prisma migration deployment against a local placeholder URL — not completed because no PostgreSQL service was available.
 - `npm run build` — passed (Next.js production build; 13 static pages generated).
-- Repository scan — found no configured cloud deployment or GitHub Actions workflow.
+- GitHub Actions workflow — pushed, but hosted execution is blocked by GitHub account billing lock (workflow job received no runner; failure annotation: account locked due to a billing issue).
 - No cloud database connectivity, external deployment, user registration, multi-tenant sync, or production URL was tested because those systems are not configured.
 
 ## Recommended implementation sequence
