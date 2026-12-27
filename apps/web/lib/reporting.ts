@@ -57,7 +57,7 @@ export function detectHeaderRow(sheet: SheetData): number {
 export function sheetTable(sheet: SheetData, headerRow: number) {
   const source = sheet.rows[headerRow] ?? [];
   const width = Math.max(source.length, ...sheet.rows.slice(headerRow + 1).map(row => row.length), 0);
-  const headers = Array.from({length: width}, (_, index) => source[index]?.trim() || `Column ${index + 1}`);
+  const headers = Array.from({length: width}, (_, index) => source[index]?.trim() || `Field ${index + 1}`);
   const rows = sheet.rows.slice(headerRow + 1).filter(row => row.some(value => value.trim()));
   return { headers, rows };
 }
