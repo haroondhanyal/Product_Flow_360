@@ -78,7 +78,7 @@ const [ready,setReady]=useState(false),[records,setRecords]=useState<Request[]>(
 const [stickyOverviewActions,setStickyOverviewActions]=useState(false);const [requestFiles,setRequestFiles]=useState<File[]>([]);const [requestBusy,setRequestBusy]=useState(false);const [savedViews,setSavedViews]=useState<SavedRequestView[]>([]);const [savedViewName,setSavedViewName]=useState('');const [selectedSavedView,setSelectedSavedView]=useState('');const [intakeTitle,setIntakeTitle]=useState('');const [intakeSummary,setIntakeSummary]=useState('');const [requestDescriptionDraft,setRequestDescriptionDraft]=useState('');const [requestTechnicalDraft,setRequestTechnicalDraft]=useState('');const [requestBusinessDraft,setRequestBusinessDraft]=useState('');const [requestRiskDraft,setRequestRiskDraft]=useState('');const [intakeTechnical,setIntakeTechnical]=useState('');const [intakeBusiness,setIntakeBusiness]=useState('');const [intakeRisk,setIntakeRisk]=useState('');const emailImportRef=useRef<HTMLInputElement>(null);
 const [strategyIdeaToLink,setStrategyIdeaToLink]=useState('');
 const allowedNav=user.role === 'Admin' ? [...nav,{name:'Admin board',icon:ShieldCheck}] : nav;
-const ActiveNavIcon=allowedNav.find(item=>item.name===active)?.icon??LayoutDashboard;
+const ActiveNavIcon=allowedNav.find(item=>item.name===active)?.icon??(active==='Settings'?Settings:active==='Help & resources'?CircleHelp:LayoutDashboard);
 const showNewRequest=active==='Overview'||active==='Change requests';
 useEffect(()=>{
  if(active!=='Overview'){setStickyOverviewActions(false);return}

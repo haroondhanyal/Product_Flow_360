@@ -38,6 +38,22 @@ export function findColumn(headers: string[], aliases: string[]): number {
   const clean = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   return headers.findIndex(header => aliases.some(alias => clean(alias) === clean(header)));
 }
+export function detectHeaderRow(sheet: SheetData): number {
+  const candidates = sheet.rows.slice(0, 20);
+  if (!candidates.length) return 0;
+  let bestIndex = 0, bestScore = Number.NEGATIVE_INFINITY;
+  candidates.forEach((row, index) => {
+    const values = row.map(value => value.trim()).filter(Boolean);
+    if (!values.length) return;
+    const unique = new Set(values.map(value => value.toLowerCase())).size;
+    const textValues = values.filter(value => !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value)).length;
+    const nextRow = candidates[index + 1] ?? [];
+    const nextWidth = nextRow.filter(value => value.trim()).length;
+    const score = values.length * 4 + unique * 1.5 + textValues * 1.5 + Math.min(nextWidth, values.length) * 0.5;
+    if (score > bestScore) { bestScore = score; bestIndex = index; }
+  });
+  return bestIndex;
+}
 export function sheetTable(sheet: SheetData, headerRow: number) {
   const source = sheet.rows[headerRow] ?? [];
   const width = Math.max(source.length, ...sheet.rows.slice(headerRow + 1).map(row => row.length), 0);

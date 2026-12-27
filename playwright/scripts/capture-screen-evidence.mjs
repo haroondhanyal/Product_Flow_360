@@ -100,6 +100,12 @@ for (const [file, name] of screens) {
     await page.getByRole('button', { name: 'Filter audit actions' }).click();
     await page.getByRole('listbox', { name: 'Audit action filters' }).getByRole('option', { name: 'Status changes' }).waitFor();
   }
+  if (name === 'Reports') {
+    const csv='TC Number,Function,Connection Type,Order Type,Status,Owner,Duration (minutes),Expected Result,Actual Result,Remarks\n1,Package Visibility,Advance,New Sales,Passed,Sara Ali,12,Package is visible,Package is visible,Verified in portal\n2,Order Validation,Fiber,Upgrade,Failed,Zain Abbas,18,Order is accepted,Validation message shown,Review required';
+    await page.getByLabel('Upload spreadsheet').setInputFiles({name:'RFC-25165_UAT_Test_Cases.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+    await page.getByText('Extracted data',{exact:true}).waitFor();
+    await page.getByText('Sr. No.',{exact:true}).waitFor();
+  }
   await page.waitForTimeout(450);
   await captureScreenshot({ path: resolve(output, `${file}.png`), fullPage: true, animations: 'disabled' });
   if (name === 'Test management') {
