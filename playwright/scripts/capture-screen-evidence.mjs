@@ -96,7 +96,9 @@ for (const [file, name] of screens) {
   }
   if (name === 'Workspace tools') {
     await page.getByRole('button', { name: 'Filter audit actions' }).click();
-    await page.getByRole('listbox', { name: 'Audit action filters' }).getByRole('option', { name: 'Created' }).waitFor();
+    await page.getByRole('listbox', { name: 'Audit action filters' }).getByRole('option', { name: 'Status changes' }).click();
+    await page.getByRole('button', { name: 'Filter audit actions' }).click();
+    await page.getByRole('listbox', { name: 'Audit action filters' }).getByRole('option', { name: 'Status changes' }).waitFor();
   }
   await page.waitForTimeout(450);
   await captureScreenshot({ path: resolve(output, `${file}.png`), fullPage: true, animations: 'disabled' });
