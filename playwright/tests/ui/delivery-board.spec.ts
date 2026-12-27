@@ -149,6 +149,19 @@ test.describe('@ui @regression Delivery Board', () => {
     await page.getByRole('tab', { name: 'Backlog' }).click();
     const row = page.locator('.delivery-list article').filter({ hasText: 'PF360 refinement scoring and readiness' });
     await expect(row).toContainText('Score 40');
+    await expect(row.locator('.delivery-type')).toHaveText('Task');
+    const listHead = page.locator('.delivery-list-head');
+    await expect(listHead).toContainText('Type');
+    await expect(listHead).toContainText('Work item');
+    await expect(listHead).toContainText('Priority');
+    await expect(listHead).toContainText('Assignee');
+    await expect(listHead).toContainText('Status');
+    const aligned = await row.evaluate(element => {
+      const type = element.querySelector('.delivery-type')!.getBoundingClientRect();
+      const title = element.querySelector('.delivery-list-title')!.getBoundingClientRect();
+      return title.left >= type.right;
+    });
+    expect(aligned).toBe(true);
     await row.locator('.delivery-list-title').click();
     await expect(page.locator('.delivery-drawer .delivery-score')).toContainText('40');
     await page.getByRole('button', { name: 'Close issue details' }).click();
@@ -164,6 +177,11 @@ test.describe('@ui @regression Delivery Board', () => {
     await expect(page.locator('.delivery-refinement-summary>button.active')).toContainText('Ready');
     await expect(page.getByLabel('Sort backlog')).toContainText('Refinement score');
     await page.locator('.delivery-refinement-summary').getByRole('button', { name: /All backlog/ }).click();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const bottomRow = page.locator('.delivery-list article').last();
+    await bottomRow.locator('.delivery-list-status .delivery-icon-select-trigger').click();
+    await expect(bottomRow.locator('.delivery-icon-select-menu.opens-up')).toBeVisible();
+    await bottomRow.locator('.delivery-icon-select-menu').getByRole('option', { name: 'In Progress' }).click();
     await page.locator('.delivery-header').getByRole('button', { name: 'Sprint tracker' }).click();
     await page.getByRole('button', { name: 'New sprint' }).click();
     const sprintDialog = page.locator('.delivery-sprint-form');
