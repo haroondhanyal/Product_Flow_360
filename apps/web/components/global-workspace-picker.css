@@ -6,6 +6,17 @@
 /* Keep older placement styles from translating this header child off-screen. */
 .main>header .global-workspace-picker{left:auto;right:auto;top:auto;bottom:auto;transform:none}
 .main>header .global-workspace-picker .global-workspace-menu{transform:none}
+.workspace-edit-panel.workspace-create-panel,.workspace-edit-panel:has(.workspace-rich-description){width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;gap:15px;padding:24px}
+.workspace-edit-panel .workspace-rich-description{display:grid;gap:8px;color:#1d302a;font-size:12px;font-weight:750}
+.workspace-edit-panel .workspace-rich-description>span{display:flex;align-items:center;gap:7px}
+.workspace-edit-panel .workspace-rich-description>span:before{content:'✎';display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#eaf5ef;color:#087c59;font-size:13px}
+.workspace-edit-panel .workspace-rich-description .rtm-rich-editor{min-height:150px;font-size:13px}
+.workspace-edit-panel .workspace-rich-description>small{color:#62716a;font-size:10px;font-weight:500;line-height:1.5}
+.workspace-edit-panel .workspace-image-editor{margin-bottom:2px}
+.workspace-edit-panel .workspace-image-edit-button{width:66px;height:66px;flex-basis:66px;border-radius:15px}
+.workspace-edit-panel .workspace-image-edit-button img{width:100%;height:100%;object-fit:cover}
+.workspace-edit-panel .workspace-edit-actions{position:sticky;bottom:-24px;margin:0 -24px -24px;padding:12px 24px;background:#fff;border-top:1px solid #dce5df}
+@media(max-width:650px){.workspace-edit-panel.workspace-create-panel,.workspace-edit-panel:has(.workspace-rich-description){width:100%;max-height:calc(100vh - 20px);padding:16px}.workspace-edit-panel .workspace-edit-actions{bottom:-16px;margin:0 -16px -16px;padding:10px 16px}}
 @media(max-width:650px){
   .main>header .global-workspace-picker{align-self:stretch;min-width:0}
   .main>header .global-workspace-picker .global-workspace-trigger{width:100%}

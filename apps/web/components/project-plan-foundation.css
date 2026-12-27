@@ -42,3 +42,74 @@
 .project-milestone-state-icon{box-sizing:border-box;align-self:center;justify-self:center;overflow:hidden}
 .project-milestone-state-icon svg{display:block;width:14px;height:14px;max-width:14px;max-height:14px;flex:0 0 14px}
 @media(max-width:720px){.project-milestone-row{grid-template-columns:22px minmax(0,1fr) 32px}.project-milestone-row time,.project-milestone-status{grid-column:2}.project-milestone-row time{grid-row:2}.project-milestone-status{grid-row:3}.project-milestone-row button{grid-column:3;grid-row:1}.project-milestone-state-icon{grid-column:1;grid-row:1}}
+
+/* Project identity, actions and milestone entry share one responsive layout. */
+.workspace-project-directory>.section-title{align-items:center;gap:18px}
+.workspace-project-directory>.section-title>div{min-width:0}
+.workspace-project-directory>.section-title h2{margin:3px 0 5px}
+.workspace-project-directory>.section-title p{max-width:680px;line-height:1.55}
+.workspace-project-directory>.section-title>.primary{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.project-editor-form{display:grid;gap:16px;margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}
+.project-form-heading{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.project-form-heading>div,.project-milestone-add-heading>div{display:grid;gap:3px;min-width:0}
+.project-form-heading strong,.project-milestone-add-heading strong{font-size:13px;color:var(--ink)}
+.project-form-heading small,.project-milestone-add-heading small,.project-editor-form label>small{color:var(--muted);font-size:10px;line-height:1.5}
+.project-form-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid color-mix(in srgb,var(--green) 18%,var(--line));border-radius:10px;background:var(--surface);color:var(--green)}
+.project-editor-form .form-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project-editor-form label{display:grid;gap:7px;min-width:0;color:var(--ink);font-size:11px;font-weight:700}
+.project-editor-form .project-field-label{display:flex;align-items:center;gap:7px}
+.project-editor-form .project-field-label svg{flex:0 0 auto;color:var(--green)}
+.project-editor-form input,.project-editor-form textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px}
+.project-editor-form input{min-height:42px;padding:9px 11px}
+.project-editor-form textarea{min-height:92px;padding:10px 11px;resize:vertical}
+.project-form-actions{display:flex;align-items:center;gap:9px;padding-top:4px}
+.project-form-actions .primary,.project-directory-actions button,.project-overview-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.project-list .project-directory-card{grid-template-columns:48px minmax(0,1fr) auto auto;align-items:center}
+.project-list .project-directory-open{align-items:center}
+.project-list .project-directory-open p{display:-webkit-box;overflow:hidden;text-overflow:ellipsis;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.45}
+.project-created-date{align-self:center}
+.project-directory-actions{display:flex;align-items:center;gap:5px}
+.project-directory-actions .text-button,.project-overview-actions .text-button{padding:8px 9px;font-size:11px}
+.project-directory-actions .danger,.project-overview-actions .danger{color:#a33b31}
+.project-empty-state{display:grid;justify-items:center;gap:8px;padding:28px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.project-empty-state>svg{color:var(--green)}
+.project-empty-state strong{color:var(--ink);font-size:13px}
+.project-empty-state span{font-size:11px}
+.project-empty-state button{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.project-overview-identity{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:start;gap:13px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.project-overview-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--accent-soft);color:var(--green);font-size:11px;font-weight:850;overflow-wrap:anywhere}
+.project-overview-identity>div:nth-child(2){min-width:0}
+.project-overview-identity h2{margin:4px 0 6px}
+.project-overview-identity p{margin:0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.project-overview-actions{display:flex;align-items:center;gap:5px}
+.project-milestone-add{grid-template-columns:minmax(190px,2fr) minmax(145px,1fr) minmax(135px,1fr) minmax(140px,auto);align-items:end;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.project-milestone-add-heading{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding-bottom:4px}
+.project-milestone-add-heading .project-form-icon{width:32px;height:32px;flex-basis:32px}
+.project-milestone-add>.project-add-milestone{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;white-space:nowrap}
+.project-plan-panel .project-milestone-add select{min-height:40px}
+@media(max-width:760px){.project-list .project-directory-card{grid-template-columns:42px minmax(0,1fr) auto;gap:9px}.project-list .project-directory-open{grid-column:2/-1;grid-row:1}.project-list .project-created-date{grid-column:2;grid-row:2}.project-directory-actions{grid-column:3;grid-row:2;justify-self:end}.project-directory-meta{display:none}.project-overview-identity{grid-template-columns:42px minmax(0,1fr)}.project-overview-mark{width:40px;height:40px}.project-overview-actions{grid-column:1/-1;grid-row:2;justify-content:flex-end}.project-editor-form .form-row{grid-template-columns:1fr}.project-milestone-add{grid-template-columns:repeat(2,minmax(0,1fr))}.project-milestone-add>.project-add-milestone{grid-column:1/-1}}
+@media(max-width:460px){.workspace-project-directory>.section-title{align-items:flex-start;flex-direction:column}.workspace-project-directory>.section-title>.primary{align-self:flex-start}.project-list .project-directory-card{grid-template-columns:38px minmax(0,1fr)}.project-list .project-directory-open{grid-column:2;grid-row:1}.project-created-date{grid-column:2;grid-row:2}.project-directory-actions{grid-column:2;grid-row:3;justify-self:start}.project-overview-actions{flex-wrap:wrap;justify-content:flex-start}.project-milestone-add{grid-template-columns:1fr}.project-milestone-add>.project-add-milestone{grid-column:auto}.project-form-actions{align-items:stretch;flex-direction:column}.project-form-actions>button{justify-content:center}}
+.project-editor-form .form-row{align-items:start}
+.project-editor-form .form-row>label{align-content:start;grid-template-rows:auto 48px auto}
+.project-editor-form .form-row>label>input{width:100%;height:48px;min-height:48px;padding:10px 12px;box-sizing:border-box}
+.project-description-field{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.project-description-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.project-description-tools>small{color:var(--muted);font-size:10px;font-weight:500}
+.project-description-tools .text-button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.project-description-field .rtm-rich-editor{min-height:150px;font-size:13px}
+.project-directory-description{display:-webkit-box;max-height:78px;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.project-directory-description p{margin:0 0 3px}
+.project-directory-description ol,.project-directory-description ul{margin:3px 0;padding-left:17px}
+.project-overview-description{margin:0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.project-overview-description p{margin:0 0 5px}
+.project-overview-description ol,.project-overview-description ul{margin:5px 0;padding-left:20px}
+.project-image-picker{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+.project-image-picker>div{display:grid;gap:4px}
+.project-image-picker>div>strong{color:var(--ink);font-size:11px}
+.project-image-picker>div>small{color:var(--muted);font-size:10px}
+.project-image-picker .text-button{justify-self:start;padding:3px 0;font-size:10px}
+.project-image-preview{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft);color:var(--green);cursor:pointer}
+.project-image-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.project-code-mark.project-image-mark{object-fit:cover;padding:0;border:1px solid var(--line)}
+.project-overview-mark.project-overview-image{object-fit:cover;border:1px solid var(--line)}
+@media(max-width:600px){.project-description-tools{align-items:flex-start;flex-direction:column}.project-editor-form .form-row>label{grid-template-rows:auto 46px auto}.project-editor-form .form-row>label>input{height:46px;min-height:46px}}
