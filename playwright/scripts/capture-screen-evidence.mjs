@@ -94,6 +94,10 @@ for (const [file, name] of screens) {
     await page.getByRole('button', { name: 'Record snapshot' }).click();
     await page.evaluate(() => window.scrollTo(0, 0));
   }
+  if (name === 'Workspace tools') {
+    await page.getByRole('button', { name: 'Filter audit actions' }).click();
+    await page.getByRole('listbox', { name: 'Audit action filters' }).getByRole('option', { name: 'Created' }).waitFor();
+  }
   await page.waitForTimeout(450);
   await captureScreenshot({ path: resolve(output, `${file}.png`), fullPage: true, animations: 'disabled' });
   if (name === 'Test management') {
